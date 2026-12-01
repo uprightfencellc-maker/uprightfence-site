@@ -1,0 +1,148 @@
+name: Deploy Static Site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & Stage Clean Static Site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Build and verify static site
+        run: npm run build && npm run verify
+
+      - name: Stage clean static publish directory
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGE="${{ runner.temp }}/gh-pages-site"
+          rm -rf "$STAGE"
+          mkdir -p "$STAGE/assets"
+
+          # Root static files
+          cp index.html 404.html sitemap.xml robots.txt "$STAGE/"
+          if [ -f CNAME ]; then
+            cp CNAME "$STAGE/CNAME"
+          fi
+          touch "$STAGE/.nojekyll"
+
+          # Generated static HTML route directories (all 9 top-level route trees)
+          for dir in residential commercial fences tools service-areas gallery about contact privacy-policy; do
+            cp -R "$dir" "$STAGE/$dir"
+          done
+
+          # Web-served static asset subdirectories ONLY (excludes raw ~1 MB source JPEGs)
+          cp -R assets/css "$STAGE/assets/css"
+          cp -R assets/js "$STAGE/assets/js"
+          cp -R assets/img "$STAGE/assets/img"
+
+      - name: Verify staged artifact contains only static web files
+        shell: bash
+        run: |
+          set -euo pipefail
+          STAGE="${{ runner.temp }}/gh-pages-site"
+
+          # Assert required static files and route directories exist
+          for req in \
+            index.html \
+            404.html \
+            sitemap.xml \
+            robots.txt \
+            .nojekyll \
+            assets/css/styles.css \
+            assets/js/site-data.js \
+            assets/img/og-cover.jpg \
+            residential/index.html \
+            commercial/index.html \
+            fences/wood-cedar/index.html \
+            tools/fence-estimator/index.html \
+            service-areas/index.html \
+            gallery/index.html \
+            about/index.html \
+            contact/index.html \
+            privacy-policy/index.html; do
+            if [ ! -f "$STAGE/$req" ]; then
+              echo "ERROR: Missing required staged file: $req" >&2
+              exit 1
+            fi
+          done
+
+          # Assert zero backend, source, test, secret, or raw source-JPEG files leaked
+          for forbidden in \
+            src \
+            scripts \
+            lib \
+            api \
+            netlify \
+            functions \
+            server \
+            tests \
+            node_modules \
+            package.json \
+            package-lock.json \
+            .env \
+            .env.example \
+            .git \
+            .github \
+            .gitignore \
+            vercel.json \
+            netlify.toml \
+            _redirects \
+            README.md \
+            CUSTOMIZATION.md \
+            assets/hero-cedar-fence.jpg \
+            assets/commercial-auto-gate.jpg; do
+            if [ -e "$STAGE/$forbidden" ]; then
+              echo "ERROR: Forbidden non-static path found in staged Pages artifact: $forbidden" >&2
+              exit 1
+            fi
+          done
+
+          # Reject any .env* file anywhere in the staged Pages artifact (e.g., .env.local, .env.production)
+          if [ -n "$(find "$STAGE" -maxdepth 2 -name '.env*')" ]; then
+            echo "ERROR: Forbidden .env* file found in staged Pages artifact" >&2
+            exit 1
+          fi
+
+          echo "Verified clean GitHub Pages staging directory at $STAGE"
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/gh-pages-site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

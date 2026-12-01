@@ -1,0 +1,343 @@
+[
+  {
+    "key": "dayton",
+    "slug": "dayton-oh",
+    "route": "service-areas/dayton-oh/",
+    "name": "Dayton",
+    "fullName": "City of Dayton, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (all heights)",
+    "permitAuthority": "City of Dayton Dept. of Planning, Neighborhoods & Development · 371 W. Second St · (937) 333-3903 · zoning@daytonohio.gov",
+    "rearHeight": "Up to 6' solid (+2' w/ 50% open lattice)",
+    "frontHeight": "Up to 4' open / decorative",
+    "watchout": "Dayton has 23 National Register Historic Districts requiring a Certificate of Appropriateness (COA); building permit also required over 6'.",
+    "tip": "We prepare your property-line site layout drawing and material spec sheet so your Dayton zoning or historic-district submission moves smoothly.",
+    "soilTerrain": "Urban clay-loam soils, older buried concrete footings, and tighter historic lot lines requiring careful hand-digging near utilities.",
+    "recommendedMaterials": ["wood-cedar", "aluminum-pool", "chain-link", "automatic-gates"],
+    "neighborhoods": ["Oregon District", "South Park", "Belmont", "Eastmont", "Grafton Hill", "Five Oaks", "Linden Heights"],
+    "nearbySlugs": ["oakwood-oh", "kettering-oh", "huber-heights-oh", "vandalia-oh"],
+    "mapCoords": { "x": 230, "y": 220 },
+    "faqs": [
+      {
+        "question": "Do I need a fence permit in the City of Dayton, OH?",
+        "answer": "Yes. Dayton requires a zoning permit for residential and commercial fences of all heights (plus a building permit above 6'). If your home sits in one of Dayton's 23 Historic Districts, a Certificate of Appropriateness (COA) is also required."
+      },
+      {
+        "question": "Where is Upright Fence located in Dayton?",
+        "answer": "Our local Dayton office is at 4231 Old Troy Pike, Dayton, OH 45404. Call (937) 802-4080 to schedule a free on-site measurement anywhere in Montgomery County."
+      }
+    ]
+  },
+  {
+    "key": "kettering",
+    "slug": "kettering-oh",
+    "route": "service-areas/kettering-oh/",
+    "name": "Kettering",
+    "fullName": "City of Kettering, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (no building permit ≤6')",
+    "permitAuthority": "City of Kettering Planning & Development Dept. · 3600 Shroyer Rd · (937) 296-2441",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' interior lots (corner sight triangle applies)",
+    "watchout": "Chain-link is restricted to rear yards only and must be factory vinyl-coated; the finished side of all fences must face outward toward neighbors.",
+    "tip": "Kettering's established neighborhoods often have tight lot lines and corner sight triangles — we verify neighbor-facing finish specs and property pins before digging.",
+    "soilTerrain": "Mature tree root zones and dense Montgomery County clay requiring 30–36\"+ frost-depth footings to prevent winter post lean.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "aluminum-pool", "dumpster-enclosures"],
+    "neighborhoods": ["Oak Creek", "West Kettering", "Southern Hills", "Van Buren", "Beavertown", "Governor's Place"],
+    "nearbySlugs": ["dayton-oh", "oakwood-oh", "centerville-oh", "beavercreek-oh"],
+    "mapCoords": { "x": 268, "y": 294 },
+    "faqs": [
+      {
+        "question": "Is chain-link fencing allowed in Kettering, OH?",
+        "answer": "Kettering permits chain-link only in rear yards and requires factory vinyl-coated fabric (such as black PVC-coated chain-link). Front and side-yard chain-link is not permitted."
+      },
+      {
+        "question": "Which side of a privacy fence has to face out in Kettering?",
+        "answer": "Kettering zoning requires the finished, smooth side of the fence to face outward toward neighboring properties and public streets, with structural framing facing inward."
+      }
+    ]
+  },
+  {
+    "key": "beavercreek",
+    "slug": "beavercreek-oh",
+    "route": "service-areas/beavercreek-oh/",
+    "name": "Beavercreek",
+    "fullName": "City of Beavercreek, OH",
+    "state": "OH",
+    "county": "Greene County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required + Common HOA/ARB Review",
+    "permitAuthority": "City of Beavercreek Planning & Development · 1368 Research Park Dr · (937) 427-5512",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 42\" decorative (25' intersection setback)",
+    "watchout": "Residential chain-link fencing is prohibited citywide; dense WPAFB-area HOA subdivisions enforce strict material and color rules (Beavercreek Township rules also differ).",
+    "tip": "We supply clean architectural elevation drawings and material specs formatted for both Beavercreek zoning and neighborhood HOA Architectural Review Boards.",
+    "soilTerrain": "Heavy Greene County clay with rolling subdivision grades — ideal for rackable aluminum or stepped Western Red Cedar & vinyl runs.",
+    "recommendedMaterials": ["vinyl", "wood-cedar", "aluminum-pool", "security-perimeter"],
+    "neighborhoods": ["Stonehill Village", "Wood Ridge", "Tara Estates", "Country Club of the North", "Knollwood", "Fairfield Commons"],
+    "nearbySlugs": ["kettering-oh", "bellbrook-oh", "dayton-oh", "huber-heights-oh"],
+    "mapCoords": { "x": 352, "y": 248 },
+    "faqs": [
+      {
+        "question": "Can I install a chain-link fence in Beavercreek, OH?",
+        "answer": "No. The City of Beavercreek prohibits residential chain-link fencing citywide. Most Beavercreek homeowners choose Western Red Cedar, heavy-wall vinyl privacy, or black ornamental aluminum."
+      },
+      {
+        "question": "Do Beavercreek Township lots follow the same rules as City of Beavercreek?",
+        "answer": "Beavercreek Township maintains separate zoning oversight from the City of Beavercreek, and many neighborhoods also have HOA Architectural Review Boards. We confirm your exact jurisdiction during your estimate."
+      }
+    ]
+  },
+  {
+    "key": "centerville",
+    "slug": "centerville-oh",
+    "route": "service-areas/centerville-oh/",
+    "name": "Centerville",
+    "fullName": "City of Centerville, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Permit Required (even for identical replacements)",
+    "permitAuthority": "City of Centerville Development Dept. · 100 W. Spring Valley Rd · (937) 433-7151",
+    "rearHeight": "Up to 7' privacy allowed in side & rear",
+    "frontHeight": "Restricted by residential zoning & corner sightlines",
+    "watchout": "Identical fence replacements still require permit approval; Centerville's Architectural Preservation District has material guidelines, and Washington Township lots follow separate zoning.",
+    "tip": "Taking advantage of Centerville's 7-foot privacy allowance? We upgrade post depth and wind-load bracing so taller panels stay straight through Ohio storms.",
+    "soilTerrain": "Limestone-heavy clay subsoil and established backyard pools requiring careful post excavation and pool-code gate compliance.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "aluminum-pool", "dumpster-enclosures"],
+    "neighborhoods": ["Yankee Trace", "Black Oak", "Concept", "Pelbrook", "Uptown Centerville", "Washington Township"],
+    "nearbySlugs": ["kettering-oh", "springboro-oh", "bellbrook-oh", "oakwood-oh"],
+    "mapCoords": { "x": 248, "y": 344 },
+    "faqs": [
+      {
+        "question": "Do I need a permit to replace an old fence in Centerville, OH?",
+        "answer": "Yes. Centerville requires a fence permit even for identical like-for-like replacements. We help verify lot-line placement and spec details before installation."
+      },
+      {
+        "question": "How tall can a privacy fence be in Centerville?",
+        "answer": "Centerville allows up to 7' privacy fencing in side and rear yards (outside special historic or HOA restrictions), giving homeowners extra privacy around patios and pools."
+      }
+    ]
+  },
+  {
+    "key": "oakwood",
+    "slug": "oakwood-oh",
+    "route": "service-areas/oakwood-oh/",
+    "name": "Oakwood",
+    "fullName": "City of Oakwood, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Building / Zoning Permit + Design Review Required",
+    "permitAuthority": "City of Oakwood Zoning & Code Enforcement · 30 Park Ave · (937) 297-2920",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Strict front-yard & historic brick aesthetic limits",
+    "watchout": "High architectural standards on mature brick/historic lots; tight setbacks and century-old tree root zones require meticulous post layout.",
+    "tip": "Board-on-board Western Red Cedar with top cap rails and black ornamental aluminum are Oakwood favorites — we hand-dig carefully near mature root systems.",
+    "soilTerrain": "Dense mature tree roots, stone retaining walls, and established narrow city lots requiring precision layout.",
+    "recommendedMaterials": ["wood-cedar", "aluminum-pool", "vinyl"],
+    "neighborhoods": ["East Oakwood", "West Oakwood", "Far Hills Corridor", "Schantz Park", "Harman"],
+    "nearbySlugs": ["dayton-oh", "kettering-oh", "centerville-oh"],
+    "mapCoords": { "x": 242, "y": 262 },
+    "faqs": [
+      {
+        "question": "What fence styles look best on historic brick homes in Oakwood?",
+        "answer": "6' board-on-board Western Red Cedar with a trim cap rail and classic black ornamental aluminum pair naturally with Oakwood's Tudor, Colonial, and brick architecture."
+      },
+      {
+        "question": "How do you protect mature trees when setting posts in Oakwood?",
+        "answer": "We locate major surface roots during layout, adjust post spacing slightly where needed, and hand-dig carefully around sensitive root zones while maintaining frost-line stability."
+      }
+    ]
+  },
+  {
+    "key": "huber-heights",
+    "slug": "huber-heights-oh",
+    "route": "service-areas/huber-heights-oh/",
+    "name": "Huber Heights",
+    "fullName": "City of Huber Heights, OH",
+    "state": "OH",
+    "county": "Montgomery & Miami Counties",
+    "permitRequired": false,
+    "permitSummary": "No City Permit (standard residential ≤6')",
+    "permitAuthority": "City of Huber Heights Zoning Office · 6131 Taylorsville Rd · (937) 233-1423",
+    "rearHeight": "Up to 6' side & rear yards (5' minimum for pools)",
+    "frontHeight": "Front-yard fencing prohibited",
+    "watchout": "No city permit speeds up scheduling, but residential chain-link is prohibited citywide, pools require a 5' barrier, and subdivision HOAs still apply.",
+    "tip": "Because we are minutes away on Old Troy Pike, Huber Heights homeowners get fast scheduling — we still call OHIO811 and confirm subdivision HOA rules before setting posts.",
+    "soilTerrain": "Flat to gently sloped brick-ranch subdivisions with heavy clay and high wind exposure across open lots.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "aluminum-pool", "automatic-gates"],
+    "neighborhoods": ["Carriage Trails", "Callamere Farms", "Artisan Walk", "Wayne Crossing", "Old Troy Pike Corridor"],
+    "nearbySlugs": ["dayton-oh", "vandalia-oh", "beavercreek-oh", "springfield-oh"],
+    "mapCoords": { "x": 305, "y": 132 },
+    "faqs": [
+      {
+        "question": "Do I need a city fence permit in Huber Heights, OH?",
+        "answer": "Standard residential rear and side-yard fences up to 6' generally do not require a Huber Heights city permit, though front-yard fences and residential chain-link are prohibited and HOA approvals (such as Carriage Trails) still apply."
+      },
+      {
+        "question": "What height is required for a pool fence in Huber Heights?",
+        "answer": "Huber Heights enforces a 5-foot (60\") minimum barrier height around residential swimming pools with self-closing, self-latching gates."
+      }
+    ]
+  },
+  {
+    "key": "vandalia",
+    "slug": "vandalia-oh",
+    "route": "service-areas/vandalia-oh/",
+    "name": "Vandalia",
+    "fullName": "City of Vandalia, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Certificate Required (no building permit ≤6')",
+    "permitAuthority": "City of Vandalia Development & Engineering · 333 James E. Bohanan Memorial Dr · (937) 415-2324",
+    "rearHeight": "Up to 6' residential (up to 8' industrial I/O-IP)",
+    "frontHeight": "36\" clear-vision corner triangle applies",
+    "watchout": "Verify rear-lot utility easements, 36\" corner-lot clear-vision triangles, and coordinated pool/fence/electric permits near Dayton Airport industrial corridors.",
+    "tip": "We coordinate layout around rear drainage swales and utility easements for homeowners, and install 8' industrial perimeters & automatic gates for Vandalia logistics parks.",
+    "soilTerrain": "Dense Montgomery County clay near the I-70/I-75 crossroads; heavy commercial truck corridors require deep concrete piers for automated gates.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "security-perimeter", "automatic-gates"],
+    "neighborhoods": ["Stonequarry Crossings", "Helke Park", "Imperial Hills", "Vandalia Industrial Park", "Airport Logistics Corridor"],
+    "nearbySlugs": ["englewood-oh", "huber-heights-oh", "dayton-oh"],
+    "mapCoords": { "x": 225, "y": 108 },
+    "faqs": [
+      {
+        "question": "Does Vandalia require a fence permit for residential yards?",
+        "answer": "Yes. Vandalia requires a Zoning Certificate for residential fences (no separate building permit is needed at 6' or under), and enforces a 36\" clear-vision triangle on corner lots."
+      },
+      {
+        "question": "Do you install commercial security fences near Dayton International Airport?",
+        "answer": "Yes. We build 8' commercial chain-link, industrial steel perimeters, and automated cantilever gates for warehouses and fleet yards throughout Vandalia."
+      }
+    ]
+  },
+  {
+    "key": "englewood",
+    "slug": "englewood-oh",
+    "route": "service-areas/englewood-oh/",
+    "name": "Englewood",
+    "fullName": "City of Englewood, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Low-Fee Building Permit Required (~$10)",
+    "permitAuthority": "City of Englewood Building & Zoning · 333 W. National Rd · (937) 836-5106",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Restricted / open decorative limits",
+    "watchout": "Englewood conducts mandatory pre-sale property inspections that flag unpermitted or leaning fences; accessible gates and clean lot-line setbacks are checked closely.",
+    "tip": "Because Englewood's building permit is inexpensive (~$10) and protects future resale inspections, we build every Englewood fence plumb, permitted, and inspection-ready.",
+    "soilTerrain": "Northwest Montgomery County clay and sloped lots near Englewood MetroPark requiring deep frost-line footings.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "chain-link", "aluminum-pool"],
+    "neighborhoods": ["Centennial Park", "Northmont Area", "Stillwater Crossing", "Wenger Village"],
+    "nearbySlugs": ["vandalia-oh", "dayton-oh"],
+    "mapCoords": { "x": 140, "y": 125 },
+    "faqs": [
+      {
+        "question": "Why is pulling Englewood's fence permit so important?",
+        "answer": "Englewood's permit fee is low (around $10), and the city conducts mandatory point-of-sale property inspections. Having your fence permitted and built to code protects your home's resale value."
+      },
+      {
+        "question": "Do you serve Union, Clayton, and Brookville near Englewood?",
+        "answer": "Yes. Our crews regularly install residential and commercial fencing across Englewood, Clayton, Union, Trotwood, and Brookville."
+      }
+    ]
+  },
+  {
+    "key": "bellbrook",
+    "slug": "bellbrook-oh",
+    "route": "service-areas/bellbrook-oh/",
+    "name": "Bellbrook",
+    "fullName": "City of Bellbrook, OH",
+    "state": "OH",
+    "county": "Greene County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required",
+    "permitAuthority": "City of Bellbrook Community Development · 15 E. Franklin St · (937) 848-4666",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative",
+    "watchout": "Rolling Greene County slopes and dense clay soil require racked aluminum or custom-stepped cedar/vinyl panels to prevent bottom pet gaps.",
+    "tip": "We custom-rack ornamental aluminum or contour-step cedar and vinyl runs cleanly along sloped Bellbrook & Sugarcreek Township yards.",
+    "soilTerrain": "Hilly Little Miami watershed slopes and heavy clay soil that reward deep concrete embedment and slope-aware panel planning.",
+    "recommendedMaterials": ["aluminum-pool", "wood-cedar", "vinyl"],
+    "neighborhoods": ["Downtown Bellbrook", "Sugarcreek Township", "Highview Terrace", "Sable Ridge", "Regent Park"],
+    "nearbySlugs": ["beavercreek-oh", "centerville-oh", "springboro-oh"],
+    "mapCoords": { "x": 362, "y": 326 },
+    "faqs": [
+      {
+        "question": "What fence works best on sloped yards in Bellbrook and Sugarcreek Township?",
+        "answer": "Rackable ornamental aluminum follows rolling terrain seamlessly with zero stair-step gaps. For full privacy on slopes, we custom-step Western Red Cedar or vinyl runs tight to the ground."
+      },
+      {
+        "question": "Do I need a zoning permit in Bellbrook, OH?",
+        "answer": "Yes. The City of Bellbrook requires a zoning permit for residential fences (4' max front, 6' max side/rear). Sugarcreek Township properties follow township zoning."
+      }
+    ]
+  },
+  {
+    "key": "springboro",
+    "slug": "springboro-oh",
+    "route": "service-areas/springboro-oh/",
+    "name": "Springboro",
+    "fullName": "City of Springboro, OH",
+    "state": "OH",
+    "county": "Warren & Montgomery Counties",
+    "permitRequired": true,
+    "permitSummary": "Zoning Certificate / Fence Permit Required",
+    "permitAuthority": "City of Springboro Building & Zoning · 320 W. Central Ave · (937) 748-9791 · build@cityofspringboro.com",
+    "rearHeight": "Up to 6'6\" side & rear (6' in Historic District)",
+    "frontHeight": "Up to 3' decorative (30\"–10' clear-vision ≥60% open)",
+    "watchout": "Olde Springboro Historic District caps height at 6'; corner clear-vision triangles enforce 30\"–10' ≥60% openness; inground pools require a 48\" code barrier.",
+    "tip": "We supply Springboro zoning drawings and HOA submittal sheets for Settlers Walk, Heatherwoode, and Clearcreek Township neighborhoods.",
+    "soilTerrain": "South-suburb subdivision clay and spacious golf-course & pool lots needing HOA-approved ornamental aluminum, vinyl, or cedar.",
+    "recommendedMaterials": ["aluminum-pool", "vinyl", "wood-cedar", "dumpster-enclosures"],
+    "neighborhoods": ["Settlers Walk", "Heatherwoode", "Olde Springboro Historic District", "Brooksedge", "Tamarack", "Clearcreek Township"],
+    "nearbySlugs": ["centerville-oh", "bellbrook-oh", "kettering-oh"],
+    "mapCoords": { "x": 198, "y": 392 },
+    "faqs": [
+      {
+        "question": "How tall can my backyard fence be in Springboro, OH?",
+        "answer": "Springboro permits up to 6'6\" fences in side and rear yards outside the Olde Springboro Historic District (where the cap is 6'), while front-yard fences are limited to 3' and pool barriers require at least 48\"."
+      },
+      {
+        "question": "How do I apply for a Springboro fence permit?",
+        "answer": "Applications go through Springboro Building & Zoning at 320 W. Central Ave (937-748-9791 / build@cityofspringboro.com). We provide clear layout specs for both city and HOA approval."
+      }
+    ]
+  },
+  {
+    "key": "springfield",
+    "slug": "springfield-oh",
+    "route": "service-areas/springfield-oh/",
+    "name": "Springfield",
+    "fullName": "City of Springfield, OH",
+    "state": "OH",
+    "county": "Clark County",
+    "permitRequired": false,
+    "permitSummary": "No Permit Required (standard residential)",
+    "permitAuthority": "City of Springfield Community Development · 76 E. High St · (937) 324-7674",
+    "rearHeight": "Up to 8' allowed in side & rear yards",
+    "frontHeight": "2.5' corner / alley / driveway visibility triangle",
+    "watchout": "Even without a city permit for standard residential builds, historic districts and 2.5' corner/alley visibility triangles still apply — always confirm property pins.",
+    "tip": "Great option for taller 6'–8' privacy builds or fast-turnaround residential and commercial security installs across Clark County.",
+    "soilTerrain": "Deep Clark County glacial till & clay soils — 36\" concrete embedment keeps taller 8' privacy runs and commercial gates rock-solid.",
+    "recommendedMaterials": ["wood-cedar", "chain-link", "vinyl", "security-perimeter"],
+    "neighborhoods": ["Ridgewood", "Northridge", "South Fountain Historic District", "Moorefield Township", "PrimeOhio Industrial Park"],
+    "nearbySlugs": ["huber-heights-oh", "beavercreek-oh", "dayton-oh"],
+    "mapCoords": { "x": 482, "y": 96 },
+    "faqs": [
+      {
+        "question": "Can I build an 8-foot privacy fence in Springfield, OH?",
+        "answer": "Yes. Standard residential side and rear yards in Springfield allow fences up to 8' tall without a city building permit, provided corner/alley 2.5' visibility triangles and historic district rules are respected."
+      },
+      {
+        "question": "Does Upright Fence serve commercial facilities in Clark County?",
+        "answer": "Yes. We install residential privacy fences, chain-link, commercial security perimeters, and automatic gates across Springfield, New Carlisle, and Clark County."
+      }
+    ]
+  }
+]

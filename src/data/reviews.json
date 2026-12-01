@@ -1,0 +1,52 @@
+{
+  "summary": {
+    "googleScore": "5.0",
+    "googleCount": 54,
+    "googleCountDisplay": "54+",
+    "angiScore": "5.0",
+    "bbbRating": "A+",
+    "bbbAccreditedSince": "2024-04-15",
+    "headline": "Rated 5.0 Stars Across Dayton & the Miami Valley",
+    "subheadline": "Our reputation is built one plumb fence line at a time — direct owner accountability, transparent written pricing, and craftsmanship you can see from the street."
+  },
+  "googlePlaceId": "",
+  "widgetEmbedProvider": "",
+  "widgetEmbedNote": "To connect a live Google Reviews feed, add your verified Google Place ID or embed widget snippet configuration in src/data/reviews.json and run npm run build.",
+  "links": {
+    "googleReviews": "https://www.google.com/search?q=Upright+Fence+Dayton+OH+937-802-4080+reviews",
+    "leaveGoogleReview": "https://www.google.com/search?q=Upright+Fence+Dayton+OH+937-802-4080+reviews",
+    "bbbProfile": "https://www.bbb.org/us/oh/dayton/profile/fence-contractors/upright-fence-0322-1440091586",
+    "angiProfile": "https://www.angi.com/companylist/us/oh/springfield/upright-fence-llc-reviews-1.htm",
+    "homeAdvisorProfile": "https://www.homeadvisor.com/rated.Uprightfencellc.126094904.html"
+  },
+  "verifiedReviews": [
+    {
+      "id": "ryan-r-angi",
+      "author": "Ryan R.",
+      "location": "Dayton, OH",
+      "date": "Verified Review",
+      "source": "Angi / HomeAdvisor",
+      "rating": 5,
+      "service": "Residential Fence Installation",
+      "text": "Hard to find a business these days that can marry stellar quality with great customer service. Then factor in very reasonable pricing — you get an experience worth bragging about. Upright Fence earned that.",
+      "verified": true
+    }
+  ],
+  "reviewThemes": [
+    {
+      "title": "Plumb Craftsmanship & Frost-Depth Build",
+      "summary": "Miami Valley customers consistently highlight straight fence lines, sturdy gate hardware, and clean finished yards after installation.",
+      "countLabel": "5.0★ Google Rating"
+    },
+    {
+      "title": "Direct Communication & Honest Pricing",
+      "summary": "Itemized written estimates without high-pressure sales tactics — direct coordination with Dayton's local team from measure to walkthrough.",
+      "countLabel": "54+ Verified Reviews"
+    },
+    {
+      "title": "Trusted Local Accountability",
+      "summary": "BBB A+ Accredited since April 2024, licensed & insured, and serving Montgomery, Greene, Miami, and Clark counties since 2017.",
+      "countLabel": "BBB A+ Accredited"
+    }
+  ]
+}

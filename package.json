@@ -1,0 +1,19 @@
+{
+  "name": "uprightfence-site",
+  "version": "1.0.0",
+  "description": "Upright Fence LLC (Dayton, OH) — Static-first multi-page website, interactive fence estimator, 11-city Miami Valley permit checker, and multi-provider CRM lead capture pipeline.",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "optimize-assets": "python3 scripts/optimize-assets.py",
+    "build": "node scripts/build.mjs",
+    "verify": "node scripts/verify.mjs",
+    "dev": "node server/dev-server.mjs",
+    "test": "node --test --test-concurrency=1 tests/*.test.mjs",
+    "test:e2e": "python3 tests/e2e/run_e2e.py"
+  },
+  "dependencies": {}
+}

@@ -1,0 +1,21 @@
+# Local environment secrets
+.env
+.env.local
+.env.*.local
+
+# Dependencies & tooling
+node_modules/
+coverage/
+
+# Deployment artifacts
+.vercel/
+.netlify/
+
+# Python caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS & logs
+.DS_Store
+*.log

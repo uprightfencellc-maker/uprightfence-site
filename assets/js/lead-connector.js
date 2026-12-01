@@ -1,0 +1,718 @@
+/**
+ * Dual-Mode Lead Capture & CRM Connector (#quote-form)
+ * - Exact JSON LeadPayload parity with lib/quote-handler.mjs
+ * - WAI-ARIA mode tabs ([data-quote-mode]) + [data-open-quote-mode] triggers
+ * - Estimator event ("upright:apply-estimate") & URL query param hydration
+ * - Strict client-side validation + server 400 field error display
+ * - Live HTTP 200 delivery (#quote-success with leadId)
+ * - Honest fallback (#quote-fallback with pre-filled mailto:, tel:, copy summary) on 503/502/network error
+ *   (NEVER fakes live delivery!)
+ */
+const ALLOWED_MODES = new Set(["residential", "commercial"]);
+const ALLOWED_MATERIALS = new Set(["cedar", "vinyl", "aluminum", "chainlink", "commercial"]);
+const ALLOWED_TIMELINES = new Set(["asap", "30days", "60days", "bid"]);
+
+const EMAIL_LOCAL_RE = /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]+$/;
+const EMAIL_DOMAIN_LABEL_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/;
+const EMAIL_TLD_RE = /^(?:[A-Za-z]{2,63}|xn--[A-Za-z0-9-]{2,59})$/;
+
+const MATERIAL_LABELS = Object.freeze(
+  Object.assign(Object.create(null), {
+    cedar: "Wood / Western Red Cedar",
+    vinyl: "Vinyl Privacy Fence",
+    aluminum: "Ornamental Aluminum / Pool Fence",
+    chainlink: "Chain-Link Fence",
+    commercial: "Commercial Perimeter / Automatic Gate",
+  })
+);
+
+function getMaterialLabel(key, fallback = "") {
+  const normalized = typeof key === "string" ? key.trim().toLowerCase() : "";
+  if (normalized && Object.hasOwn(MATERIAL_LABELS, normalized)) {
+    return MATERIAL_LABELS[normalized];
+  }
+  return fallback;
+}
+
+function clampPositiveInt(raw, min, max) {
+  if (raw === null || raw === undefined || raw === "") return null;
+  const num = Number(raw);
+  if (!Number.isFinite(num) || num <= 0) return null;
+  return Math.min(max, Math.max(min, Math.round(num)));
+}
+
+function clampNonNegativeInt(raw, min, max, fallback = 0) {
+  if (raw === null || raw === undefined || raw === "") return fallback;
+  const num = Number(raw);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.min(max, Math.max(min, Math.round(num)));
+}
+
+function isValidEmail(raw) {
+  if (typeof raw !== "string") return false;
+  if (/[\u0000-\u001F\u007F]/.test(raw)) return false;
+  const email = raw.trim();
+  if (!email || email.length > 254 || /\s/.test(email)) return false;
+  const atIndex = email.indexOf("@");
+  if (atIndex <= 0 || atIndex !== email.lastIndexOf("@")) return false;
+  const local = email.slice(0, atIndex);
+  const domain = email.slice(atIndex + 1);
+  if (local.length > 64 || domain.length < 3 || domain.length > 253) return false;
+  if (local.startsWith(".") || local.endsWith(".") || local.includes("..")) return false;
+  if (!EMAIL_LOCAL_RE.test(local)) return false;
+  const labels = domain.split(".");
+  if (labels.length < 2) return false;
+  for (const label of labels) {
+    if (!EMAIL_DOMAIN_LABEL_RE.test(label)) return false;
+  }
+  return EMAIL_TLD_RE.test(labels[labels.length - 1]);
+}
+
+function collectUtmParams() {
+  const params = new URLSearchParams(window.location.search);
+  const utm = {};
+  let count = 0;
+  for (const [key, val] of params.entries()) {
+    if (!key.toLowerCase().startsWith("utm_")) continue;
+    if (!/^[a-zA-Z0-9_-]{1,40}$/.test(key)) continue;
+    if (count >= 10) break;
+    utm[key] = String(val || "").trim().slice(0, 150);
+    count += 1;
+  }
+  return utm;
+}
+
+function formatEstimateNotes(est) {
+  const parts = [];
+  const knownLabel = getMaterialLabel(est.material);
+  const safeName = knownLabel || (typeof est.materialName === "string" ? est.materialName.trim() : "") || "Fence System";
+  parts.push(`Ballpark Estimator Specs: ${safeName}`);
+  if (Number.isFinite(est.feet) && Number.isFinite(est.height)) {
+    parts.push(`${est.feet} linear ft, ${est.height}' height`);
+  }
+  if (Number.isFinite(est.walkGates) || Number.isFinite(est.driveGates)) {
+    parts.push(`${est.walkGates || 0} walk gate(s), ${est.driveGates || 0} drive/double gate(s)`);
+  }
+  if (est.tearOut) {
+    parts.push("includes old fence tear-out & haul-away");
+  }
+  if (est.range) {
+    parts.push(`Ballpark: ${est.range}`);
+  }
+  return parts.join(" · ");
+}
+
+function buildFormattedLeadSummary(payload, leadId = "") {
+  const lines = [
+    "Upright Fence LLC — Estimate Request",
+    "====================================",
+  ];
+  if (leadId) lines.push(`Reference: ${leadId}`);
+  lines.push(`Project Type: ${payload.leadType === "commercial" ? "Commercial / Automatic Gate" : "Residential"}`);
+  lines.push(`Name: ${payload.name}`);
+  lines.push(`Phone: ${payload.phone}`);
+  lines.push(`Email: ${payload.email}`);
+  lines.push(`City / Neighborhood: ${payload.city}`);
+  if (payload.company) lines.push(`Company / Organization: ${payload.company}`);
+  lines.push(`Fence System: ${getMaterialLabel(payload.material, "Fence System")}`);
+  lines.push(`Target Timeframe: ${payload.timeline}`);
+  if (payload.estimator) {
+    const e = payload.estimator;
+    lines.push(
+      `Estimator Specs: ${e.feet} ft, ${e.height}' height, ${e.walkGates} walk gate(s), ${e.driveGates} drive gate(s), tear-out: ${e.tearOut ? "Yes" : "No"}${e.range ? `, ballpark ${e.range}` : ""}`
+    );
+  }
+  if (payload.notes) {
+    lines.push(`Notes: ${payload.notes}`);
+  }
+  lines.push(`Page: ${payload.source?.pageUrl || window.location.href}`);
+  return lines.join("\n");
+}
+
+function validateLeadClient(payload) {
+  const errors = {};
+  if (!payload.name || payload.name.length > 120) {
+    errors.name = "Please enter your full name.";
+  }
+  const phoneDigits = String(payload.phone || "").replace(/\D/g, "");
+  if (!payload.phone || payload.phone.length > 40 || phoneDigits.length < 7 || phoneDigits.length > 20) {
+    errors.phone = "Please enter a valid 7–20 digit phone number.";
+  }
+  if (!isValidEmail(payload.email)) {
+    errors.email = "Please enter a valid email address (e.g., name@example.com).";
+  }
+  if (!payload.city || payload.city.length > 100) {
+    errors.city = "Please enter your city or neighborhood.";
+  }
+  if (!ALLOWED_MATERIALS.has(payload.material)) {
+    errors.material = "Please select a fence system.";
+  }
+  if (payload.company && payload.company.length > 140) {
+    errors.company = "Company name must be 140 characters or fewer.";
+  }
+  if (payload.notes && payload.notes.length > 4000) {
+    errors.notes = "Project notes must be 4,000 characters or fewer.";
+  }
+  return errors;
+}
+
+export function initLeadConnector({ data = {} } = {}) {
+  const form = document.getElementById("quote-form");
+  const openModeTriggers = Array.from(document.querySelectorAll("[data-open-quote-mode]"));
+
+  // If there is no #quote-form on this page, let [data-open-quote-mode] links navigate normally
+  if (!form) return;
+
+  const crmConfig = data.crm || window.UPRIGHT_DATA?.crm || {};
+  const business = data.business || window.UPRIGHT_DATA?.business || {};
+
+  const endpoint = form.getAttribute("data-endpoint") || crmConfig.endpoint || "/api/quote";
+  const directFormspreeId = String(crmConfig.directFormspreeId || "").trim();
+  const fallbackEmail = crmConfig.fallbackEmail || business.email || "estimates@uprightfence.com";
+  const fallbackPhone = crmConfig.fallbackPhone || business.phoneDisplay || "(937) 802-4080";
+
+  const card = form.closest(".quote-form-card") || form.parentElement;
+  const modeTabs = card ? Array.from(card.querySelectorAll("[data-quote-mode]")) : [];
+
+  const nameInput = form.querySelector("#quote-name");
+  const phoneInput = form.querySelector("#quote-phone");
+  const emailInput = form.querySelector("#quote-email");
+  const cityInput = form.querySelector("#quote-city");
+  const companyField = form.querySelector("#company-field");
+  const companyInput = form.querySelector("#quote-company");
+  const materialSelect = form.querySelector("#quote-material");
+  const timelineSelect = form.querySelector("#quote-timeline");
+  const notesInput = form.querySelector("#quote-notes");
+  const websiteInput = form.querySelector("#quote-website");
+
+  const statusEl = form.querySelector("#quote-status");
+  const submitBtn = form.querySelector("#quote-submit-btn");
+  const successPanel = document.getElementById("quote-success");
+  const leadIdEl = document.getElementById("quote-lead-id");
+  const successSummaryEl = document.getElementById("success-summary");
+  const fallbackPanel = document.getElementById("quote-fallback");
+  const fallbackMsgEl = document.getElementById("quote-fallback-message");
+  const fallbackMailtoEl = document.getElementById("quote-fallback-mailto");
+  const fallbackActionsEl = fallbackPanel?.querySelector(".fallback-actions");
+
+  const fieldInputMap = {
+    name: nameInput,
+    phone: phoneInput,
+    email: emailInput,
+    city: cityInput,
+    company: companyInput,
+    material: materialSelect,
+    timeline: timelineSelect,
+    notes: notesInput,
+  };
+
+  let currentMode = ALLOWED_MODES.has(form.getAttribute("data-default-mode"))
+    ? form.getAttribute("data-default-mode")
+    : ALLOWED_MODES.has(crmConfig.defaultMode)
+      ? crmConfig.defaultMode
+      : "residential";
+
+  let activeEstimatorData = null;
+  let lastSubmittedSummary = "";
+  let isSubmitting = false;
+  let hasSucceeded = false;
+
+  function getSubmitButtonDefaultLabel() {
+    return currentMode === "commercial"
+      ? "Request Commercial Bid & Site Walk"
+      : "Request My Free On-Site Estimate";
+  }
+
+  function setMode(mode, { focusTab = false } = {}) {
+    const nextMode = ALLOWED_MODES.has(mode) ? mode : "residential";
+    currentMode = nextMode;
+
+    for (const tab of modeTabs) {
+      const isSelected = tab.getAttribute("data-quote-mode") === nextMode;
+      tab.classList.toggle("is-active", isSelected);
+      tab.setAttribute("aria-selected", String(isSelected));
+      tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+      if (isSelected && focusTab) {
+        tab.focus();
+      }
+    }
+
+    if (companyField) {
+      companyField.hidden = nextMode !== "commercial";
+    }
+
+    if (submitBtn && !submitBtn.disabled) {
+      submitBtn.textContent = getSubmitButtonDefaultLabel();
+    }
+  }
+
+  function clearFieldErrors() {
+    for (const input of Object.values(fieldInputMap)) {
+      if (!input) continue;
+      input.removeAttribute("aria-invalid");
+      const wrap = input.closest(".field");
+      const existing = wrap?.querySelector(".field-error");
+      if (existing) existing.remove();
+    }
+  }
+
+  function showStatus(message, isError = false) {
+    if (!statusEl) return;
+    statusEl.textContent = message || "";
+    statusEl.classList.toggle("is-error", Boolean(isError && message));
+  }
+
+  function applyFieldErrors(errors, summaryMessage) {
+    clearFieldErrors();
+    let firstInvalid = null;
+    for (const [field, message] of Object.entries(errors || {})) {
+      if (!Object.hasOwn(fieldInputMap, field)) continue;
+      const input = fieldInputMap[field];
+      if (!input) continue;
+      input.setAttribute("aria-invalid", "true");
+      if (!firstInvalid) firstInvalid = input;
+
+      const wrap = input.closest(".field");
+      if (wrap) {
+        const errSpan = document.createElement("span");
+        errSpan.className = "field-error";
+        errSpan.setAttribute("role", "alert");
+        errSpan.textContent = String(message);
+        wrap.appendChild(errSpan);
+      }
+    }
+    showStatus(summaryMessage || "Please correct the highlighted fields and try again.", true);
+    if (firstInvalid instanceof HTMLElement) {
+      firstInvalid.focus();
+    }
+  }
+
+  function ensureFallbackCopyControls() {
+    if (!fallbackPanel || !fallbackActionsEl) return;
+    let copyBtn = fallbackPanel.querySelector("#quote-fallback-copy");
+    if (!copyBtn) {
+      copyBtn = document.createElement("button");
+      copyBtn.id = "quote-fallback-copy";
+      copyBtn.type = "button";
+      copyBtn.className = "btn btn-secondary btn-sm";
+      copyBtn.textContent = "Copy Project Summary";
+      fallbackActionsEl.appendChild(copyBtn);
+
+      copyBtn.addEventListener("click", async () => {
+        if (!lastSubmittedSummary) return;
+        let copied = false;
+        try {
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            await navigator.clipboard.writeText(lastSubmittedSummary);
+            copied = true;
+          }
+        } catch {
+          copied = false;
+        }
+        if (!copied) {
+          const summaryBox = fallbackPanel.querySelector("#quote-fallback-summary");
+          if (summaryBox instanceof HTMLTextAreaElement) {
+            summaryBox.select();
+            try {
+              copied = document.execCommand("copy");
+            } catch {
+              copied = false;
+            }
+          }
+        }
+        copyBtn.textContent = copied ? "Summary Copied \u2713" : "Select Summary Below to Copy";
+        setTimeout(() => {
+          copyBtn.textContent = "Copy Project Summary";
+        }, 3000);
+      });
+    }
+
+    let summaryBox = fallbackPanel.querySelector("#quote-fallback-summary");
+    if (!summaryBox) {
+      summaryBox = document.createElement("textarea");
+      summaryBox.id = "quote-fallback-summary";
+      summaryBox.readOnly = true;
+      summaryBox.rows = 6;
+      summaryBox.setAttribute("aria-label", "Formatted project summary to copy");
+      summaryBox.style.cssText =
+        "width:100%; margin-top:12px; padding:10px 12px; font-family:var(--font-mono); font-size:0.78rem; border:1px solid var(--amber-border); border-radius:6px; background:#fff; color:var(--slate-900);";
+      fallbackPanel.appendChild(summaryBox);
+    }
+    summaryBox.value = lastSubmittedSummary;
+  }
+
+  function showSuccess(leadId, payload) {
+    hasSucceeded = true;
+    if (fallbackPanel) {
+      fallbackPanel.hidden = true;
+      fallbackPanel.classList.remove("is-visible");
+    }
+    showStatus("", false);
+    form.hidden = true;
+    form.style.display = "none";
+
+    if (leadIdEl) {
+      leadIdEl.textContent = leadId ? `Reference #${leadId}` : "Request Confirmed";
+    }
+    if (successSummaryEl) {
+      const matLabel = getMaterialLabel(payload.material, "your fence system");
+      const modeLabel = payload.leadType === "commercial" ? "commercial bid" : "free on-site estimate";
+      successSummaryEl.textContent = `Thank you, ${payload.name}. We received your ${modeLabel} request for ${matLabel} in ${payload.city}. Our Dayton team will reach out to ${payload.phone} or ${payload.email} shortly.`;
+    }
+    if (successPanel) {
+      successPanel.hidden = false;
+      successPanel.classList.add("is-visible");
+      successPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  function showFallback(message, payload, leadId = "", keepFormVisible = true) {
+    if (successPanel) {
+      successPanel.hidden = true;
+      successPanel.classList.remove("is-visible");
+    }
+    if (keepFormVisible) {
+      form.hidden = false;
+      form.style.display = "";
+    } else {
+      form.hidden = true;
+      form.style.display = "none";
+    }
+
+    lastSubmittedSummary = buildFormattedLeadSummary(payload, leadId);
+
+    if (fallbackMsgEl) {
+      fallbackMsgEl.textContent =
+        message ||
+        `Online delivery is temporarily unavailable. Use the pre-filled email button below or call ${fallbackPhone} so our Dayton team receives your specs immediately.`;
+    }
+    if (fallbackMailtoEl) {
+      const subject = `Upright Fence ${payload.leadType === "commercial" ? "Commercial Bid" : "Estimate"} Request — ${payload.city || "Dayton, OH"}`;
+      fallbackMailtoEl.setAttribute(
+        "href",
+        `mailto:${fallbackEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lastSubmittedSummary)}`
+      );
+    }
+
+    ensureFallbackCopyControls();
+
+    if (fallbackPanel) {
+      fallbackPanel.hidden = false;
+      fallbackPanel.classList.add("is-visible");
+      fallbackPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+  }
+
+  // Wire WAI-ARIA mode tabs with keyboard support
+  for (let i = 0; i < modeTabs.length; i += 1) {
+    const tab = modeTabs[i];
+    tab.addEventListener("click", () => {
+      setMode(tab.getAttribute("data-quote-mode"), { focusTab: false });
+    });
+    tab.addEventListener("keydown", (event) => {
+      let nextIndex = -1;
+      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        nextIndex = (i + 1) % modeTabs.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = modeTabs.length - 1;
+      }
+      if (nextIndex >= 0) {
+        event.preventDefault();
+        const nextMode = modeTabs[nextIndex].getAttribute("data-quote-mode");
+        setMode(nextMode, { focusTab: true });
+      }
+    });
+  }
+
+  // Wire [data-open-quote-mode="commercial"] triggers on pages with inline #quote-form
+  for (const trigger of openModeTriggers) {
+    trigger.addEventListener("click", (event) => {
+      const targetMode = trigger.getAttribute("data-open-quote-mode");
+      if (!ALLOWED_MODES.has(targetMode)) return;
+      event.preventDefault();
+      setMode(targetMode, { focusTab: false });
+      if (targetMode === "commercial" && materialSelect) {
+        materialSelect.value = "commercial";
+      }
+      if (targetMode === "commercial" && timelineSelect) {
+        timelineSelect.value = "bid";
+      }
+      const section = document.getElementById("estimate") || form;
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (nameInput instanceof HTMLElement) {
+        setTimeout(() => nameInput.focus(), 250);
+      }
+    });
+  }
+
+  // Listen for estimator handoff event on same page
+  document.addEventListener("upright:apply-estimate", (event) => {
+    const detail = event instanceof CustomEvent ? event.detail : null;
+    if (!detail || typeof detail !== "object") return;
+
+    const rawLeadType = typeof detail.leadType === "string" ? detail.leadType.trim().toLowerCase() : "";
+    const rawMaterial = typeof detail.material === "string" ? detail.material.trim().toLowerCase() : "";
+    const isAllowedMaterial = Object.hasOwn(MATERIAL_LABELS, rawMaterial) && ALLOWED_MATERIALS.has(rawMaterial);
+
+    if (ALLOWED_MODES.has(rawLeadType)) {
+      setMode(rawLeadType, { focusTab: false });
+    }
+    if (materialSelect && isAllowedMaterial) {
+      materialSelect.value = rawMaterial;
+    }
+    if (rawLeadType === "commercial" && timelineSelect) {
+      timelineSelect.value = "bid";
+    }
+
+    const clampedFeet = clampPositiveInt(detail.feet, 1, 100000);
+    const clampedHeight = clampPositiveInt(detail.height, 1, 30) ?? 6;
+    const clampedWalk = clampNonNegativeInt(detail.walkGates, 0, 100, 0);
+    const clampedDrive = clampNonNegativeInt(detail.driveGates, 0, 100, 0);
+    const clampedRange = String(detail.range || "").trim().slice(0, 80);
+
+    activeEstimatorData = {
+      ...(clampedFeet !== null ? { feet: clampedFeet } : {}),
+      height: clampedHeight,
+      walkGates: clampedWalk,
+      driveGates: clampedDrive,
+      tearOut: Boolean(detail.tearOut),
+      range: clampedRange,
+    };
+
+    if (notesInput) {
+      notesInput.value = formatEstimateNotes({
+        material: isAllowedMaterial ? rawMaterial : "",
+        materialName: isAllowedMaterial && typeof detail.materialName === "string" ? detail.materialName : "",
+        ...activeEstimatorData,
+      });
+    }
+  });
+
+  // Hydrate from URL query params (?mode=, ?material=, ?city=, ?feet=, ?height=, ?walk=, ?drive=, ?tearout=, ?range=, ?project=)
+  const params = new URLSearchParams(window.location.search);
+  const qMode = (params.get("mode") || "").trim().toLowerCase();
+  const qMaterial = (params.get("material") || "").trim().toLowerCase();
+  const qCity = (params.get("city") || "").trim();
+  const qProject = (params.get("project") || "").trim();
+  const qFeet = params.get("feet");
+  const qHeight = params.get("height");
+  const qWalk = params.get("walk");
+  const qDrive = params.get("drive");
+  const qTearout = params.get("tearout");
+  const qRange = (params.get("range") || "").trim();
+
+  if (ALLOWED_MODES.has(qMode)) {
+    currentMode = qMode;
+  } else if (qMaterial === "commercial") {
+    currentMode = "commercial";
+  }
+
+  setMode(currentMode, { focusTab: false });
+
+  if (materialSelect && ALLOWED_MATERIALS.has(qMaterial)) {
+    materialSelect.value = qMaterial;
+  }
+  if (currentMode === "commercial" && timelineSelect && !params.get("timeline")) {
+    timelineSelect.value = "bid";
+  }
+  if (cityInput && qCity) {
+    cityInput.value = qCity.slice(0, 100);
+  }
+
+  const clampedFeet = clampPositiveInt(qFeet, 1, 100000);
+  if (clampedFeet !== null) {
+    const walkGates = clampNonNegativeInt(qWalk, 0, 100, 0);
+    const driveGates = clampNonNegativeInt(qDrive, 0, 100, 0);
+    const height = clampPositiveInt(qHeight, 1, 30) ?? 6;
+    const tearOut = qTearout === "1" || qTearout === "true";
+
+    activeEstimatorData = {
+      feet: clampedFeet,
+      height,
+      walkGates,
+      driveGates,
+      tearOut,
+      range: qRange.slice(0, 80),
+    };
+
+    if (notesInput && !notesInput.value.trim()) {
+      const safeMaterialKey = ALLOWED_MATERIALS.has(materialSelect?.value)
+        ? materialSelect.value
+        : ALLOWED_MATERIALS.has(qMaterial)
+          ? qMaterial
+          : "cedar";
+      notesInput.value = formatEstimateNotes({
+        material: safeMaterialKey,
+        ...activeEstimatorData,
+      });
+    }
+  } else if (qProject && notesInput && !notesInput.value.trim()) {
+    notesInput.value = `Interested in a project similar to: ${qProject.slice(0, 200)}`;
+  }
+
+  // Clear individual field error on input
+  for (const input of Object.values(fieldInputMap)) {
+    if (!input) continue;
+    input.addEventListener("input", () => {
+      if (input.getAttribute("aria-invalid") === "true") {
+        input.removeAttribute("aria-invalid");
+        const wrap = input.closest(".field");
+        const err = wrap?.querySelector(".field-error");
+        if (err) err.remove();
+      }
+    });
+  }
+
+  async function tryDirectFormspree(payload) {
+    if (!directFormspreeId) return null;
+    try {
+      const res = await fetch(`https://formspree.io/f/${encodeURIComponent(directFormspreeId)}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        return { ok: true, leadId: `UF-FS-${Date.now().toString(36).toUpperCase().slice(-6)}` };
+      }
+      return null;
+    } catch {
+      return null;
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (isSubmitting || hasSucceeded) return;
+    clearFieldErrors();
+
+    const rawWebsite = websiteInput ? String(websiteInput.value || "") : "";
+    const selectedTimeline = timelineSelect ? String(timelineSelect.value || "asap").trim().toLowerCase() : "asap";
+    const selectedMaterial = materialSelect ? String(materialSelect.value || "").trim().toLowerCase() : "";
+
+    const payload = {
+      leadType: currentMode,
+      name: String(nameInput?.value || "").trim(),
+      phone: String(phoneInput?.value || "").trim(),
+      email: String(emailInput?.value || "").trim(),
+      city: String(cityInput?.value || "").trim(),
+      company: currentMode === "commercial" ? String(companyInput?.value || "").trim() : "",
+      material: selectedMaterial,
+      timeline: ALLOWED_TIMELINES.has(selectedTimeline) ? selectedTimeline : "asap",
+      notes: String(notesInput?.value || "").trim(),
+      website: rawWebsite,
+      source: {
+        pageUrl: window.location.href.slice(0, 500),
+        pageTitle: (document.title || "").slice(0, 200),
+        referrer: (document.referrer || "").slice(0, 500),
+        utm: collectUtmParams(),
+      },
+    };
+
+    if (activeEstimatorData) {
+      payload.estimator = activeEstimatorData;
+    }
+
+    // Run client-side validation for normal users (if honeypot filled, submit to server for silent handling)
+    if (!rawWebsite.trim()) {
+      const clientErrors = validateLeadClient(payload);
+      if (Object.keys(clientErrors).length > 0) {
+        applyFieldErrors(clientErrors, "Please correct the highlighted fields and try again.");
+        return;
+      }
+    }
+
+    isSubmitting = true;
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending Request\u2026";
+    }
+    showStatus("Sending your request to our Dayton team\u2026", false);
+
+    try {
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(payload),
+      });
+
+      const contentType = response.headers.get("content-type") || "";
+      const isJson = contentType.includes("application/json");
+      const body = isJson ? await response.json().catch(() => null) : null;
+
+      if (response.ok && body && body.ok === true) {
+        showSuccess(body.leadId || "", payload);
+        return;
+      }
+
+      if (response.status === 400 && body && body.code === "VALIDATION_ERROR") {
+        applyFieldErrors(body.errors || {}, body.message || "Please correct the highlighted fields.");
+        return;
+      }
+
+      if (response.status === 400 || response.status === 413) {
+        showStatus(body?.message || "Unable to submit your request. Please check your entries and try again.", true);
+        return;
+      }
+
+      if (response.status === 503 || response.status === 404 || response.status === 405 || !isJson) {
+        const directRes = await tryDirectFormspree(payload);
+        if (directRes?.ok) {
+          showSuccess(directRes.leadId, payload);
+          return;
+        }
+        showStatus("", false);
+        showFallback(
+          body?.message ||
+            `Online form delivery is not yet configured on this host. Click "Email Estimate Details" below with your project info pre-filled, copy your summary, or call ${fallbackPhone} directly.`,
+          payload,
+          "",
+          true
+        );
+        return;
+      }
+
+      // 502 UPSTREAM_ERROR or other 5xx — keep form visible for retry AND show honest fallback
+      showStatus(
+        `Temporary delivery issue — you can try submitting again, use the pre-filled email option below, or call ${fallbackPhone}.`,
+        true
+      );
+      showFallback(
+        body?.message ||
+          `We hit a temporary connection error delivering to our CRM. Try submitting again, send the pre-filled email below, or call ${fallbackPhone}.`,
+        payload,
+        body?.leadId || "",
+        true
+      );
+    } catch {
+      const directRes = await tryDirectFormspree(payload);
+      if (directRes?.ok) {
+        showSuccess(directRes.leadId, payload);
+        return;
+      }
+      showStatus(
+        `Network error — please try again, use the pre-filled email button below, or call ${fallbackPhone}.`,
+        true
+      );
+      showFallback(
+        `Could not reach the estimate submission endpoint from this connection. Send your pre-filled details by email, copy your project summary, or call ${fallbackPhone}.`,
+        payload,
+        "",
+        true
+      );
+    } finally {
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = hasSucceeded;
+        submitBtn.textContent = getSubmitButtonDefaultLabel();
+      }
+    }
+  });
+}

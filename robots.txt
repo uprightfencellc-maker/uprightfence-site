@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://uprightfence.com/sitemap.xml

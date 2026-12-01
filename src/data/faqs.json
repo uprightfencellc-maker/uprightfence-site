@@ -1,0 +1,124 @@
+{
+  "residential": [
+    {
+      "id": "res-timeline",
+      "category": "residential",
+      "question": "How fast can Upright Fence schedule my estimate and installation?",
+      "answer": "We respond promptly during business hours (Mon–Fri 7am–5pm, Sat 9am–2pm) to book your free on-site measurement. Once municipal permits (if required) and OHIO811 utility markings are complete, most residential fence builds finish in 1 to 2 days.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "res-tearout",
+      "category": "residential",
+      "question": "Do you remove and haul away my old leaning fence?",
+      "answer": "Yes. We handle complete fence replacements including removal of old panels, posts, and job-site debris, followed by a magnetic hardware sweep. Tear-out is broken out cleanly as a line item on your written quote.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "res-frost-line",
+      "category": "residential",
+      "question": "Why do fences lean in Dayton, and how deep do you set posts?",
+      "answer": "Miami Valley clay retains moisture and expands during Ohio freeze-thaw winters. Shallow posts heave and tilt within a few seasons. We set posts 30–36\"+ deep below the frost line in crowned concrete with base drainage so your fence stays plumb.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "res-slopes",
+      "category": "residential",
+      "question": "Can you install a fence on a sloped yard without leaving gaps for dogs?",
+      "answer": "Yes. Depending on the fence system and yard grade, we rack aluminum panels smoothly to follow rolling terrain or custom-step wood and vinyl runs with tight ground clearance so pets stay safely contained.",
+      "featuredOnHome": false
+    }
+  ],
+  "commercial": [
+    {
+      "id": "com-turnkey-gates",
+      "category": "commercial",
+      "question": "Can you install both the commercial fence and the automatic gate operator?",
+      "answer": "Yes. We install complete commercial perimeter systems and automated cantilever slide or swing gates with access control (keypad pedestals, card readers, cellular intercoms, and safety loops) so you work with one accountable Dayton contractor.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "com-coi-gc",
+      "category": "commercial",
+      "question": "Do you provide Certificates of Insurance (COI) and work with General Contractors?",
+      "answer": "Yes. Upright Fence LLC is licensed and insured, issues COIs promptly for property managers and GCs, and coordinates phased schedules around active deliveries, warehouses, schools, and municipal projects.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "com-dumpster",
+      "category": "commercial",
+      "question": "Do you build commercial dumpster enclosures and utility cages to plan spec?",
+      "answer": "Yes. We fabricate and install steel-framed privacy dumpster enclosures, bollard protection, heavy-duty double swing gates with drop-rod canes, and secure equipment cages built to municipal site-plan specifications.",
+      "featuredOnHome": false
+    }
+  ],
+  "permits": [
+    {
+      "id": "perm-help",
+      "category": "permits",
+      "question": "Do I need a fence permit in Dayton or surrounding suburbs?",
+      "answer": "It depends on your exact municipality. Dayton, Kettering, Beavercreek, Centerville, Oakwood, Vandalia, Englewood, Bellbrook, and Springboro require zoning or building permits, while standard residential 6' fences in Huber Heights and Springfield generally do not. Use our 11-city Permit Checker or ask us during your on-site measure.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "perm-hoa",
+      "category": "permits",
+      "question": "Will you help with HOA Architectural Review Board (ARB) paperwork?",
+      "answer": "Yes. We provide clear property-line layout drawings, height specs, and material/color details formatted for Beavercreek, Centerville, Springboro, and Huber Heights HOA review boards.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "perm-811",
+      "category": "permits",
+      "question": "Who handles calling OHIO811 before digging?",
+      "answer": "We coordinate public utility locate tickets through OHIO811 48–72 hours prior to excavation. Homeowners only need to flag private underground lines such as invisible dog fences, irrigation, or detached shed power.",
+      "featuredOnHome": false
+    }
+  ],
+  "warranty": [
+    {
+      "id": "war-coverage",
+      "category": "warranty",
+      "question": "What warranties come with an Upright Fence installation?",
+      "answer": "Every installation is backed by written Upright Fence LLC workmanship coverage (covering post plumbness, framing, and gate operation) paired with applicable manufacturer material warranties (including limited lifetime coverage on virgin vinyl and powder-coated aluminum systems). Full terms are clearly written on your contract.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "war-wood-weathering",
+      "category": "warranty",
+      "question": "How should I care for Western Red Cedar in Ohio's climate?",
+      "answer": "Western Red Cedar naturally resists rot and insects. Allowing fresh cedar to acclimate before applying a UV-blocking penetrating stain or sealer helps preserve its warm tone and minimize natural surface checking through Ohio summers and winters.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "war-service",
+      "category": "warranty",
+      "question": "Who do I call if a gate needs adjustment after installation?",
+      "answer": "Call our Dayton office directly at (937) 802-4080 or email estimates@uprightfence.com. Because we are locally owned and operated in Dayton, you speak directly with our team — never an out-of-state franchise call center.",
+      "featuredOnHome": false
+    }
+  ],
+  "general": [
+    {
+      "id": "gen-dayton-disambiguation",
+      "category": "general",
+      "question": "Are you the Upright Fence located in Dayton, Ohio?",
+      "answer": "Yes! Upright Fence LLC is 100% locally owned and operated by Mathew J. Gregg at 4231 Old Troy Pike, Dayton, OH 45404 ((937) 802-4080), serving Montgomery, Greene, Miami, and Clark counties since 2017. We are not affiliated with similarly named fence contractors in Westland, MI, Corriganville, MD, or Portsmouth, NH.",
+      "featuredOnHome": true
+    },
+    {
+      "id": "gen-cost",
+      "category": "general",
+      "question": "How much does a new fence cost in Dayton, Ohio?",
+      "answer": "Installed residential pricing in the Miami Valley typically ranges from ~$20–$30/ft for chain-link, ~$32–$44/ft for Western Red Cedar, ~$34–$50/ft for ornamental aluminum, and ~$38–$54/ft for heavy-wall vinyl privacy (subject to a $1,800 project minimum, gates, slope, and tear-out). Try our instant Fence Estimator for a 30-second ballpark.",
+      "featuredOnHome": false
+    },
+    {
+      "id": "gen-winter",
+      "category": "general",
+      "question": "Do you install fences year-round in the Miami Valley?",
+      "answer": "Yes, weather permitting. We install throughout spring, summer, fall, and mild Ohio winter stretches whenever ground conditions allow proper frost-depth footing excavation and concrete curing.",
+      "featuredOnHome": false
+    }
+  ]
+}

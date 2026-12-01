@@ -1,0 +1,45 @@
+# ==============================================================================
+# Upright Fence LLC — Cloudflare Pages & Netlify Compatible Static Redirects
+#
+# Notes for both Cloudflare Pages and Netlify:
+# 1. /api/* rules are intentionally omitted: Cloudflare Pages routes /api/quote
+#    automatically via functions/api/quote.js (and _redirects cannot invoke
+#    Pages Functions), while Netlify routes /api/quote and /api/health via
+#    netlify.toml.
+# 2. /index.html -> / and directory slash rules (e.g. /residential -> /residential/)
+#    are intentionally omitted: Cloudflare Pages canonicalizes index.html and
+#    directory routes natively, and explicit rules trigger infinite-loop warnings.
+# 3. Force (!) flags and 404 status lines are intentionally omitted for strict
+#    Cloudflare Pages compatibility (Cloudflare Pages serves /404.html natively).
+# ==============================================================================
+
+/home.html            /                                 301
+/home                 /                                 301
+/residential.html     /residential/                     301
+/commercial.html      /commercial/                      301
+/gallery.html         /gallery/                         301
+/about.html           /about/                           301
+/contact.html         /contact/                         301
+/privacy-policy.html  /privacy-policy/                  301
+/privacy.html         /privacy-policy/                  301
+/privacy              /privacy-policy/                  301
+/service-areas.html   /service-areas/                   301
+/about-us             /about/                           301
+/contact-us           /contact/                         301
+/services             /residential/                     301
+/fences               /residential/                     301
+/tools                /tools/fence-estimator/           301
+/residential-fencing  /residential/                     301
+/commercial-fencing   /commercial/                      301
+/automatic-gates      /commercial/automatic-gates/      301
+/wood-fence           /fences/wood-cedar/               301
+/vinyl-fence          /fences/vinyl/                    301
+/aluminum-fence       /fences/aluminum-pool/            301
+/chain-link-fence     /fences/chain-link/               301
+/estimator            /tools/fence-estimator/           301
+/estimate             /tools/fence-estimator/           301
+/quote                /contact/                         301
+/permits              /tools/permit-checker/            301
+/cost-guide           /tools/dayton-fence-cost-guide/   301
+/faq                  /tools/faq-material-comparison/   301
+/areas                /service-areas/                   301

@@ -1,0 +1,81 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    name: Build, Verify & Unit Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Verify site integrity
+        run: npm run verify
+
+      - name: Install Playwright Chromium for client test suite
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow playwright
+          python3 -m playwright install --with-deps chromium
+
+      - name: Run unit and deployment config tests
+        run: npm test
+
+  e2e:
+    name: End-to-End Browser & CRM Tests
+    needs: build-and-test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python E2E dependencies (Pillow & Playwright)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow playwright
+
+      - name: Install Playwright Chromium browser
+        run: python3 -m playwright install --with-deps chromium
+
+      - name: Build static site
+        run: npm run build
+
+      - name: Run E2E test suite
+        run: npm run test:e2e

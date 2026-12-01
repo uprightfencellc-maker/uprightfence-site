@@ -1,0 +1,15 @@
+{
+  "endpoint": "/api/quote",
+  "directFormspreeId": "",
+  "fallbackEmail": "estimates@uprightfence.com",
+  "fallbackPhone": "(937) 802-4080",
+  "fallbackPhoneHref": "tel:9378024080",
+  "defaultMode": "residential",
+  "supportedModes": ["residential", "commercial"],
+  "timelines": [
+    { "value": "asap", "label": "As soon as possible" },
+    { "value": "30days", "label": "Within 30 days" },
+    { "value": "60days", "label": "1–3 months (planning / HOA)" },
+    { "value": "bid", "label": "Commercial bid / spec review" }
+  ]
+}

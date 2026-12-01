@@ -1,0 +1,140 @@
+{
+  "name": "Upright Fence",
+  "legalName": "Upright Fence LLC",
+  "alternateName": "Upright Fence Dayton",
+  "tagline": "Built Upright. Built for the Miami Valley.",
+  "siteUrl": "https://uprightfence.com",
+  "owner": "Mathew J. Gregg",
+  "ownerTitle": "Owner & Founder",
+  "foundedDate": "2017-01-01",
+  "foundedYear": 2017,
+  "incorporatedDate": "2021-09-06",
+  "priceRange": "$$",
+  "phoneDisplay": "(937) 802-4080",
+  "phoneE164": "+1-937-802-4080",
+  "phoneHref": "tel:9378024080",
+  "email": "estimates@uprightfence.com",
+  "legacyEmail": "Uprightfencellc@gmail.com",
+  "address": {
+    "street": "4231 Old Troy Pike",
+    "city": "Dayton",
+    "state": "OH",
+    "zip": "45404",
+    "zipPlus4": "45404-1329",
+    "county": "Montgomery County",
+    "country": "US",
+    "full": "4231 Old Troy Pike, Dayton, OH 45404"
+  },
+  "geo": {
+    "latitude": 39.8112,
+    "longitude": -84.1518,
+    "approximate": true
+  },
+  "hours": {
+    "display": "Mon–Fri 7am–5pm · Sat 9am–2pm",
+    "fullDisplay": "Mon–Fri 7:00am–5:00pm, Sat 9:00am–2:00pm, Sun Closed",
+    "schema": [
+      {
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "07:00",
+        "closes": "17:00"
+      },
+      {
+        "dayOfWeek": ["Saturday"],
+        "opens": "09:00",
+        "closes": "14:00"
+      }
+    ]
+  },
+  "ratings": {
+    "googleScore": "5.0",
+    "googleCount": 54,
+    "googleCountDisplay": "54+",
+    "angiScore": "5.0",
+    "bbbRating": "A+",
+    "bbbAccreditedSince": "2024-04-15",
+    "bbbAccreditedDisplay": "April 15, 2024",
+    "bbbUrl": "https://www.bbb.org/us/oh/dayton/profile/fence-contractors/upright-fence-0322-1440091586",
+    "angiUrl": "https://www.angi.com/companylist/us/oh/springfield/upright-fence-llc-reviews-1.htm",
+    "homeAdvisorUrl": "https://www.homeadvisor.com/rated.Uprightfencellc.126094904.html",
+    "googleReviewUrl": "https://www.google.com/search?q=Upright+Fence+Dayton+OH+937-802-4080+reviews",
+    "leaveReviewUrl": "https://www.google.com/search?q=Upright+Fence+Dayton+OH+937-802-4080+reviews"
+  },
+  "social": {
+    "facebook": "",
+    "instagram": "",
+    "houzz": ""
+  },
+  "credentials": [
+    "BBB A+ Accredited (Since Apr 2024)",
+    "Fence Workers of America Member",
+    "Licensed & Insured",
+    "Locally Owned in Dayton Since 2017",
+    "Free Written Itemized Estimates"
+  ],
+  "freeEstimates": true,
+  "emergencyServices": false,
+  "serviceCounties": [
+    "Montgomery County, OH",
+    "Greene County, OH",
+    "Miami County, OH",
+    "Clark County, OH"
+  ],
+  "secondaryCities": [
+    "Miamisburg",
+    "West Carrollton",
+    "Trotwood",
+    "Brookville",
+    "Clayton",
+    "Tipp City",
+    "Troy",
+    "Fairborn",
+    "Xenia",
+    "New Carlisle"
+  ],
+  "warranty": {
+    "headline": "Backed by Written Workmanship & Manufacturer Warranties",
+    "summary": "Every Upright Fence installation is set 30–36\"+ deep below the Miami Valley frost line and backed by written workmanship coverage alongside manufacturer material warranties.",
+    "workmanship": {
+      "title": "Upright Fence Workmanship Warranty",
+      "durationLabel": "Written Contract Coverage (Confirmed on Your Proposal)",
+      "summary": "Covers post setting and plumb alignment, structural rail framing, gate hinge/latch operation, and installation craftsmanship.",
+      "highlights": [
+        "30–36\"+ frost-line concrete footings engineered for Miami Valley clay",
+        "Gate alignment and hardware operation verified at final walkthrough",
+        "Direct local Dayton owner accountability — no national call centers"
+      ]
+    },
+    "materials": [
+      {
+        "system": "Vinyl Privacy & Ranch Rail",
+        "coverage": "Manufacturer Limited Lifetime Warranty (product-line terms cover peeling, flaking, blistering, and abnormal discoloration)"
+      },
+      {
+        "system": "Ornamental Aluminum & Pool",
+        "coverage": "Manufacturer Limited Lifetime Finish Warranty (powder-coat finish & rust-free aluminum structural coverage)"
+      },
+      {
+        "system": "Western Red Cedar & Treated Wood",
+        "coverage": "Structural-grade lumber & corrosion-resistant fasteners (natural timber weathering characteristics detailed in writing)"
+      },
+      {
+        "system": "Automatic Gate Operators",
+        "coverage": "Manufacturer Operator & Access Electronics Warranty (per specified LiftMaster, DoorKing, or commercial operator unit)"
+      }
+    ],
+    "claimPhone": "(937) 802-4080",
+    "claimEmail": "estimates@uprightfence.com",
+    "disclaimer": "Exact workmanship warranty duration, manufacturer coverage limits, and standard exclusions (such as severe storm impacts or third-party damage) are detailed in full on your written Upright Fence LLC contract."
+  },
+  "financing": {
+    "enabled": false,
+    "defaultTermMonths": 48,
+    "estimatedApr": 9.99,
+    "providerName": "",
+    "providerUrl": "",
+    "disclaimer": "Estimated monthly payment is illustrative only; financing availability, APR, and terms are subject to lender approval."
+  },
+  "disambiguationNote": "Upright Fence LLC is 100% locally owned and operated in Dayton, Ohio (4231 Old Troy Pike, Dayton, OH 45404 · (937) 802-4080), serving Montgomery, Greene, Miami, and Clark counties since 2017. We are not affiliated with similarly named contractors in Westland, MI, Corriganville, MD, or Portsmouth, NH.",
+  "copyrightYear": 2026
+}

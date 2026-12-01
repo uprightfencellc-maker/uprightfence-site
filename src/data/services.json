@@ -1,0 +1,510 @@
+{
+  "estimatorDefaults": {
+    "defaultMaterial": "cedar",
+    "defaultFeet": 160,
+    "minFeet": 40,
+    "maxFeet": 500,
+    "stepFeet": 10,
+    "defaultHeight": 6,
+    "minJob": 1800,
+    "minSpread": 650,
+    "tearOutPerFt": 6,
+    "tearOutHighMultiplier": 1,
+    "gateHighMultiplier": 1,
+    "heightMultipliers": {
+      "4": 0.88,
+      "6": 1.0,
+      "8": 1.24
+    },
+    "walkGateMax": 4,
+    "driveGateMax": 3
+  },
+  "estimatorSystems": {
+    "cedar": {
+      "key": "cedar",
+      "serviceSlug": "wood-cedar",
+      "name": "Western Red Cedar Privacy",
+      "shortLabel": "Western Red Cedar",
+      "subLabel": "Privacy, board-on-board, horizontal",
+      "lowPerFt": 32,
+      "highPerFt": 44,
+      "walkGateCost": 420,
+      "driveGateCost": 1050,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1–2 Days (after permit & 811)",
+      "note": "Set on deep 30–36\"+ frost-line concrete posts with rust-resistant fasteners.",
+      "zoningWarning": ""
+    },
+    "vinyl": {
+      "key": "vinyl",
+      "serviceSlug": "vinyl",
+      "name": "Low-Maintenance Vinyl Privacy",
+      "shortLabel": "Vinyl Privacy",
+      "subLabel": "Low-maintenance white or tan",
+      "lowPerFt": 38,
+      "highPerFt": 54,
+      "walkGateCost": 520,
+      "driveGateCost": 1350,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1–2 Days (after permit & 811)",
+      "note": "Heavy-wall virgin vinyl with aluminum-reinforced gate posts engineered for Ohio wind & freeze-thaw.",
+      "zoningWarning": ""
+    },
+    "aluminum": {
+      "key": "aluminum",
+      "serviceSlug": "aluminum-pool",
+      "name": "Ornamental Aluminum / Pool",
+      "shortLabel": "Ornamental Aluminum",
+      "subLabel": "Pool-code, HOA & front yards",
+      "lowPerFt": 34,
+      "highPerFt": 50,
+      "walkGateCost": 480,
+      "driveGateCost": 1250,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1–2 Days (after permit & 811)",
+      "note": "Pool-code compliant spacing with self-closing, self-latching hardware & rackable slope panels.",
+      "zoningWarning": ""
+    },
+    "chainlink": {
+      "key": "chainlink",
+      "serviceSlug": "chain-link",
+      "name": "Residential Black / Galvanized Chain-Link",
+      "shortLabel": "Chain-Link",
+      "subLabel": "Black vinyl-coated or galvanized",
+      "lowPerFt": 20,
+      "highPerFt": 30,
+      "walkGateCost": 320,
+      "driveGateCost": 850,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1 Day (typical residential yard)",
+      "note": "Black vinyl-coated or galvanized steel with bottom tension wire for reliable pet containment.",
+      "zoningWarning": "Local Zoning Notice: Residential chain-link is prohibited citywide in Beavercreek and Huber Heights, and restricted to rear-yard factory vinyl-coated fencing in Kettering."
+    },
+    "commercial": {
+      "key": "commercial",
+      "serviceSlug": "automatic-gates",
+      "name": "Commercial Security & Automatic Gate",
+      "shortLabel": "Commercial Security / Automatic Gate",
+      "subLabel": "Industrial perimeter, steel fencing & automated entry systems",
+      "lowPerFt": 42,
+      "highPerFt": 68,
+      "walkGateCost": 650,
+      "driveGateCost": 4800,
+      "tearOutPerFt": 8,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "Custom schedule coordinated with site / GC",
+      "note": "Heavy-gauge commercial perimeter or automated cantilever/swing gate operator integration with safety loops.",
+      "zoningWarning": ""
+    }
+  },
+  "services": [
+    {
+      "key": "cedar",
+      "estimatorKey": "cedar",
+      "slug": "wood-cedar",
+      "route": "fences/wood-cedar/",
+      "category": "residential",
+      "categoryLabel": "Residential Privacy & Custom",
+      "name": "Wood & Western Red Cedar Fences",
+      "shortName": "Wood & Cedar",
+      "bestFor": "Backyard privacy, natural warmth, custom horizontal & board-on-board builds",
+      "priceDisplay": "~$32–$44 / ft",
+      "summary": "Board-on-board, horizontal cedar, shadowbox, and classic picket layouts built with corrosion-resistant fasteners and 30–36\"+ frost-depth footings.",
+      "lowPerFt": 32,
+      "highPerFt": 44,
+      "walkGateCost": 420,
+      "driveGateCost": 1050,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1–2 Days (after permit & 811)",
+      "note": "Set on deep 30–36\"+ frost-line concrete posts with rust-resistant fasteners. Pressure-treated pine options are also available (~$26–$36/ft).",
+      "zoningWarning": "",
+      "styles": [
+        "6' Board-on-Board Privacy with Cap Rail (zero sightline gaps)",
+        "Modern Horizontal Western Red Cedar with Heavy-Duty Steel Posts",
+        "Good-Neighbor Shadowbox & Classic Dog-Ear Privacy",
+        "Pressure-Treated Pine Privacy (~$26–$36/ft value option)"
+      ],
+      "specs": [
+        "30–36\"+ frost-line concrete footings with crowned drainage collars",
+        "Select Western Red Cedar pickets or structural pressure-treated pine",
+        "Optional galvanized steel post upgrades (PostMaster / round steel) to prevent ground-line rot",
+        "Ring-shank stainless or hot-dip galvanized fasteners — zero rust streaks",
+        "Heavy-duty anti-sag welded steel or braced wood gate frames"
+      ],
+      "warrantySummary": "Written Upright Fence LLC workmanship warranty covering plumb post setting, framing, and gate hardware; structural-grade lumber & fastener specifications detailed in writing.",
+      "image": {
+        "webp": "assets/img/hero-cedar-fence.webp",
+        "webpSm": "assets/img/hero-cedar-fence-800.webp",
+        "jpg": "assets/img/hero-cedar-fence.jpg",
+        "width": 960,
+        "height": 536,
+        "alt": "Custom horizontal Western Red Cedar privacy fence installed in Dayton OH by Upright Fence",
+        "svgType": "wood-bob",
+        "isStarterPhoto": true
+      },
+      "faqs": [
+        {
+          "question": "Should I choose Western Red Cedar or pressure-treated pine in Dayton?",
+          "answer": "Western Red Cedar naturally resists rot, cupping, and insects while holding a warm architectural tone, making it our top recommendation for privacy fences (~$32–$44/ft). Pressure-treated pine (~$26–$36/ft) offers a budget-friendly alternative when set on proper frost-depth footings."
+        },
+        {
+          "question": "Can you install steel posts behind a cedar privacy fence?",
+          "answer": "Yes. Concealed galvanized steel posts set 36\" deep in concrete give you the crisp look of natural cedar while eliminating ground-line wood post rot in damp Miami Valley clay."
+        }
+      ]
+    },
+    {
+      "key": "vinyl",
+      "estimatorKey": "vinyl",
+      "slug": "vinyl",
+      "route": "fences/vinyl/",
+      "category": "residential",
+      "categoryLabel": "Zero-Painting Privacy",
+      "name": "Vinyl Privacy & Ranch Rail Fences",
+      "shortName": "Vinyl Privacy",
+      "bestFor": "Zero-maintenance full privacy, pool perimeters, HOA-friendly white/tan/slate colors",
+      "priceDisplay": "~$38–$54 / ft",
+      "summary": "Heavy-wall virgin vinyl panels that never rot, warp, or need staining. Engineered with reinforced rails and aluminum gate inserts to resist Ohio wind loads.",
+      "lowPerFt": 38,
+      "highPerFt": 54,
+      "walkGateCost": 520,
+      "driveGateCost": 1350,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1–2 Days (after permit & 811)",
+      "note": "Heavy-wall virgin vinyl with reinforced gate posts engineered for Ohio wind & freeze-thaw.",
+      "zoningWarning": "",
+      "styles": [
+        "6' Tongue-and-Groove Solid Privacy (White, Tan, Driftwood, Charcoal)",
+        "Privacy with Decorative Lattice or Spindle Accent Top",
+        "Semi-Privacy Spaced Picket & Scalloped Yard Styles",
+        "3-Rail & 4-Rail Estate Ranch Vinyl"
+      ],
+      "specs": [
+        "100% virgin UV-stabilized PVC extrusion — resists yellowing and winter brittleness",
+        "5\"×5\" heavy-wall line posts set 30–36\"+ deep in concrete footings",
+        "Internal aluminum I-beam stiffeners in all hinge & latch gate posts",
+        "Steel-reinforced bottom rails to prevent summer sagging",
+        "Stainless-steel adjustable self-closing hinges and lockable latches"
+      ],
+      "warrantySummary": "Paired with Manufacturer Limited Lifetime Vinyl Warranty (peeling, flaking, blistering, abnormal discoloration) plus Upright Fence written workmanship coverage.",
+      "image": {
+        "webp": "",
+        "webpSm": "",
+        "jpg": "",
+        "width": 400,
+        "height": 220,
+        "alt": "Architectural elevation of 6-foot tongue-and-groove heavy-wall vinyl privacy fence",
+        "svgType": "vinyl-privacy",
+        "isStarterPhoto": false
+      },
+      "faqs": [
+        {
+          "question": "Does vinyl fencing crack during freezing Ohio winters?",
+          "answer": "Cheap thin-wall big-box vinyl can turn brittle in sub-zero cold. We install heavy-wall virgin vinyl engineered with UV inhibitors and impact modifiers, set below the frost line with reinforced rails."
+        },
+        {
+          "question": "How do you keep heavy vinyl gates from sagging?",
+          "answer": "Every vinyl gate post receives an internal structural aluminum insert anchored deep in the concrete footing, paired with heavy-duty stainless hinges and welded gate frames."
+        }
+      ]
+    },
+    {
+      "key": "aluminum",
+      "estimatorKey": "aluminum",
+      "slug": "aluminum-pool",
+      "route": "fences/aluminum-pool/",
+      "category": "residential",
+      "categoryLabel": "Pools, Front Yards & HOAs",
+      "name": "Ornamental Aluminum & Pool Fences",
+      "shortName": "Aluminum & Pool",
+      "bestFor": "Inground pool safety codes, sloped yards, open views, and strict HOA subdivisions",
+      "priceDisplay": "~$34–$50 / ft",
+      "summary": "Rust-free powder-coated aluminum with pool-code picket spacing and self-closing, self-latching gates. Rackable panels follow rolling Greene & Montgomery County slopes cleanly.",
+      "lowPerFt": 34,
+      "highPerFt": 50,
+      "walkGateCost": 480,
+      "driveGateCost": 1250,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1–2 Days (after permit & 811)",
+      "note": "Pool-code compliant spacing with self-closing, self-latching hardware & rackable slope panels.",
+      "zoningWarning": "",
+      "styles": [
+        "48\" & 54\" BOCA / IRC Pool-Code Flush-Bottom Flat-Top",
+        "3-Rail Classic Spear-Top & Pressed-Point Ornamental",
+        "Puppy-Picket Bottom Spacing (tighter lower pickets for small dogs)",
+        "Estate Arched Double Drive & Walk Entry Gates"
+      ],
+      "specs": [
+        "AAMA-2604 architectural powder-coated finish that never rusts or flakes",
+        "Pool-code compliant <4\" picket spacing & 45\" minimum mid-rail separation",
+        "MagnaLatch magnetic top-pull safety latches & TruClose self-closing hinges",
+        "Rackable panel geometry follows rolling Bellbrook & Beavercreek grades without bottom gaps",
+        "Concealed stainless-steel fasteners and frost-depth concrete footings"
+      ],
+      "warrantySummary": "Backed by Manufacturer Limited Lifetime Finish & Structural Aluminum Warranty alongside written Upright Fence installation workmanship coverage.",
+      "image": {
+        "webp": "",
+        "webpSm": "",
+        "jpg": "",
+        "width": 400,
+        "height": 220,
+        "alt": "Architectural elevation of 4-to-5-foot pool-code ornamental aluminum fence",
+        "svgType": "aluminum-pool",
+        "isStarterPhoto": false
+      },
+      "faqs": [
+        {
+          "question": "Will an ornamental aluminum fence pass local Dayton & suburb pool inspections?",
+          "answer": "Yes. We verify your municipality's exact height minimum (for example, 48\" in Springboro/Dayton vs. 60\" in Huber Heights), picket clearance, and outward-swinging self-closing MagnaLatch gate specs before ordering materials."
+        },
+        {
+          "question": "Can aluminum fencing keep small dogs inside on a sloped yard?",
+          "answer": "Yes. Aluminum racks smoothly along grade changes, and we offer tight-spaced 'puppy picket' lower panels that keep even small breeds safely contained."
+        }
+      ]
+    },
+    {
+      "key": "chainlink",
+      "estimatorKey": "chainlink",
+      "slug": "chain-link",
+      "route": "fences/chain-link/",
+      "category": "residential",
+      "categoryLabel": "Pets & Property Lines",
+      "name": "Chain-Link Fencing (Black Vinyl & Galvanized)",
+      "shortName": "Chain-Link",
+      "bestFor": "Budget-friendly pet containment, large acreage boundaries, and durable utility runs",
+      "priceDisplay": "~$20–$30 / ft",
+      "summary": "Durable, cost-effective containment in black vinyl-coated or commercial galvanized steel — tightly stretched with bottom tension wire so dogs cannot push underneath.",
+      "lowPerFt": 20,
+      "highPerFt": 30,
+      "walkGateCost": 320,
+      "driveGateCost": 850,
+      "tearOutPerFt": 6,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1 Day (typical residential yard)",
+      "note": "Black vinyl-coated or galvanized steel with bottom tension wire for reliable pet containment.",
+      "zoningWarning": "Local Zoning Notice: Residential chain-link is prohibited citywide in Beavercreek and Huber Heights, and restricted to rear-yard factory vinyl-coated fencing in Kettering.",
+      "styles": [
+        "4' & 5' Black Vinyl-Coated (PVC) Residential Yard Containment",
+        "4' & 6' Hot-Dip Galvanized Steel Boundary Fencing",
+        "Heavy-Gauge 9-Gauge Commercial Fabric & Privacy Slat Upgrades",
+        "Wide Double-Swing Mower & Trailer Access Gates"
+      ],
+      "specs": [
+        "Schedule 40 / SS20 galvanized or black color-matched steel framework",
+        "Bottom 7-gauge tension wire standard on every residential dog-yard install",
+        "Knuckle-knuckle top/bottom selvage for safe, snag-free pet & family yards",
+        "Terminal & gate posts set deep in concrete footings below the Ohio frost line",
+        "Municipal zoning verification included before ordering (see Beavercreek/Huber Heights rules)"
+      ],
+      "warrantySummary": "Written Upright Fence LLC installation workmanship coverage plus manufacturer galvanized/vinyl-coat fabric protection against premature corrosion.",
+      "image": {
+        "webp": "",
+        "webpSm": "",
+        "jpg": "",
+        "width": 400,
+        "height": 220,
+        "alt": "Architectural elevation of black vinyl-coated and galvanized chain-link fence",
+        "svgType": "chainlink-black",
+        "isStarterPhoto": false
+      },
+      "faqs": [
+        {
+          "question": "Where is residential chain-link restricted around Dayton?",
+          "answer": "Beavercreek and Huber Heights prohibit residential chain-link citywide, and Kettering restricts chain-link to rear yards using factory vinyl-coated fabric. We verify your exact address before quoting."
+        },
+        {
+          "question": "Why does black vinyl-coated chain-link look cleaner than galvanized?",
+          "answer": "The thermally fused black PVC coating blends naturally into trees and landscaping while adding an extra weather-resistant layer over the steel core."
+        }
+      ]
+    },
+    {
+      "key": "automatic-gates",
+      "estimatorKey": "commercial",
+      "slug": "automatic-gates",
+      "route": "commercial/automatic-gates/",
+      "category": "commercial",
+      "categoryLabel": "Controlled Access Specialty",
+      "name": "Automatic Gates & Access Control Systems",
+      "shortName": "Automatic Gates",
+      "bestFor": "Commercial yards, industrial parks, fleet depots, churches, schools, and private estates",
+      "priceDisplay": "Turnkey Bid",
+      "summary": "Cantilever slide and swing gate operators with keypad pedestals, card/cellular entry, inductive exit loops, and UL 325 photo-eye safety protection — installed turnkey.",
+      "lowPerFt": 42,
+      "highPerFt": 68,
+      "walkGateCost": 650,
+      "driveGateCost": 4800,
+      "tearOutPerFt": 8,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "Custom schedule coordinated with site / GC",
+      "note": "Turnkey welded steel or aluminum gate fabrication paired with commercial-duty slide/swing operators and safety loops.",
+      "zoningWarning": "",
+      "styles": [
+        "Commercial Steel Cantilever Slide Gates (no ground track to ice over in Ohio winters)",
+        "Heavy-Duty Single & Dual Automated Swing Gates",
+        "Gooseneck Keypad Pedestals, Proximity Card Readers & Cellular Intercoms",
+        "Free-Exit & Safety Induction Loops, Photo-Eyes & Fire-Dept Knox Switches"
+      ],
+      "specs": [
+        "UL 325 compliant entrapment protection (monitored photo-eyes & sensing edges)",
+        "Heavy concrete operator pads and oversized 4\"–6\" steel gate support posts set 42\"+ deep",
+        "LiftMaster, DoorKing, and commercial-grade continuous-duty operators",
+        "Battery backup options for uninterrupted access during Dayton storm outages",
+        "Single-contractor coordination with site electricians and general contractors"
+      ],
+      "warrantySummary": "Written Upright Fence structural gate & installation warranty paired with Manufacturer Operator & Access Electronics Warranty per specified operator unit.",
+      "image": {
+        "webp": "assets/img/commercial-auto-gate.webp",
+        "webpSm": "assets/img/commercial-auto-gate-800.webp",
+        "jpg": "assets/img/commercial-auto-gate.jpg",
+        "width": 960,
+        "height": 717,
+        "alt": "Commercial cantilevered steel automatic sliding gate with keypad pedestal in Dayton OH",
+        "svgType": "automatic-gate",
+        "isStarterPhoto": true
+      },
+      "faqs": [
+        {
+          "question": "Why are cantilever slide gates preferred over V-track gates in Ohio?",
+          "answer": "Cantilever gates suspend cleanly above the pavement on enclosed roller trucks, so snow, freezing rain, gravel, and road salt never jam a ground track during Miami Valley winters."
+        },
+        {
+          "question": "Do you handle keypad pedestals, remotes, and safety loops?",
+          "answer": "Yes. We install gooseneck pedestals, PIN keypads, proximity readers, cellular entry, photo-eyes, and saw-cut induction exit/safety loops as a coordinated package."
+        }
+      ]
+    },
+    {
+      "key": "security-perimeter",
+      "estimatorKey": "commercial",
+      "slug": "security-perimeter",
+      "route": "commercial/security-perimeter/",
+      "category": "commercial",
+      "categoryLabel": "Warehouses, Schools & GCs",
+      "name": "Commercial Security Perimeter Fencing",
+      "shortName": "Security Perimeter",
+      "bestFor": "Logistics warehouses, equipment yards, municipal facilities, schools, and utility substations",
+      "priceDisplay": "Custom Bid",
+      "summary": "Heavy-gauge 9-gauge commercial chain-link, industrial ornamental steel, 3-strand barbed-wire deterrence, and high-visibility site perimeters built to plan spec.",
+      "lowPerFt": 42,
+      "highPerFt": 68,
+      "walkGateCost": 650,
+      "driveGateCost": 4800,
+      "tearOutPerFt": 8,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "Custom schedule coordinated with site / GC",
+      "note": "Heavy-gauge commercial Schedule 40 steel posts, 9-gauge fabric, or industrial steel pickets built to architectural plan spec.",
+      "zoningWarning": "",
+      "styles": [
+        "6' & 8' 9-Gauge Commercial Galvanized or Black Chain-Link",
+        "Industrial Welded Ornamental Steel Security Fencing (Ameristar / Montage grade)",
+        "Barbed-Wire Outrigger Arms & Anti-Climb Spec Perimeters (where zoned)",
+        "Athletic Field, School Campus & Municipal Park Enclosures"
+      ],
+      "specs": [
+        "Schedule 40 structural pipe posts set deep in engineered concrete piers",
+        "9-gauge or 6-gauge heavy commercial fabric with tension & truss bracing",
+        "Certificates of Insurance (COI) & W-9 issued promptly for GCs and property managers",
+        "Clean job-site phasing around active freight docks and employee parking",
+        "OHIO811 public utility coordination + private locate compliance"
+      ],
+      "warrantySummary": "Written commercial workmanship warranty and manufacturer steel/coating specifications supplied in project closeout submittals.",
+      "image": {
+        "webp": "",
+        "webpSm": "",
+        "jpg": "",
+        "width": 400,
+        "height": 220,
+        "alt": "Architectural elevation of 6-to-8-foot commercial industrial steel security perimeter fence",
+        "svgType": "commercial-perimeter",
+        "isStarterPhoto": false
+      },
+      "faqs": [
+        {
+          "question": "Can Upright Fence bid directly from architectural plans or GC takeoff packages?",
+          "answer": "Yes. Send your site plan, linear footage, and spec section via our Commercial Bid form or call (937) 802-4080 for a fast line-item proposal and COI."
+        },
+        {
+          "question": "Do you work in industrial corridors like Vandalia, Dayton Airport, and Springfield?",
+          "answer": "Yes. We regularly serve commercial and industrial sites across I-75, I-70, and I-675 corridors in Montgomery, Greene, Miami, and Clark counties."
+        }
+      ]
+    },
+    {
+      "key": "dumpster-enclosures",
+      "estimatorKey": "commercial",
+      "slug": "dumpster-enclosures",
+      "route": "commercial/dumpster-enclosures/",
+      "category": "commercial",
+      "categoryLabel": "Retail, Multi-Family & Restaurants",
+      "name": "Commercial Dumpster & Utility Enclosures",
+      "shortName": "Dumpster Enclosures",
+      "bestFor": "Restaurants, retail plazas, apartment complexes, HOAs, and mechanical/HVAC yards",
+      "priceDisplay": "Custom Bid",
+      "summary": "Code-compliant steel-framed privacy dumpster enclosures, heavy-duty double swing gates with drop canes, and protective steel bollards built to withstand waste-hauler impact.",
+      "lowPerFt": 42,
+      "highPerFt": 68,
+      "walkGateCost": 650,
+      "driveGateCost": 2800,
+      "tearOutPerFt": 8,
+      "minJob": 1800,
+      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "timeline": "1–3 Days (coordinated around waste-hauler schedule)",
+      "note": "Heavy welded steel gate frames, cane bolts in concrete sleeves, and protective steel bollards.",
+      "zoningWarning": "",
+      "styles": [
+        "Steel-Framed Cedar, Composite, or Commercial Vinyl Privacy Enclosures",
+        "Slatted Commercial Chain-Link & Corrugated Metal Screening",
+        "Heavy-Duty Double Swing Trash-Truck Access Gates with Open-Hold Cane Bolts",
+        "Concrete-Filled Steel Safety Bollards & Back-Wall Bump Guards"
+      ],
+      "specs": [
+        "Oversized 4\" square steel hinge posts set deep in concrete or core-drilled into slabs",
+        "Heavy barrel hinges and lockable drop-rod cane bolts with concrete receiver sleeves",
+        "Open-position gate hold-backs to prevent wind-blown doors striking service trucks",
+        "Built to Dayton, Kettering, Centerville, and Beavercreek commercial screening ordinances",
+        "Rapid repair or full replacement of truck-damaged enclosures"
+      ],
+      "warrantySummary": "Written Upright Fence structural fabrication & installation warranty; material specs provided for property-management records.",
+      "image": {
+        "webp": "",
+        "webpSm": "",
+        "jpg": "",
+        "width": 400,
+        "height": 220,
+        "alt": "Architectural elevation of commercial steel-framed privacy dumpster enclosure with double swing gates",
+        "svgType": "dumpster-enclosure",
+        "isStarterPhoto": false
+      },
+      "faqs": [
+        {
+          "question": "Why do commercial dumpster gates fail so quickly, and how do you build them stronger?",
+          "answer": "Standard residential hinges and wood posts rip apart under daily dumpster doors. We weld heavy tubular steel gate frames mounted to oversized concrete-anchored steel posts with positive cane-bolt hold-opens and protective bollards."
+        },
+        {
+          "question": "Can you core-drill posts into an existing concrete dumpster pad?",
+          "answer": "Yes. We can core-drill steel posts directly into reinforced concrete pads or install flanged baseplates where subsurface constraints require them."
+        }
+      ]
+    }
+  ]
+}

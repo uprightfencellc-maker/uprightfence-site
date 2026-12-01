@@ -1,0 +1,360 @@
+# Upright Fence LLC — Netlify Build, Functions, Redirects & Security Headers
+
+[build]
+  publish = "."
+  command = "npm run build && npm run verify"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# ------------------------------------------------------------------------------
+# 1. Serverless API Rewrites (MUST appear first so source-protection rules never
+#    shadow /api/quote or /api/health)
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/api/quote"
+  to = "/.netlify/functions/quote"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/api/health"
+  to = "/.netlify/functions/quote"
+  status = 200
+  force = true
+
+# ------------------------------------------------------------------------------
+# 2. Internal Source-File Protection (publish = "." serves from repo root; block
+#    direct HTTP access to backend/dev/test/config files without touching
+#    /.netlify/functions/* or the /api/* rewrites above)
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/src/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/lib/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/server/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/scripts/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/tests/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/functions/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/api/quote.js"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/package-lock.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.example"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.local"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.env.production"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.github/*"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/.gitignore"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/vercel.json"
+  to = "/404.html"
+  status = 404
+  force = true
+
+[[redirects]]
+  from = "/netlify.toml"
+  to = "/404.html"
+  status = 404
+  force = true
+
+# ------------------------------------------------------------------------------
+# 3. Legacy .html & Shorthand Alias Redirects (301 permanent, loop-free)
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/residential.html"
+  to = "/residential/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/commercial.html"
+  to = "/commercial/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/gallery.html"
+  to = "/gallery/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about.html"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact.html"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy.html"
+  to = "/privacy-policy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy.html"
+  to = "/privacy-policy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy"
+  to = "/privacy-policy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/service-areas.html"
+  to = "/service-areas/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/about-us"
+  to = "/about/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/contact-us"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/services"
+  to = "/residential/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/fences"
+  to = "/residential/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tools"
+  to = "/tools/fence-estimator/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/residential-fencing"
+  to = "/residential/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/commercial-fencing"
+  to = "/commercial/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/automatic-gates"
+  to = "/commercial/automatic-gates/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/wood-fence"
+  to = "/fences/wood-cedar/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/vinyl-fence"
+  to = "/fences/vinyl/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/aluminum-fence"
+  to = "/fences/aluminum-pool/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/chain-link-fence"
+  to = "/fences/chain-link/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/estimator"
+  to = "/tools/fence-estimator/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/estimate"
+  to = "/tools/fence-estimator/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/quote"
+  to = "/contact/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/permits"
+  to = "/tools/permit-checker/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cost-guide"
+  to = "/tools/dayton-fence-cost-guide/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/faq"
+  to = "/tools/faq-material-comparison/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/areas"
+  to = "/service-areas/"
+  status = 301
+  force = true
+
+# ------------------------------------------------------------------------------
+# 4. Catch-All Branded 404 Fallback (MUST remain last with force = false)
+# ------------------------------------------------------------------------------
+[[redirects]]
+  from = "/*"
+  to = "/404.html"
+  status = 404
+  force = false
+
+# ------------------------------------------------------------------------------
+# Security & Caching Headers
+# ------------------------------------------------------------------------------
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+[[headers]]
+  for = "/assets/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
