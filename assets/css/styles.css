@@ -2722,6 +2722,190 @@ body {
   }
 }
 
+/* Phase 3: Satellite Map Yard-Drawing Estimator, Yard Photo Uploads & Booking CTA */
+.map-estimator-toggle-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: 12px;
+}
+
+.map-estimator-hint {
+  font-size: 0.82rem;
+  color: var(--slate-600);
+}
+
+.map-estimator-drawer {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--stone-border-strong);
+  background-color: var(--alabaster);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-estimator-drawer[hidden] {
+  display: none;
+}
+
+.map-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.map-search-row input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--stone-border-strong);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--slate-900);
+  background-color: var(--white);
+}
+
+.map-estimator-canvas {
+  width: 100%;
+  height: 320px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stone-border-strong);
+  background-color: #182229;
+  overflow: hidden;
+  position: relative;
+}
+
+.map-estimator-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.map-readout {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.map-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.map-loop-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--slate-800);
+  margin-right: 4px;
+  cursor: pointer;
+}
+
+.map-status {
+  font-size: 0.82rem;
+  color: var(--slate-600);
+  min-height: 1.2em;
+}
+
+.map-status.is-error {
+  color: #991b1b;
+  font-weight: 600;
+}
+
+.file-input {
+  width: 100%;
+  max-width: 100%;
+  padding: 10px 12px;
+  border: 1px dashed var(--stone-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--alabaster);
+  font-size: 0.88rem;
+  color: var(--slate-800);
+  cursor: pointer;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--slate-600);
+}
+
+.photo-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.photo-preview-list[hidden] {
+  display: none;
+}
+
+.photo-preview-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stone-border-strong);
+  background-color: var(--white);
+  font-size: 0.78rem;
+  color: var(--slate-800);
+  max-width: 100%;
+}
+
+.photo-preview-thumb {
+  width: 34px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.photo-preview-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 170px;
+}
+
+.photo-preview-remove {
+  border: none;
+  background: transparent;
+  color: var(--slate-700);
+  font-size: 1.1rem;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.photo-preview-remove:hover {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+
+.success-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.turnstile-slot[hidden] {
+  display: none;
+}
+
 /* Motion Preference */
 @media (prefers-reduced-motion: reduce) {
   html {

@@ -1442,8 +1442,11 @@ window.UPRIGHT_DATA = {
   ],
   "crm": {
     "endpoint": "/api/quote",
+    "photoUploadEndpoint": "/api/quote-photo",
     "directFormspreeId": "",
     "turnstileSiteKey": "",
+    "bookingUrl": "",
+    "bookingLabel": "Pick Your Free On-Site Measure Window →",
     "analytics": {
       "plausibleDomain": "",
       "cfWebAnalyticsId": "",

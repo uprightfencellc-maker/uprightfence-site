@@ -220,12 +220,13 @@ test("4. All 31 pages have exact 1 H1, valid JSON-LD, zero placeholders, sequent
   assert.match(notFoundHtml, /content="noindex,\s*follow"/i);
 });
 
-test("5. All 7 client JS modules pass node --check syntax validation", () => {
+test("5. All 8 client JS modules pass node --check syntax validation", () => {
   const jsFiles = [
     "assets/js/main.js",
     "assets/js/analytics.js",
     "assets/js/nav.js",
     "assets/js/estimator.js",
+    "assets/js/map-estimator.js",
     "assets/js/permits.js",
     "assets/js/gallery.js",
     "assets/js/lead-connector.js",

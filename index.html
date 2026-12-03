@@ -662,6 +662,48 @@
               <span>180 ft (avg backyard)</span>
               <span>500 ft (large lot)</span>
             </div>
+
+            <div class="map-estimator-toggle-row">
+              <button
+                id="est-open-map-btn"
+                type="button"
+                class="btn btn-outline btn-sm"
+                aria-expanded="false"
+                aria-controls="est-map-drawer"
+              >
+                Draw Fence on Satellite Map
+              </button>
+              <span class="map-estimator-hint">Trace your yard corners to auto-measure linear footage</span>
+            </div>
+
+            <div id="est-map-drawer" class="map-estimator-drawer" hidden>
+              <div class="map-search-row">
+                <label class="sr-only" for="est-map-address">Property street address</label>
+                <input
+                  id="est-map-address"
+                  type="text"
+                  placeholder="Enter your Dayton / Miami Valley address..."
+                  autocomplete="street-address"
+                />
+                <button id="est-map-search-btn" type="button" class="btn btn-dark btn-sm">Find Property</button>
+              </div>
+              <div id="est-map-canvas" class="map-estimator-canvas" role="application" aria-label="Interactive satellite yard measurement map"></div>
+              <div class="map-estimator-toolbar">
+                <div id="est-map-readout" class="map-readout" aria-live="polite">
+                  Click corners around your yard on the satellite map to measure linear footage
+                </div>
+                <div class="map-toolbar-actions">
+                  <label class="map-loop-toggle" for="est-map-close-loop">
+                    <input id="est-map-close-loop" type="checkbox" />
+                    <span>Close loop</span>
+                  </label>
+                  <button id="est-map-undo-btn" type="button" class="btn btn-outline btn-sm" disabled>Undo</button>
+                  <button id="est-map-clear-btn" type="button" class="btn btn-outline btn-sm" disabled>Clear</button>
+                  <button id="est-map-apply-btn" type="button" class="btn btn-primary btn-sm" disabled>Use Measured Footage</button>
+                </div>
+              </div>
+              <div id="est-map-status" class="map-status" role="status" aria-live="polite"></div>
+            </div>
           </div>
 
           <div class="control-row-3">
@@ -1906,6 +1948,20 @@
             ></textarea>
           </div>
 
+          <div class="field field-full">
+            <label for="quote-photos">Optional Yard / Lot Survey Photos (up to 3 — JPEG, PNG, WebP)</label>
+            <input
+              id="quote-photos"
+              name="photos"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              class="file-input"
+            />
+            <span class="field-hint">Snap photos of your yard slope, existing fence tear-out, or property survey (auto-compressed before upload).</span>
+            <div id="quote-photo-previews" class="photo-preview-list" aria-live="polite" hidden></div>
+          </div>
+
           <div class="hp-field" aria-hidden="true">
             <label for="quote-website">Website</label>
             <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
@@ -1931,9 +1987,21 @@
           <span id="quote-lead-id" class="lead-id-badge"></span>
           <h3 style="margin-bottom:8px; color:var(--pine-800);">Estimate Request Received</h3>
           <p id="success-summary" style="margin:0 0 14px;"></p>
-          <a href="tel:9378024080" class="btn btn-dark btn-sm">
-            Need Immediate Help? Call (937) 802-4080
-          </a>
+          <div class="success-actions">
+            <a
+              id="quote-booking-cta"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+              hidden
+            >
+              Pick Your Free On-Site Measure Window →
+            </a>
+            <a href="tel:9378024080" class="btn btn-dark btn-sm">
+              Need Immediate Help? Call (937) 802-4080
+            </a>
+          </div>
         </div>
 
         <div id="quote-fallback" class="form-fallback" role="region" aria-label="Direct Contact Fallback" hidden>

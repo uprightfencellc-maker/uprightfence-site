@@ -1,4 +1,5 @@
 import { trackEvent } from "./analytics.js";
+import { initMapEstimator } from "./map-estimator.js";
 
 const SERVICE_SLUG_TO_ESTIMATOR_KEY = Object.freeze({
   cedar: "cedar",
@@ -307,13 +308,31 @@ export function initEstimator({ data = {}, getBasePath } = {}) {
     });
   }
 
+  let activeMapSummary = null;
+
   if (feetSlider) {
     feetSlider.addEventListener("input", () => {
+      const sliderMax = Math.max(maxFeet, parseFiniteNumber(feetSlider.max, maxFeet));
       const nextFeet = parseFiniteNumber(feetSlider.value, state.feet);
-      state.feet = Math.min(maxFeet, Math.max(minFeet, Math.round(nextFeet)));
+      state.feet = Math.min(sliderMax, Math.max(minFeet, Math.round(nextFeet)));
+      activeMapSummary = null;
       render();
     });
   }
+
+  initMapEstimator({
+    root,
+    onApply: (summary) => {
+      if (!summary || !Number.isFinite(summary.measuredFeet) || summary.measuredFeet <= 0) return;
+      const clamped = Math.max(minFeet, Math.min(5000, Math.round(summary.measuredFeet)));
+      if (feetSlider && clamped > parseFiniteNumber(feetSlider.max, maxFeet)) {
+        feetSlider.max = String(clamped);
+      }
+      state.feet = clamped;
+      activeMapSummary = summary;
+      render();
+    },
+  });
 
   if (walkDecBtn) {
     walkDecBtn.addEventListener("click", () => {
@@ -363,6 +382,7 @@ export function initEstimator({ data = {}, getBasePath } = {}) {
         tearOut: calc.tearOut,
         range: calc.rangeText,
         leadType,
+        ...(activeMapSummary ? { mapSummary: activeMapSummary } : {}),
       };
 
       trackEvent("estimator_applied_to_quote", {
@@ -370,6 +390,7 @@ export function initEstimator({ data = {}, getBasePath } = {}) {
         feet: calc.feet,
         height: calc.height,
         leadType,
+        hasMapMeasure: Boolean(activeMapSummary),
       });
 
       const inlineForm = document.getElementById("quote-form");
@@ -393,6 +414,13 @@ export function initEstimator({ data = {}, getBasePath } = {}) {
       qs.set("drive", String(calc.driveGates));
       qs.set("tearout", calc.tearOut ? "1" : "0");
       qs.set("range", calc.rangeText);
+      if (activeMapSummary) {
+        qs.set("mapFeet", String(activeMapSummary.measuredFeet));
+        qs.set("mapSegments", String(activeMapSummary.segments));
+        if (Number.isFinite(activeMapSummary.centerLat)) qs.set("mapLat", String(activeMapSummary.centerLat));
+        if (Number.isFinite(activeMapSummary.centerLng)) qs.set("mapLng", String(activeMapSummary.centerLng));
+        if (activeMapSummary.closedLoop) qs.set("mapLoop", "1");
+      }
 
       window.location.href = `${contactUrl}?${qs.toString()}`;
     });

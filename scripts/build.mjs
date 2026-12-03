@@ -57,8 +57,11 @@ export function generateSiteDataJs(data) {
   // Strictly public client-safe payload ONLY (never include secrets or private tokens)
   const publicCrm = {
     endpoint: data.crm.endpoint || "/api/quote",
+    photoUploadEndpoint: data.crm.photoUploadEndpoint || "/api/quote-photo",
     directFormspreeId: data.crm.directFormspreeId || "",
     turnstileSiteKey: data.crm.turnstileSiteKey || "",
+    bookingUrl: data.crm.bookingUrl || "",
+    bookingLabel: data.crm.bookingLabel || "Pick Your Free On-Site Measure Window \u2192",
     analytics: {
       plausibleDomain: data.crm.analytics?.plausibleDomain || "",
       cfWebAnalyticsId: data.crm.analytics?.cfWebAnalyticsId || "",

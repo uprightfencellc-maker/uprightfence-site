@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getConfiguredProviders, handleQuoteRequest } from '../lib/quote-handler.mjs';
 import { handleCmsAuthStart, handleCmsAuthCallback } from '../lib/cms-oauth.mjs';
+import { handlePhotoOptions, handlePhotoUpload, MAX_PHOTO_BYTES } from '../lib/photo-upload.mjs';
 
 const DEFAULT_MAX_BODY_BYTES = 65_536;
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -366,6 +367,66 @@ export function createServer(options = {}) {
         undefined;
       const result = await handleQuoteRequest(payload, env, { timeoutMs, fetch: fetchImpl, clientIp });
       return sendJson(res, result.status, result.body, env, result.headers || {});
+    }
+
+    if (decodedPath === '/api/quote-photo') {
+      if (method === 'OPTIONS') {
+        const optRes = handlePhotoOptions(env);
+        const outHeaders = {};
+        for (const [k, v] of optRes.headers.entries()) outHeaders[k] = v;
+        res.writeHead(optRes.status, outHeaders);
+        res.end();
+        return;
+      }
+      if (method !== 'POST') {
+        return sendJson(
+          res,
+          405,
+          { ok: false, code: 'METHOD_NOT_ALLOWED', message: 'Use POST /api/quote-photo to upload a photo.' },
+          env,
+          { Allow: 'POST, OPTIONS' },
+        );
+      }
+
+      const chunks = [];
+      let total = 0;
+      let tooLarge = false;
+      const cap = MAX_PHOTO_BYTES + 65_536;
+      await new Promise((resolve, reject) => {
+        req.on('data', (chunk) => {
+          total += chunk.length;
+          if (total > cap) {
+            tooLarge = true;
+            req.resume();
+            return;
+          }
+          chunks.push(chunk);
+        });
+        req.on('end', resolve);
+        req.on('error', reject);
+      });
+      if (tooLarge) {
+        return sendJson(
+          res,
+          413,
+          { ok: false, code: 'PHOTO_TOO_LARGE', message: 'Photo exceeds the 1 MB maximum size.' },
+          env,
+        );
+      }
+
+      const host = req.headers.host || `${DEFAULT_HOST}:${DEFAULT_PORT}`;
+      const webReq = new Request(`http://${host}${req.url || decodedPath}`, {
+        method: 'POST',
+        headers: req.headers,
+        body: Buffer.concat(chunks),
+      });
+      const webRes = await handlePhotoUpload(webReq, env);
+      const outHeaders = {};
+      for (const [k, v] of webRes.headers.entries()) outHeaders[k] = v;
+      const bodyBuf = Buffer.from(await webRes.arrayBuffer());
+      res.writeHead(webRes.status, outHeaders);
+      res.end(bodyBuf);
+      return;
     }
 
     if (decodedPath === '/api/cms-auth' || decodedPath === '/api/cms-callback') {

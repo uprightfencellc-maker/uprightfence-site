@@ -75,6 +75,85 @@ function collectUtmParams() {
   return getAttributionUtm();
 }
 
+function sanitizeClientMapSummary(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const measuredFeet = clampPositiveInt(raw.measuredFeet, 1, 100000);
+  const segments = clampPositiveInt(raw.segments, 1, 200);
+  const lat = Number(raw.centerLat);
+  const lng = Number(raw.centerLng);
+  const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+  if (!measuredFeet && !hasCoords) return null;
+  return {
+    ...(measuredFeet ? { measuredFeet } : {}),
+    ...(segments ? { segments } : {}),
+    ...(hasCoords ? { centerLat: Number(lat.toFixed(6)), centerLng: Number(lng.toFixed(6)) } : {}),
+    closedLoop: Boolean(raw.closedLoop),
+    ...(hasCoords ? { mapUrl: `https://www.google.com/maps/@${lat.toFixed(6)},${lng.toFixed(6)},19z/data=!3m1!1e3` } : {}),
+  };
+}
+
+function buildSafeBookingHref(rawBaseUrl, payload, leadId) {
+  const cleaned = String(rawBaseUrl || "").trim();
+  if (!cleaned) return "";
+  try {
+    const parsed = new URL(cleaned);
+    if (parsed.protocol !== "https:") return "";
+    if (payload?.name) parsed.searchParams.set("name", payload.name);
+    if (payload?.email) parsed.searchParams.set("email", payload.email);
+    if (leadId) parsed.searchParams.set("notes", `Upright Fence Ref #${leadId}`);
+    return parsed.toString();
+  } catch {
+    return "";
+  }
+}
+
+async function compressYardPhoto(file, maxDim = 1200, quality = 0.8) {
+  const fallbackName = String(file?.name || "yard-photo.jpg").trim().slice(0, 80);
+  if (typeof document === "undefined" || typeof URL === "undefined" || typeof URL.createObjectURL !== "function") {
+    return { blob: file, filename: fallbackName, sizeKb: Math.max(1, Math.round((file?.size || 0) / 1024)) };
+  }
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = objectUrl;
+    });
+    const w = img.naturalWidth || img.width || 0;
+    const h = img.naturalHeight || img.height || 0;
+    if (!w || !h) {
+      return { blob: file, filename: fallbackName, sizeKb: Math.max(1, Math.round((file.size || 0) / 1024)) };
+    }
+    const scale = Math.min(1, maxDim / Math.max(w, h));
+    const outW = Math.max(1, Math.round(w * scale));
+    const outH = Math.max(1, Math.round(h * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = outW;
+    canvas.height = outH;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) {
+      return { blob: file, filename: fallbackName, sizeKb: Math.max(1, Math.round((file.size || 0) / 1024)) };
+    }
+    ctx.drawImage(img, 0, 0, outW, outH);
+    const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", quality));
+    if (!blob) {
+      return { blob: file, filename: fallbackName, sizeKb: Math.max(1, Math.round((file.size || 0) / 1024)) };
+    }
+    const baseStem = fallbackName.replace(/\.[^.]+$/, "") || "yard-photo";
+    return {
+      blob,
+      filename: `${baseStem}.jpg`,
+      sizeKb: Math.max(1, Math.round(blob.size / 1024)),
+      previewDataUrl: canvas.toDataURL("image/jpeg", 0.5),
+    };
+  } catch {
+    return { blob: file, filename: fallbackName, sizeKb: Math.max(1, Math.round((file.size || 0) / 1024)) };
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 function formatEstimateNotes(est) {
   const parts = [];
   const knownLabel = getMaterialLabel(est.material);
@@ -88,6 +167,9 @@ function formatEstimateNotes(est) {
   }
   if (est.tearOut) {
     parts.push("includes old fence tear-out & haul-away");
+  }
+  if (est.mapSummary?.measuredFeet) {
+    parts.push(`satellite map measured (${est.mapSummary.segments || 1} segment(s))`);
   }
   if (est.range) {
     parts.push(`Ballpark: ${est.range}`);
@@ -119,6 +201,14 @@ function buildFormattedLeadSummary(payload, leadId = "") {
     estParts.push(`tear-out: ${e.tearOut ? "Yes" : "No"}`);
     if (e.range) estParts.push(`ballpark ${e.range}`);
     lines.push(`Estimator Specs: ${estParts.join(", ")}`);
+    if (e.mapSummary?.mapUrl) {
+      lines.push(`Satellite Map: ${e.mapSummary.mapUrl}`);
+    }
+  }
+  if (Array.isArray(payload.photos) && payload.photos.length > 0) {
+    lines.push(
+      `Yard Photos (${payload.photos.length}): ${payload.photos.map((p) => p.url || p.filename).join(", ")}`
+    );
   }
   if (payload.notes) {
     lines.push(`Notes: ${payload.notes}`);
@@ -165,7 +255,9 @@ export function initLeadConnector({ data = {} } = {}) {
   const business = data.business || window.UPRIGHT_DATA?.business || {};
 
   const endpoint = form.getAttribute("data-endpoint") || crmConfig.endpoint || "/api/quote";
+  const photoUploadEndpoint = crmConfig.photoUploadEndpoint || "/api/quote-photo";
   const directFormspreeId = String(crmConfig.directFormspreeId || "").trim();
+  const bookingUrl = String(crmConfig.bookingUrl || "").trim();
   const fallbackEmail = crmConfig.fallbackEmail || business.email || "estimates@uprightfence.com";
   const fallbackPhone = crmConfig.fallbackPhone || business.phoneDisplay || "(937) 802-4080";
   const turnstileEl = form.querySelector("#quote-turnstile");
@@ -185,6 +277,8 @@ export function initLeadConnector({ data = {} } = {}) {
   const materialSelect = form.querySelector("#quote-material");
   const timelineSelect = form.querySelector("#quote-timeline");
   const notesInput = form.querySelector("#quote-notes");
+  const photoInput = form.querySelector("#quote-photos");
+  const photoPreviewsEl = form.querySelector("#quote-photo-previews");
   const websiteInput = form.querySelector("#quote-website");
 
   const statusEl = form.querySelector("#quote-status");
@@ -192,6 +286,7 @@ export function initLeadConnector({ data = {} } = {}) {
   const successPanel = document.getElementById("quote-success");
   const leadIdEl = document.getElementById("quote-lead-id");
   const successSummaryEl = document.getElementById("success-summary");
+  const bookingCtaEl = document.getElementById("quote-booking-cta");
   const fallbackPanel = document.getElementById("quote-fallback");
   const fallbackMsgEl = document.getElementById("quote-fallback-message");
   const fallbackMailtoEl = document.getElementById("quote-fallback-mailto");
@@ -215,12 +310,73 @@ export function initLeadConnector({ data = {} } = {}) {
       : "residential";
 
   let activeEstimatorData = null;
+  let selectedPhotos = [];
   let lastSubmittedSummary = "";
   let isSubmitting = false;
   let hasSucceeded = false;
   let hasTrackedFormStart = false;
   let turnstileToken = "";
   let turnstileWidgetId = null;
+
+  function renderPhotoPreviews() {
+    if (!photoPreviewsEl) return;
+    photoPreviewsEl.textContent = "";
+    if (selectedPhotos.length === 0) {
+      photoPreviewsEl.hidden = true;
+      return;
+    }
+    photoPreviewsEl.hidden = false;
+    selectedPhotos.forEach((item, idx) => {
+      const chip = document.createElement("div");
+      chip.className = "photo-preview-chip";
+      if (item.previewDataUrl) {
+        const thumb = document.createElement("img");
+        thumb.src = item.previewDataUrl;
+        thumb.alt = item.filename;
+        thumb.className = "photo-preview-thumb";
+        chip.appendChild(thumb);
+      }
+      const meta = document.createElement("span");
+      meta.className = "photo-preview-name";
+      meta.textContent = `${item.filename} (${item.sizeKb} KB)`;
+      chip.appendChild(meta);
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "photo-preview-remove";
+      removeBtn.setAttribute("aria-label", `Remove ${item.filename}`);
+      removeBtn.textContent = "\u00d7";
+      removeBtn.addEventListener("click", () => {
+        selectedPhotos.splice(idx, 1);
+        renderPhotoPreviews();
+      });
+      chip.appendChild(removeBtn);
+      photoPreviewsEl.appendChild(chip);
+    });
+  }
+
+  if (photoInput) {
+    photoInput.addEventListener("change", async () => {
+      const files = Array.from(photoInput.files || []);
+      if (files.length === 0) return;
+      const allowedTypes = new Set(["image/jpeg", "image/png", "image/webp"]);
+      const remainingSlots = Math.max(0, 3 - selectedPhotos.length);
+      const toProcess = files.slice(0, remainingSlots);
+      for (const file of toProcess) {
+        if (file.type && !allowedTypes.has(file.type.toLowerCase())) continue;
+        const compressed = await compressYardPhoto(file);
+        selectedPhotos.push(compressed);
+      }
+      photoInput.value = "";
+      renderPhotoPreviews();
+    });
+  }
+
+  if (bookingCtaEl) {
+    bookingCtaEl.addEventListener("click", () => {
+      trackEvent("booking_cta_clicked", { mode: currentMode });
+    });
+  }
 
   function resetTurnstileWidget() {
     turnstileToken = "";
@@ -458,6 +614,15 @@ export function initLeadConnector({ data = {} } = {}) {
       const modeLabel = payload.leadType === "commercial" ? "commercial bid" : "free on-site estimate";
       successSummaryEl.textContent = `Thank you, ${payload.name}. We received your ${modeLabel} request for ${matLabel} in ${payload.city}. Our Dayton team will reach out to ${payload.phone} or ${payload.email} shortly.`;
     }
+    if (bookingCtaEl) {
+      const safeHref = buildSafeBookingHref(bookingUrl, payload, leadId);
+      if (safeHref) {
+        bookingCtaEl.setAttribute("href", safeHref);
+        bookingCtaEl.hidden = false;
+      } else {
+        bookingCtaEl.hidden = true;
+      }
+    }
     if (successPanel) {
       successPanel.hidden = false;
       successPanel.classList.add("is-visible");
@@ -583,6 +748,7 @@ export function initLeadConnector({ data = {} } = {}) {
     const clampedWalk = clampNonNegativeInt(detail.walkGates, 0, 100, 0);
     const clampedDrive = clampNonNegativeInt(detail.driveGates, 0, 100, 0);
     const clampedRange = String(detail.range || "").trim().slice(0, 80);
+    const mapSummary = sanitizeClientMapSummary(detail.mapSummary);
 
     activeEstimatorData = {
       ...(clampedFeet !== null ? { feet: clampedFeet } : {}),
@@ -591,6 +757,7 @@ export function initLeadConnector({ data = {} } = {}) {
       driveGates: clampedDrive,
       tearOut: Boolean(detail.tearOut),
       range: clampedRange,
+      ...(mapSummary ? { mapSummary } : {}),
     };
 
     if (notesInput) {
@@ -602,7 +769,7 @@ export function initLeadConnector({ data = {} } = {}) {
     }
   });
 
-  // Hydrate from URL query params (?mode=, ?material=, ?timeline=, ?city=, ?feet=, ?height=, ?walk=, ?drive=, ?tearout=, ?range=, ?project=)
+  // Hydrate from URL query params (?mode=, ?material=, ?timeline=, ?city=, ?feet=, ?height=, ?walk=, ?drive=, ?tearout=, ?range=, ?project=, ?mapFeet=...)
   const params = new URLSearchParams(window.location.search);
   const qMode = (params.get("mode") || "").trim().toLowerCase();
   const qMaterial = (params.get("material") || "").trim().toLowerCase();
@@ -615,6 +782,13 @@ export function initLeadConnector({ data = {} } = {}) {
   const qDrive = params.get("drive");
   const qTearout = params.get("tearout");
   const qRange = (params.get("range") || "").trim();
+  const qMapSummary = sanitizeClientMapSummary({
+    measuredFeet: params.get("mapFeet"),
+    segments: params.get("mapSegments"),
+    centerLat: params.get("mapLat"),
+    centerLng: params.get("mapLng"),
+    closedLoop: params.get("mapLoop") === "1" || params.get("mapLoop") === "true",
+  });
 
   if (ALLOWED_MODES.has(qMode)) {
     currentMode = qMode;
@@ -652,6 +826,7 @@ export function initLeadConnector({ data = {} } = {}) {
       driveGates,
       tearOut,
       range: qRange.slice(0, 80),
+      ...(qMapSummary ? { mapSummary: qMapSummary } : {}),
     };
 
     if (notesInput && !notesInput.value.trim()) {
@@ -697,6 +872,47 @@ export function initLeadConnector({ data = {} } = {}) {
     } catch {
       return null;
     }
+  }
+
+  async function uploadSelectedPhotos() {
+    if (selectedPhotos.length === 0) return [];
+    const results = [];
+    for (const item of selectedPhotos.slice(0, 3)) {
+      if (item.uploadedMeta) {
+        results.push(item.uploadedMeta);
+        continue;
+      }
+      try {
+        const fd = new FormData();
+        fd.append("file", item.blob, item.filename);
+        const res = await fetch(photoUploadEndpoint, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: fd,
+        });
+        const json = await res.json().catch(() => null);
+        if (res.ok && json && json.ok === true) {
+          const meta = {
+            filename: item.filename,
+            key: json.key || "",
+            url: json.url || "",
+            sizeKb: item.sizeKb,
+            uploaded: true,
+          };
+          item.uploadedMeta = meta;
+          results.push(meta);
+          continue;
+        }
+      } catch {
+        // Non-fatal: still include manifest entry so owner knows homeowner has photos ready
+      }
+      results.push({
+        filename: item.filename,
+        sizeKb: item.sizeKb,
+        uploaded: false,
+      });
+    }
+    return results;
   }
 
   form.addEventListener("submit", async (event) => {
@@ -759,9 +975,21 @@ export function initLeadConnector({ data = {} } = {}) {
     isSubmitting = true;
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = "Sending Request\u2026";
+      submitBtn.textContent = selectedPhotos.length > 0 ? "Uploading Photos & Sending\u2026" : "Sending Request\u2026";
     }
-    showStatus("Sending your request to our Dayton team\u2026", false);
+    showStatus(
+      selectedPhotos.length > 0
+        ? "Uploading your yard photos and sending request to our Dayton team\u2026"
+        : "Sending your request to our Dayton team\u2026",
+      false
+    );
+
+    if (selectedPhotos.length > 0 && !rawWebsite.trim()) {
+      const uploadedPhotos = await uploadSelectedPhotos();
+      if (uploadedPhotos.length > 0) {
+        payload.photos = uploadedPhotos;
+      }
+    }
 
     try {
       const response = await fetch(endpoint, {
