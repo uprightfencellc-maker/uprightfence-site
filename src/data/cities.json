@@ -339,5 +339,315 @@
         "answer": "Yes. We install residential privacy fences, chain-link, commercial security perimeters, and automatic gates across Springfield, New Carlisle, and Clark County."
       }
     ]
+  },
+  {
+    "key": "miamisburg",
+    "slug": "miamisburg-oh",
+    "route": "service-areas/miamisburg-oh/",
+    "name": "Miamisburg",
+    "fullName": "City of Miamisburg, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (check Miami Township vs. City)",
+    "permitAuthority": "City of Miamisburg Development Services · 10 N. First St · (937) 847-6532",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative (corner sightline rules apply)",
+    "watchout": "Miamisburg mailing addresses split between the City of Miamisburg and Miami Township — each has distinct zoning permit forms, and historic downtown lots require careful material review.",
+    "tip": "We confirm whether your parcel sits inside City of Miamisburg or Miami Township and prepare clean site-line drawings before digging.",
+    "soilTerrain": "Great Miami River valley loam near downtown transitioning to dense clay and sloped hillside subdivisions east toward Austin Landing.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "aluminum-pool", "automatic-gates"],
+    "neighborhoods": ["Downtown Miamisburg", "Sycamore Trails", "Pipestone", "Mound Park", "Austin Landing", "Miami Township"],
+    "nearbySlugs": ["west-carrollton-oh", "centerville-oh", "springboro-oh", "kettering-oh"],
+    "mapCoords": { "x": 152, "y": 356 },
+    "faqs": [
+      {
+        "question": "Do I need a fence permit in Miamisburg, OH?",
+        "answer": "Yes. Both the City of Miamisburg and neighboring Miami Township require a zoning permit before installing a new residential or commercial fence. We verify your exact jurisdiction during your estimate."
+      },
+      {
+        "question": "What fence materials hold up best on sloped Miamisburg yards?",
+        "answer": "Rackable black ornamental aluminum follows rolling grades without bottom gaps, while stepped Western Red Cedar and steel-reinforced vinyl panels set 30–36\"+ deep handle clay-slope drainage cleanly."
+      }
+    ]
+  },
+  {
+    "key": "west-carrollton",
+    "slug": "west-carrollton-oh",
+    "route": "service-areas/west-carrollton-oh/",
+    "name": "West Carrollton",
+    "fullName": "City of West Carrollton, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required prior to installation",
+    "permitAuthority": "City of West Carrollton Planning & Community Development · 300 E. Central Ave · (937) 859-5783",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' decorative (clear-sight triangle at corners)",
+    "watchout": "Finished fence side must face outward toward adjacent properties and streets; verify property pins on older mid-century lots before tear-out and replacement.",
+    "tip": "Replacing an aging backyard fence in West Carrollton? We handle full tear-out, concrete footing removal, and haul-away in one coordinated visit.",
+    "soilTerrain": "River-corridor sandy clay loam and established neighborhood tree roots requiring careful OHIO811 locates and frost-depth concrete footings.",
+    "recommendedMaterials": ["wood-cedar", "chain-link", "vinyl", "security-perimeter"],
+    "neighborhoods": ["Alex Bell Corridor", "Elm Street District", "Marina District", "Pease Avenue", "Miami Valley Research Industrial Park"],
+    "nearbySlugs": ["miamisburg-oh", "kettering-oh", "dayton-oh", "centerville-oh"],
+    "mapCoords": { "x": 174, "y": 298 },
+    "faqs": [
+      {
+        "question": "Does Upright Fence remove old fences in West Carrollton?",
+        "answer": "Yes. We tear out old wood or chain-link fencing, pull or clear legacy footings where needed, and haul everything away cleanly before setting new frost-depth posts."
+      },
+      {
+        "question": "Do you install commercial security fencing near I-75 in West Carrollton?",
+        "answer": "Yes. We serve commercial yards, warehouses, and retail properties along the I-75 and Dixie Drive corridors with 9-gauge chain-link, dumpster enclosures, and automatic gates."
+      }
+    ]
+  },
+  {
+    "key": "trotwood",
+    "slug": "trotwood-oh",
+    "route": "service-areas/trotwood-oh/",
+    "name": "Trotwood",
+    "fullName": "City of Trotwood, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (all residential & commercial fences)",
+    "permitAuthority": "City of Trotwood Planning & Development · 3035 Olive Rd · (937) 854-7227",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative (intersection sightline setback)",
+    "watchout": "Corner lots and creek-border properties near Wolf Creek require setback checks and finished-side-out installation per Trotwood zoning code.",
+    "tip": "Many Trotwood homes feature generous rear yards — we help compare Western Red Cedar, heavy-wall vinyl, and black vinyl-coated chain-link for long perimeter runs.",
+    "soilTerrain": "Heavy Montgomery County clay and low-lying Wolf Creek drainage zones where crowned concrete collars and 36\" footings prevent frost heave.",
+    "recommendedMaterials": ["wood-cedar", "chain-link", "vinyl", "security-perimeter"],
+    "neighborhoods": ["Sycamore Woods", "Wolf Creek", "Old Town Trotwood", "Salem Bend", "Broadmoor"],
+    "nearbySlugs": ["dayton-oh", "englewood-oh", "clayton-oh", "brookville-oh"],
+    "mapCoords": { "x": 132, "y": 214 },
+    "faqs": [
+      {
+        "question": "What is the most budget-friendly fence for a large Trotwood backyard?",
+        "answer": "Black vinyl-coated or galvanized chain-link offers durable pet containment for long yard runs, while Western Red Cedar and vinyl provide full privacy for patio areas."
+      },
+      {
+        "question": "How deep do you set fence posts in Trotwood clay?",
+        "answer": "We set posts 30–36\"+ deep below the Miami Valley frost line in concrete footings so winter freeze-thaw cycles do not heave posts out of plumb."
+      }
+    ]
+  },
+  {
+    "key": "brookville",
+    "slug": "brookville-oh",
+    "route": "service-areas/brookville-oh/",
+    "name": "Brookville",
+    "fullName": "City of Brookville, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (verify City vs. Clay/Perry Township)",
+    "permitAuthority": "City of Brookville Planning & Zoning · 301 Sycamore St · (937) 833-2135",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' decorative (corner visibility clearance applies)",
+    "watchout": "Surrounding Clay Township and Perry Township parcels follow county/township zoning rather than City of Brookville ordinances, and open rural wind exposure requires extra post bracing.",
+    "tip": "Open west-county winds push hard on solid 6' privacy fences — we reinforce gate posts and space footings tightly so panels stay rigid year-round.",
+    "soilTerrain": "Wind-exposed western Montgomery County clay-loam and spacious rural-suburban lots ideal for cedar privacy, ranch-rail vinyl, and pet containment.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "chain-link", "aluminum-pool"],
+    "neighborhoods": ["Golden Gate Park Area", "Westbrook", "Timber Creek", "Clay Township", "Perry Township"],
+    "nearbySlugs": ["englewood-oh", "clayton-oh", "trotwood-oh", "dayton-oh"],
+    "mapCoords": { "x": 56, "y": 184 },
+    "faqs": [
+      {
+        "question": "Does Upright Fence install fences in Brookville and western Montgomery County?",
+        "answer": "Yes. We regularly serve Brookville, Clay Township, and Perry Township along the I-70 west corridor with residential privacy, farm/estate rail, and commercial fencing."
+      },
+      {
+        "question": "How do you keep privacy fences from leaning in open Brookville wind?",
+        "answer": "We anchor posts 30–36\"+ deep in concrete, offer optional concealed galvanized steel posts behind cedar, and reinforce every vinyl and wood gate frame against wind sag."
+      }
+    ]
+  },
+  {
+    "key": "clayton",
+    "slug": "clayton-oh",
+    "route": "service-areas/clayton-oh/",
+    "name": "Clayton",
+    "fullName": "City of Clayton, OH",
+    "state": "OH",
+    "county": "Montgomery County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Certificate Required prior to installation",
+    "permitAuthority": "City of Clayton Development Dept. · 6996 Taywood Rd · (937) 836-3500",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative (strict corner sight triangles)",
+    "watchout": "Many Northmont-area subdivisions in Clayton enforce HOA material, color, and setback rules alongside City of Clayton zoning certificates.",
+    "tip": "We supply HOA-ready elevation specs and material brochures so your Clayton neighborhood approval and zoning permit move cleanly in parallel.",
+    "soilTerrain": "Rolling Northmont clay hillsides and newer residential subdivisions well-suited for vinyl privacy, cedar board-on-board, and black ornamental aluminum.",
+    "recommendedMaterials": ["vinyl", "wood-cedar", "aluminum-pool", "chain-link"],
+    "neighborhoods": ["Meadowbrook", "Old Mill", "Northmont Corridor", "Savina", "Wenger Village"],
+    "nearbySlugs": ["englewood-oh", "brookville-oh", "trotwood-oh", "vandalia-oh"],
+    "mapCoords": { "x": 108, "y": 158 },
+    "faqs": [
+      {
+        "question": "Do I need both a City of Clayton permit and HOA approval?",
+        "answer": "If your Clayton subdivision has an active HOA, you will typically need HOA Architectural Review approval in addition to a City of Clayton zoning certificate. We provide clean project specs for both."
+      },
+      {
+        "question": "Are pool-code aluminum fences available for Clayton backyards?",
+        "answer": "Yes. We install BOCA/IRC-compliant powder-coated aluminum pool barriers with self-closing TruClose hinges and MagnaLatch top-pull safety latches."
+      }
+    ]
+  },
+  {
+    "key": "tipp-city",
+    "slug": "tipp-city-oh",
+    "route": "service-areas/tipp-city-oh/",
+    "name": "Tipp City",
+    "fullName": "City of Tipp City, OH",
+    "state": "OH",
+    "county": "Miami County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (Historic District COA where applicable)",
+    "permitAuthority": "City of Tipp City Community Development · 260 S. Garber Dr · (937) 667-6305",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative (max 3'–4' per district)",
+    "watchout": "Downtown Tipp City's Historic Preservation District requires architectural review for visible fencing, and Carriage Trails / Monroe Township HOA rules may apply.",
+    "tip": "Just up I-75 from our Old Troy Pike office, we serve Tipp City weekly and help match cedar, vinyl, or ornamental aluminum to subdivision guidelines.",
+    "soilTerrain": "Miami County glacial clay and limestone-rich subsoils requiring full 30–36\"+ frost-line footings and utility locates before excavation.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "aluminum-pool", "automatic-gates"],
+    "neighborhoods": ["Downtown Tipp City", "Carriage Trails", "Cedar Grove", "Currier Park", "Monroe Township"],
+    "nearbySlugs": ["vandalia-oh", "troy-oh", "huber-heights-oh", "new-carlisle-oh"],
+    "mapCoords": { "x": 248, "y": 66 },
+    "faqs": [
+      {
+        "question": "Does Upright Fence service Tipp City and Miami County?",
+        "answer": "Yes. Our Dayton shop on Old Troy Pike sits just minutes south of Tipp City, making I-75 North and Miami County one of our core weekly service corridors."
+      },
+      {
+        "question": "Can you install HOA-compliant fences in Carriage Trails and Tipp City subdivisions?",
+        "answer": "Yes. We provide exact style, height, and color documentation for HOA architectural committees alongside Tipp City zoning submissions."
+      }
+    ]
+  },
+  {
+    "key": "troy",
+    "slug": "troy-oh",
+    "route": "service-areas/troy-oh/",
+    "name": "Troy",
+    "fullName": "City of Troy, OH",
+    "state": "OH",
+    "county": "Miami County",
+    "permitRequired": true,
+    "permitSummary": "Fence Permit Required through City of Troy Development",
+    "permitAuthority": "City of Troy Development Dept. · 100 S. Market St · (937) 339-9641",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' decorative (corner clear-vision setback applies)",
+    "watchout": "Troy's Historic District and river-corridor neighborhoods have specific placement and finished-side-out rules; industrial sites along I-75 follow commercial zoning.",
+    "tip": "From residential privacy yards to commercial equipment perimeters and automated slide gates along I-75, we deliver itemized written bids across Troy.",
+    "soilTerrain": "Great Miami River valley alluvial soils and northern Miami County clay — deep concrete footings prevent winter post shift on both residential and commercial builds.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "aluminum-pool", "security-perimeter"],
+    "neighborhoods": ["Historic Downtown Troy", "Edgewater", "Halcyon", "Stonebridge", "I-75 Industrial Corridor"],
+    "nearbySlugs": ["tipp-city-oh", "vandalia-oh", "new-carlisle-oh"],
+    "mapCoords": { "x": 222, "y": 24 },
+    "faqs": [
+      {
+        "question": "Do I need a fence permit in Troy, OH?",
+        "answer": "Yes. The City of Troy requires a fence permit through the Development Department at 100 S. Market St (937-339-9641). We help supply exact layout dimensions and material specs."
+      },
+      {
+        "question": "Do you build commercial security fences and automatic gates in Troy?",
+        "answer": "Yes. We install 6'–8' heavy-gauge commercial chain-link, steel security perimeters, dumpster enclosures, and cantilevered automatic slide gates for Troy businesses and industrial parks."
+      }
+    ]
+  },
+  {
+    "key": "fairborn",
+    "slug": "fairborn-oh",
+    "route": "service-areas/fairborn-oh/",
+    "name": "Fairborn",
+    "fullName": "City of Fairborn, OH",
+    "state": "OH",
+    "county": "Greene County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (verify Bath Township vs. City)",
+    "permitAuthority": "City of Fairborn Community Development · 44 W. Hebble Ave · (937) 754-3050",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative (clear sight triangles at corners)",
+    "watchout": "Neighborhoods bordering WPAFB, Wright State, and Bath Township may have distinct zoning rules or HOA guidelines — verify finished-side-out and easement clearance.",
+    "tip": "We regularly build privacy, pet-containment, and commercial perimeter fences around Fairborn and the I-675 corridor with fast, clean 1–2 day residential installs.",
+    "soilTerrain": "Greene County clay and gravel subsoils along the Mad River valley requiring sturdy concrete footings and tight bottom tension wire for active dogs.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "chain-link", "security-perimeter"],
+    "neighborhoods": ["Wright-Patterson Area", "Black Lane", "Valle Greene", "Downtown Fairborn", "Bath Township"],
+    "nearbySlugs": ["beavercreek-oh", "huber-heights-oh", "dayton-oh", "xenia-oh"],
+    "mapCoords": { "x": 368, "y": 186 },
+    "faqs": [
+      {
+        "question": "How fast can Upright Fence install a residential fence in Fairborn, OH?",
+        "answer": "Once your Fairborn zoning permit and OHIO811 utility markings are complete, most residential wood, vinyl, aluminum, or chain-link fences are installed in 1–2 days."
+      },
+      {
+        "question": "Can you work around buried utilities and easements in Fairborn?",
+        "answer": "Yes. We coordinate mandatory OHIO811 public utility locates before every dig and verify utility easements and property pins during our free on-site walkthrough."
+      }
+    ]
+  },
+  {
+    "key": "xenia",
+    "slug": "xenia-oh",
+    "route": "service-areas/xenia-oh/",
+    "name": "Xenia",
+    "fullName": "City of Xenia, OH",
+    "state": "OH",
+    "county": "Greene County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (check Xenia Township vs. City)",
+    "permitAuthority": "City of Xenia Planning & Zoning · 107 E. Main St · (937) 376-7285",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative (corner visibility rules apply)",
+    "watchout": "Parcels just outside city limits fall under Xenia Township zoning; lots bordering the Greene County bike trails should confirm rear easement setbacks before setting posts.",
+    "tip": "Whether enclosing a backyard near the bike path or securing a commercial lot in Greene County, we build every line plumb on 30–36\"+ frost-depth footings.",
+    "soilTerrain": "Dense Greene County clay and rolling terrain — rackable aluminum, stepped Western Red Cedar, and heavy-wall vinyl handle grade transitions cleanly.",
+    "recommendedMaterials": ["wood-cedar", "vinyl", "aluminum-pool", "chain-link"],
+    "neighborhoods": ["Arrowhead", "Laynewood", "West Side", "Downtown Xenia", "Xenia Township"],
+    "nearbySlugs": ["beavercreek-oh", "bellbrook-oh", "fairborn-oh", "springfield-oh"],
+    "mapCoords": { "x": 468, "y": 286 },
+    "faqs": [
+      {
+        "question": "Does Upright Fence travel to Xenia and Greene County for free estimates?",
+        "answer": "Yes. Greene County is one of our 4 core counties — we provide free itemized written on-site estimates throughout Xenia, Beavercreek, Bellbrook, and Fairborn."
+      },
+      {
+        "question": "What fence style works best for yards bordering the Xenia bike trail?",
+        "answer": "6' Western Red Cedar board-on-board or heavy-wall tongue-and-groove vinyl privacy fences provide zero-gap privacy and sound buffering along active trail corridors."
+      }
+    ]
+  },
+  {
+    "key": "new-carlisle",
+    "slug": "new-carlisle-oh",
+    "route": "service-areas/new-carlisle-oh/",
+    "name": "New Carlisle",
+    "fullName": "City of New Carlisle, OH",
+    "state": "OH",
+    "county": "Clark County",
+    "permitRequired": true,
+    "permitSummary": "Zoning Permit Required (verify City vs. Bethel Township)",
+    "permitAuthority": "City of New Carlisle Planning & Zoning · 331 S. Church St · (937) 845-9492",
+    "rearHeight": "Up to 6' side & rear yards",
+    "frontHeight": "Up to 4' open / decorative (intersection sight triangle applies)",
+    "watchout": "New Carlisle mailing addresses span both City of New Carlisle and Bethel Township (Park Layne) — confirm exact township vs. municipal zoning before ordering materials.",
+    "tip": "Located right up SR-235 from Huber Heights, we regularly build privacy fences, dog yards, and wide mower/trailer double drive gates across New Carlisle and Bethel Township.",
+    "soilTerrain": "Western Clark County glacial till and spacious backyard lots — 30–36\"+ concrete footings keep wide double drive gates swinging smoothly through Ohio winters.",
+    "recommendedMaterials": ["wood-cedar", "chain-link", "vinyl", "aluminum-pool"],
+    "neighborhoods": ["Downtown New Carlisle", "Park Layne", "Bethel Township", "Scarff Road Corridor", "Crystal Lakes"],
+    "nearbySlugs": ["huber-heights-oh", "springfield-oh", "tipp-city-oh", "fairborn-oh"],
+    "mapCoords": { "x": 392, "y": 102 },
+    "faqs": [
+      {
+        "question": "Do you serve Park Layne and Bethel Township near New Carlisle?",
+        "answer": "Yes. We install residential and commercial fences across New Carlisle, Park Layne, Crystal Lakes, and Bethel Township in Clark County."
+      },
+      {
+        "question": "Can you add a wide double drive gate for a riding mower or boat trailer?",
+        "answer": "Yes. We build welded steel-framed or aluminum-reinforced 8'–12' double drive gates anchored on oversized frost-depth hinge posts so wide gates never sag."
+      }
+    ]
   }
 ]

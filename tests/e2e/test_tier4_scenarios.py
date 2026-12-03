@@ -411,7 +411,7 @@ class TestTier4Scenarios(BaseE2ETestCase):
         self.assertEqual(sitemap_resp.status, 200)
         root = ET.fromstring(sitemap_resp.text)
         locs = [el.text.strip() for el in root.iter() if el.tag.endswith("loc") and el.text]
-        self.assertEqual(len(locs), 30, f"Expected 30 sitemap URLs, got {len(locs)}")
+        self.assertEqual(len(locs), len(CANONICAL_30_ROUTES), f"Expected {len(CANONICAL_30_ROUTES)} sitemap URLs, got {len(locs)}")
         self.assertFalse(any("#" in u for u in locs))
 
         local_routes = [urlsplit(u).path for u in locs]

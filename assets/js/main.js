@@ -1,6 +1,6 @@
 import { initAnalytics } from "./analytics.js";
 import { initNav } from "./nav.js";
-import { initEstimator } from "./estimator.js";
+import { initEstimator, initFinancingCalc } from "./estimator.js";
 import { initPermits } from "./permits.js";
 import { initGallery } from "./gallery.js";
 import { initLeadConnector } from "./lead-connector.js";
@@ -58,6 +58,7 @@ function boot() {
 
   try {
     initEstimator(ctx);
+    initFinancingCalc();
   } catch (err) {
     console.error("[UprightFence] Estimator init error:", err);
   }

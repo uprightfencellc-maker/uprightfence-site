@@ -445,7 +445,7 @@ class TestTier3Combinations(BaseE2ETestCase):
         with self.runtime.new_page() as pb:
             pb.goto(self.url("/tools/permit-checker/"))
             cities_data = extract_cities_list(pb.page.evaluate("() => window.UPRIGHT_DATA.cities"))
-            self.assertEqual(len(cities_data), 11)
+            self.assertEqual(len(cities_data), 21)
             data_keys = {str(c.get("key", "")) for c in cities_data}
             for spec in CITY_11_SPECS:
                 self.assertIn(spec.key, data_keys)

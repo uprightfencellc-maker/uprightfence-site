@@ -50,8 +50,8 @@ jobs:
           fi
           touch "$STAGE/.nojekyll"
 
-          # Generated static HTML route directories (all 9 top-level route trees)
-          for dir in residential commercial fences tools service-areas gallery about contact privacy-policy; do
+          # Generated static HTML route directories (all 10 top-level route trees)
+          for dir in residential commercial fences tools service-areas gallery about contact financing privacy-policy; do
             cp -R "$dir" "$STAGE/$dir"
           done
 
@@ -84,6 +84,7 @@ jobs:
             gallery/index.html \
             about/index.html \
             contact/index.html \
+            financing/index.html \
             privacy-policy/index.html; do
             if [ ! -f "$STAGE/$req" ]; then
               echo "ERROR: Missing required staged file: $req" >&2

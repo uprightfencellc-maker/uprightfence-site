@@ -16,13 +16,14 @@ import { createServer } from "../server/dev-server.mjs";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
 
-const EXPECTED_31_ROUTES = [
+const EXPECTED_42_ROUTES = [
   "/",
   "/residential/",
   "/commercial/",
   "/gallery/",
   "/about/",
   "/contact/",
+  "/financing/",
   "/privacy-policy/",
   "/fences/wood-cedar/",
   "/fences/vinyl/",
@@ -47,6 +48,16 @@ const EXPECTED_31_ROUTES = [
   "/service-areas/bellbrook-oh/",
   "/service-areas/springboro-oh/",
   "/service-areas/springfield-oh/",
+  "/service-areas/miamisburg-oh/",
+  "/service-areas/west-carrollton-oh/",
+  "/service-areas/trotwood-oh/",
+  "/service-areas/brookville-oh/",
+  "/service-areas/clayton-oh/",
+  "/service-areas/tipp-city-oh/",
+  "/service-areas/troy-oh/",
+  "/service-areas/fairborn-oh/",
+  "/service-areas/xenia-oh/",
+  "/service-areas/new-carlisle-oh/",
   "/404.html",
 ];
 
@@ -78,15 +89,15 @@ function getSchemaTypes(blocks) {
   return types;
 }
 
-test("1. Registry defines exact 31 canonical routes and all 31 built HTML files exist", () => {
+test("1. Registry defines exact 42 canonical routes and all 42 built HTML files exist", () => {
   const data = loadSiteData(ROOT);
   const routes = getRoutes(data);
 
-  assert.equal(routes.length, 31, "Expected exactly 31 routes");
+  assert.equal(routes.length, 42, "Expected exactly 42 routes");
   assert.deepEqual(
     routes.map((r) => r.route),
-    EXPECTED_31_ROUTES,
-    "Routes must match canonical 31-route site map"
+    EXPECTED_42_ROUTES,
+    "Routes must match canonical 42-route site map"
   );
 
   for (const entry of routes) {
@@ -106,7 +117,7 @@ test("1. Registry defines exact 31 canonical routes and all 31 built HTML files 
   );
 });
 
-test("2. sitemap.xml has exact 30 indexable URLs (zero hashes, no 404) and robots.txt references it", () => {
+test("2. sitemap.xml has exact 41 indexable URLs (zero hashes, no 404) and robots.txt references it", () => {
   const sitemapPath = path.join(ROOT, "sitemap.xml");
   const robotsPath = path.join(ROOT, "robots.txt");
   assert.ok(fs.existsSync(sitemapPath));
@@ -115,8 +126,8 @@ test("2. sitemap.xml has exact 30 indexable URLs (zero hashes, no 404) and robot
   const sitemap = fs.readFileSync(sitemapPath, "utf8");
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-  assert.equal(locs.length, 30, "sitemap.xml must contain exactly 30 URLs");
-  assert.equal(new Set(locs).size, 30, "sitemap.xml URLs must be unique");
+  assert.equal(locs.length, 41, "sitemap.xml must contain exactly 41 URLs");
+  assert.equal(new Set(locs).size, 41, "sitemap.xml URLs must be unique");
   for (const loc of locs) {
     assert.ok(loc.startsWith("https://uprightfence.com/"), `Invalid sitemap URL: ${loc}`);
     assert.ok(!loc.includes("#"), `Sitemap URL must not contain hash fragment: ${loc}`);
@@ -613,7 +624,7 @@ print("REGRESSION_OK")
   try {
     const { stdout } = await execFileAsync(
       "python3",
-      ["-c", pyScript, `http://127.0.0.1:${livePort}`, JSON.stringify(EXPECTED_31_ROUTES)],
+      ["-c", pyScript, `http://127.0.0.1:${livePort}`, JSON.stringify(EXPECTED_42_ROUTES)],
       { encoding: "utf8", timeout: 90000 }
     );
     assert.match(stdout, /REGRESSION_OK/);

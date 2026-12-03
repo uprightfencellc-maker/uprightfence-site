@@ -12,11 +12,11 @@ import { renderCostGuidePage } from "./cost-guide.mjs";
 import { renderFaqComparisonPage } from "./faq-comparison.mjs";
 import { renderServiceAreasHubPage } from "./service-areas-hub.mjs";
 import { renderCityDetailPage } from "./city-detail.mjs";
+import { renderFinancingPage } from "./financing-page.mjs";
 import { renderNotFoundPage } from "./not-found.mjs";
 
 /**
- * Returns all 31 canonical static routes (30 indexable pages + /404.html)
- * matching PROJECT.md § Canonical 31-Route Site Map.
+ * Returns all canonical static routes (all indexable pages + /404.html).
  */
 export function getRoutes(data) {
   const servicesList = Array.isArray(data?.services?.services) ? data.services.services : [];
@@ -70,6 +70,14 @@ export function getRoutes(data) {
       changefreq: "monthly",
       priority: "0.9",
       render: renderContactPage,
+    },
+    {
+      route: "/financing/",
+      outputFile: "financing/index.html",
+      indexable: true,
+      changefreq: "monthly",
+      priority: "0.8",
+      render: renderFinancingPage,
     },
     {
       route: "/privacy-policy/",

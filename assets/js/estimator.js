@@ -428,3 +428,53 @@ export function initEstimator({ data = {}, getBasePath } = {}) {
 
   render();
 }
+
+export function initFinancingCalc() {
+  const root = document.querySelector("[data-financing-calc]");
+  if (!root) return;
+
+  const amountSlider = root.querySelector("#fin-amount");
+  const amountValEl = root.querySelector("#fin-amount-value");
+  const termBtns = Array.from(root.querySelectorAll("[data-fin-term]"));
+  const monthlyEl = root.querySelector("#fin-monthly");
+  const metaEl = root.querySelector("#fin-meta");
+
+  const apr = Math.max(0, parseFiniteNumber(root.getAttribute("data-default-apr"), 9.99));
+  let term = Math.max(6, Math.round(parseFiniteNumber(root.getAttribute("data-default-term"), 48)));
+  let amount = Math.max(500, Math.round(parseFiniteNumber(amountSlider?.value, 7500)));
+
+  function update() {
+    const r = apr / 100 / 12;
+    const monthly =
+      r > 0
+        ? Math.round((amount * (r * Math.pow(1 + r, term))) / (Math.pow(1 + r, term) - 1))
+        : Math.round(amount / term);
+    if (amountValEl) amountValEl.textContent = `$${amount.toLocaleString("en-US")}`;
+    if (monthlyEl) monthlyEl.textContent = `~$${monthly.toLocaleString("en-US")}/mo`;
+    if (metaEl) metaEl.textContent = `${term} months \u00b7 ${apr}% illustrative APR`;
+
+    for (const btn of termBtns) {
+      const active = Math.round(parseFiniteNumber(btn.getAttribute("data-fin-term"), 0)) === term;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    }
+  }
+
+  if (amountSlider) {
+    amountSlider.addEventListener("input", () => {
+      amount = Math.max(500, Math.round(parseFiniteNumber(amountSlider.value, amount)));
+      update();
+    });
+  }
+  for (const btn of termBtns) {
+    btn.addEventListener("click", () => {
+      const next = Math.round(parseFiniteNumber(btn.getAttribute("data-fin-term"), term));
+      if (next > 0) {
+        term = next;
+        update();
+      }
+    });
+  }
+
+  update();
+}

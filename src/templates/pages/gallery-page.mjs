@@ -20,6 +20,8 @@ export function renderLightboxModal({ basePath = "./" }) {
         <h3 id="lightbox-title" data-lb-title></h3>
         <p class="project-specs" data-lb-specs style="margin-bottom:10px;"></p>
         <p data-lb-summary></p>
+        <div class="lightbox-case-study" data-lb-case-study hidden></div>
+        <blockquote class="lightbox-review" data-lb-review hidden></blockquote>
         <div class="lightbox-actions">
           <a data-lb-request href="${safeBasePath}contact/" class="btn btn-primary btn-sm">Request Similar Fence &rarr;</a>
           <a data-lb-service href="${safeBasePath}residential/" class="btn btn-secondary btn-sm">View Material Details</a>

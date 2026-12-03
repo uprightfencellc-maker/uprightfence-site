@@ -618,8 +618,12 @@ export function initLeadConnector({ data = {} } = {}) {
       const safeHref = buildSafeBookingHref(bookingUrl, payload, leadId);
       if (safeHref) {
         bookingCtaEl.setAttribute("href", safeHref);
+        bookingCtaEl.setAttribute("target", "_blank");
+        bookingCtaEl.setAttribute("rel", "noopener noreferrer");
         bookingCtaEl.hidden = false;
       } else {
+        bookingCtaEl.removeAttribute("href");
+        bookingCtaEl.removeAttribute("target");
         bookingCtaEl.hidden = true;
       }
     }

@@ -1,6 +1,6 @@
 # Upright Fence LLC — Website & CRM Lead Capture Platform
 
-Production-ready, zero-dependency, static-first **30-page Hub-and-Spoke website** (`+ 404.html`, `sitemap.xml`, and `robots.txt`) for **Upright Fence LLC** (Dayton, Ohio), paired with a portable multi-provider serverless CRM lead capture pipeline.
+Production-ready, zero-dependency, static-first **41-page Hub-and-Spoke website** (`+ 404.html`, `sitemap.xml`, and `robots.txt`) for **Upright Fence LLC** (Dayton, Ohio), paired with a portable multi-provider serverless CRM lead capture pipeline.
 
 > **Site Owner (Mathew J. Gregg):** Looking to update warranty language, per-linear-foot pricing, real Dayton job photos, Google reviews, business hours, or CRM credentials? Start with the step-by-step **[Owner Customization Guide (`CUSTOMIZATION.md`)](./CUSTOMIZATION.md)**.
 
@@ -9,15 +9,15 @@ Production-ready, zero-dependency, static-first **30-page Hub-and-Spoke website*
 ## Architecture Overview
 
 - **Zero npm Dependencies:** Built with Node.js 22 native ESM (`scripts/build.mjs`, `scripts/verify.mjs`, `lib/quote-handler.mjs`, `server/dev-server.mjs`) and Python 3.12 (`scripts/optimize-assets.py` via Pillow).
-- **Single-Source Owner Data (`src/data/*.json`):** Business facts, warranty terms, per-linear-foot pricing, 11 Miami Valley cities, portfolio items, verified reviews, FAQs, and public client CRM settings live in 7 JSON files compiled into static HTML and `assets/js/site-data.js`.
+- **Single-Source Owner Data (`src/data/*.json`):** Business facts, warranty terms, per-linear-foot pricing, 21 Miami Valley cities, portfolio items (with optional Before/After case studies & linked reviews), verified reviews, FAQs, and public client CRM settings live in 7 JSON files compiled into static HTML and `assets/js/site-data.js`.
 - **Portable Relative Routing (`basePath`):** Every internal link, stylesheet, script, and image uses depth-relative paths (`./`, `../`, `../../`), allowing the exact same build to run cleanly at both custom domain root (`https://uprightfence.com/`) and GitHub Pages project subpaths (`https://uprightfencellc-maker.github.io/uprightfence-site/`), while canonical tags, Open Graph metadata, JSON-LD, and `sitemap.xml` always emit absolute `https://uprightfence.com/...` URLs.
-- **30 Indexable Pages + Branded `404.html` (31 HTML Routes):**
-  - **Core & GoDaddy 1:1 Legacy-Parity Pages (7):** `/`, `/residential/`, `/commercial/`, `/gallery/`, `/about/`, `/contact/`, `/privacy-policy/`
+- **41 Indexable Pages + Branded `404.html` (42 HTML Routes):**
+  - **Core & GoDaddy 1:1 Legacy-Parity Pages (8):** `/`, `/residential/`, `/commercial/`, `/gallery/`, `/about/`, `/contact/`, `/financing/`, `/privacy-policy/`
   - **Material & Commercial Subpages (7):** `/fences/wood-cedar/`, `/fences/vinyl/`, `/fences/aluminum-pool/`, `/fences/chain-link/`, `/commercial/automatic-gates/`, `/commercial/security-perimeter/`, `/commercial/dumpster-enclosures/`
-  - **Interactive Tools & Guides (4):** `/tools/fence-estimator/`, `/tools/permit-checker/`, `/tools/dayton-fence-cost-guide/`, `/tools/faq-material-comparison/`
-  - **Service Areas Hub + 11 Miami Valley City SEO Pages (12):** `/service-areas/` plus Dayton, Kettering, Beavercreek, Centerville, Oakwood, Huber Heights, Vandalia, Englewood, Bellbrook, Springboro, and Springfield (`/service-areas/<city>-oh/`)
+  - **Interactive Tools & Guides (4):** `/tools/fence-estimator/` (with lazy-loaded satellite yard-drawing measurement tool), `/tools/permit-checker/`, `/tools/dayton-fence-cost-guide/`, `/tools/faq-material-comparison/`
+  - **Service Areas Hub + 21 Miami Valley City SEO Pages (22):** `/service-areas/` plus Dayton, Kettering, Beavercreek, Centerville, Oakwood, Huber Heights, Vandalia, Englewood, Bellbrook, Springboro, Springfield, Miamisburg, West Carrollton, Trotwood, Brookville, Clayton, Tipp City, Troy, Fairborn, Xenia, and New Carlisle (`/service-areas/<city>-oh/`)
   - **Error Page (1, excluded from `sitemap.xml`):** `/404.html`
-- **Multi-Provider Lead Pipeline:** Portable serverless adapters for **Vercel** (`api/quote.js`), **Netlify** (`netlify/functions/quote.js`), and **Cloudflare Pages** (`functions/api/quote.js`), plus a full-stack local dev server (`server/dev-server.mjs`) and honest static fallback (`mailto:` / `tel:9378024080` or direct Formspree).
+- **Multi-Provider Lead Pipeline:** Portable serverless adapters for **Cloudflare Pages** (`functions/api/quote.js`, `functions/api/quote-photo.js`, `functions/api/cms-auth.js`, `functions/api/cms-callback.js`), **Vercel** (`api/quote.js`), and **Netlify** (`netlify/functions/quote.js`), plus a full-stack local dev server (`server/dev-server.mjs`) and honest static fallback (`mailto:` / `tel:9378024080` or direct Formspree).
 
 ---
 
@@ -77,9 +77,9 @@ Requires **Node.js 22+** (zero npm packages to install). Python 3.12 with `Pillo
 | `npm run optimize-assets` | `python3 scripts/optimize-assets.py` | Compresses starter JPEGs and any raw owner photos in `assets/source/projects/` into `<150 KB` WebP/JPEG variants, branded `og-cover.jpg` (`1200x630`), and icons in `assets/img/`. |
 | `npm run optimize-media` | `python3 scripts/optimize-assets.py --sync-projects` | Runs the full photo optimization pipeline (EXIF/GPS stripped) and syncs matched paths & exact dimensions into `src/data/projects.json`. |
 | `npm run sync-data` | `node scripts/sync-data.mjs` | Synchronizes `estimatorSystems` pricing into `services[]`, review counts into `business.json`, and normalizes CMS media paths. |
-| `npm run build` | `node scripts/build.mjs` | Compiles `src/data/*.json` and `src/templates/**` into all 31 HTML routes, `assets/js/site-data.js`, `sitemap.xml`, and `robots.txt`. |
-| `npm run verify` | `node scripts/verify.mjs` | Validates all 7 JSON data files, `/admin/` CMS config, asset byte budgets & dimensions, JSON-LD schema, internal links, `sitemap.xml` (30 URLs, zero `#hashes`), and `robots.txt`. |
-| `npm test` | `node --test tests/*.test.mjs` | Runs all Node.js unit, backend CRM, Owner CMS/media, page/client, and deployment config test suites. |
+| `npm run build` | `node scripts/build.mjs` | Compiles `src/data/*.json` and `src/templates/**` into all 42 HTML routes, `assets/js/site-data.js`, `sitemap.xml`, and `robots.txt`. |
+| `npm run verify` | `node scripts/verify.mjs` | Validates all 7 JSON data files, `/admin/` CMS config, asset byte budgets & dimensions, JSON-LD schema, internal links, `sitemap.xml` (41 URLs, zero `#hashes`), and `robots.txt`. |
+| `npm test` | `node --test tests/*.test.mjs` | Runs all Node.js unit, backend CRM, Owner CMS/media, Phase 2–4, page/client, and deployment config test suites. |
 | `npm run test:e2e` | `python3 tests/e2e/run_e2e.py` | Runs the Playwright headless Chromium + local mock CRM end-to-end suite (Tiers 1–4). |
 
 ### Loading `.env` Locally
@@ -103,7 +103,8 @@ node --env-file=.env server/dev-server.mjs
 
 | Endpoint | Local Dev | Vercel | Netlify | Cloudflare Pages | Behavior |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| `POST /api/quote` | Yes | Yes | Yes | Yes | Validates payload, checks honeypot (`website`), fans out via `Promise.allSettled` to all active CRM providers, returns `200` with `leadId`, `400` on validation error, `503 NOT_CONFIGURED` if no provider is configured, or `502 UPSTREAM_ERROR` if all configured providers fail. |
+| `POST /api/quote` | Yes | Yes | Yes | Yes | Validates payload, checks honeypot (`website`), optional Turnstile & per-IP rate limit, fans out via `Promise.allSettled` to all active CRM providers, returns `200` with `leadId`, `400` on validation error, `429` on rate limit, `503 NOT_CONFIGURED` if no provider is configured, or `502 UPSTREAM_ERROR` if all configured providers fail. |
+| `POST /api/quote-photo` | Yes | — | — | Yes | Validates JPEG/PNG/WebP magic bytes (1 MB cap) and stores customer yard/survey photos in Cloudflare R2 (`QUOTE_PHOTOS_BUCKET`), keeping `POST /api/quote` under its strict 64 KB cap. |
 | `GET /api/health` | Yes | Yes | Yes | Use `GET /api/quote` | Returns `200 { "ok": true, "service": "uprightfence-quote-api", "configuredProviders": [...] }`. |
 | `GET /api/quote` | `405` | `200` health | `200` health | `200` health | Health check JSON on all 3 serverless platforms. |
 | `OPTIONS /api/quote` | `204` | `204` | `204` | `204` | CORS preflight (controlled by optional `CORS_ALLOWED_ORIGIN`). |

@@ -23,8 +23,14 @@ export function initGallery({ data = {}, getBasePath } = {}) {
       ? window.UPRIGHT_DATA.projects
       : [];
   const servicesData = data.services || window.UPRIGHT_DATA?.services || {};
+  const verifiedReviews = Array.isArray(data.verifiedReviews)
+    ? data.verifiedReviews
+    : Array.isArray(window.UPRIGHT_DATA?.verifiedReviews)
+      ? window.UPRIGHT_DATA.verifiedReviews
+      : [];
 
   const projectMap = new Map(projects.map((p) => [p.id, p]));
+  const reviewMap = new Map(verifiedReviews.map((r) => [r.id, r]));
   const lightbox = document.getElementById("project-lightbox");
   const lbDialog = lightbox?.querySelector(".lightbox-dialog");
   const lbClose = lightbox?.querySelector(".lightbox-close");
@@ -33,10 +39,81 @@ export function initGallery({ data = {}, getBasePath } = {}) {
   const lbTitle = lightbox?.querySelector("[data-lb-title]");
   const lbSpecs = lightbox?.querySelector("[data-lb-specs]");
   const lbSummary = lightbox?.querySelector("[data-lb-summary]");
+  const lbCaseStudy = lightbox?.querySelector("[data-lb-case-study]");
+  const lbReview = lightbox?.querySelector("[data-lb-review]");
   const lbRequestLink = lightbox?.querySelector("[data-lb-request]");
   const lbServiceLink = lightbox?.querySelector("[data-lb-service]");
 
   let lastTriggerEl = null;
+
+  function buildPhotoElement(src, alt, width, height) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = alt;
+    if (width) img.width = Number(width);
+    if (height) img.height = Number(height);
+    return img;
+  }
+
+  function buildBeforeAfterSlider(project, basePath) {
+    const wrap = document.createElement("div");
+    wrap.className = "ba-slider";
+    wrap.style.setProperty("--ba-pos", "50%");
+
+    const afterSrc = `${basePath}${project.imageWebp || project.imageJpg}`;
+    const beforeSrc = `${basePath}${project.beforeImageWebp || project.beforeImageJpg}`;
+
+    const afterImg = buildPhotoElement(
+      afterSrc,
+      project.alt || `${project.title} — after installation`,
+      project.width,
+      project.heightPx
+    );
+    afterImg.className = "ba-img ba-after";
+    wrap.appendChild(afterImg);
+
+    const beforeLayer = document.createElement("div");
+    beforeLayer.className = "ba-before-layer";
+    const beforeImg = buildPhotoElement(
+      beforeSrc,
+      project.beforeAlt || `${project.title} — before installation`,
+      project.width,
+      project.heightPx
+    );
+    beforeImg.className = "ba-img ba-before";
+    beforeLayer.appendChild(beforeImg);
+    wrap.appendChild(beforeLayer);
+
+    const divider = document.createElement("div");
+    divider.className = "ba-divider";
+    divider.setAttribute("aria-hidden", "true");
+    wrap.appendChild(divider);
+
+    const beforeBadge = document.createElement("span");
+    beforeBadge.className = "ba-badge ba-badge-before";
+    beforeBadge.textContent = "Before";
+    wrap.appendChild(beforeBadge);
+
+    const afterBadge = document.createElement("span");
+    afterBadge.className = "ba-badge ba-badge-after";
+    afterBadge.textContent = "After";
+    wrap.appendChild(afterBadge);
+
+    const range = document.createElement("input");
+    range.type = "range";
+    range.min = "0";
+    range.max = "100";
+    range.value = "50";
+    range.className = "ba-range";
+    range.setAttribute("aria-label", `Compare before and after photo for ${project.title || "project"}`);
+    range.addEventListener("input", () => {
+      const pct = Math.min(100, Math.max(0, Number(range.value) || 50));
+      wrap.style.setProperty("--ba-pos", `${pct}%`);
+    });
+    wrap.appendChild(range);
+
+    return wrap;
+  }
 
   function closeLightbox() {
     if (!lightbox || lightbox.hidden) return;
@@ -57,7 +134,11 @@ export function initGallery({ data = {}, getBasePath } = {}) {
 
     if (lbMedia) {
       lbMedia.textContent = "";
-      if (project.imageJpg || project.imageWebp) {
+      const hasAfter = Boolean(project.imageJpg || project.imageWebp);
+      const hasBefore = Boolean(project.beforeImageJpg || project.beforeImageWebp);
+      if (hasAfter && hasBefore) {
+        lbMedia.appendChild(buildBeforeAfterSlider(project, basePath));
+      } else if (hasAfter) {
         const picture = document.createElement("picture");
         if (project.imageWebp) {
           const source = document.createElement("source");
@@ -68,11 +149,12 @@ export function initGallery({ data = {}, getBasePath } = {}) {
           source.sizes = "(max-width: 820px) 100vw, 820px";
           picture.appendChild(source);
         }
-        const img = document.createElement("img");
-        img.src = `${basePath}${project.imageJpg || project.imageWebp}`;
-        img.alt = project.alt || project.title || "Upright Fence project";
-        if (project.width) img.width = Number(project.width);
-        if (project.heightPx) img.height = Number(project.heightPx);
+        const img = buildPhotoElement(
+          `${basePath}${project.imageJpg || project.imageWebp}`,
+          project.alt || project.title || "Upright Fence project",
+          project.width,
+          project.heightPx
+        );
         picture.appendChild(img);
         lbMedia.appendChild(picture);
       } else {
@@ -141,6 +223,49 @@ export function initGallery({ data = {}, getBasePath } = {}) {
     }
     if (lbSummary) {
       lbSummary.textContent = project.summary || "";
+    }
+
+    if (lbCaseStudy) {
+      lbCaseStudy.textContent = "";
+      const hasChallenge = typeof project.challenge === "string" && project.challenge.trim().length > 0;
+      const hasSolution = typeof project.solution === "string" && project.solution.trim().length > 0;
+      if (hasChallenge || hasSolution) {
+        if (hasChallenge) {
+          const p = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = "Site Challenge: ";
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(project.challenge.trim()));
+          lbCaseStudy.appendChild(p);
+        }
+        if (hasSolution) {
+          const p = document.createElement("p");
+          const strong = document.createElement("strong");
+          strong.textContent = "Upright Build Solution: ";
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(project.solution.trim()));
+          lbCaseStudy.appendChild(p);
+        }
+        lbCaseStudy.hidden = false;
+      } else {
+        lbCaseStudy.hidden = true;
+      }
+    }
+
+    if (lbReview) {
+      lbReview.textContent = "";
+      const linked = project.reviewId ? reviewMap.get(project.reviewId) : null;
+      if (linked && linked.text) {
+        const q = document.createElement("p");
+        q.textContent = `\u201C${linked.text}\u201D`;
+        const cite = document.createElement("cite");
+        cite.textContent = `\u2014 ${linked.author} (${linked.location || "Miami Valley, OH"} \u00b7 ${linked.source || "Verified"})`;
+        lbReview.appendChild(q);
+        lbReview.appendChild(cite);
+        lbReview.hidden = false;
+      } else {
+        lbReview.hidden = true;
+      }
     }
 
     if (lbRequestLink) {

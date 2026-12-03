@@ -783,8 +783,8 @@ class TestTier1Features(BaseE2ETestCase):
                 checker = pb.page.locator("[data-permit-checker]").first
                 self.assertEqual(checker.locator('[role="tablist"]').count(), 1, f"{route} missing role=tablist")
                 tabs = checker.locator('[role="tab"][data-city]')
-                self.assertEqual(tabs.count(), 11, f"{route} expected 11 city tabs")
-                found_keys = [tabs.nth(i).get_attribute("data-city") for i in range(11)]
+                self.assertEqual(tabs.count(), 21, f"{route} expected 21 city tabs")
+                found_keys = [tabs.nth(i).get_attribute("data-city") for i in range(tabs.count())]
                 for key in expected_keys:
                     self.assertIn(key, found_keys, f"{route} permit checker missing city {key!r}")
                 pb.assert_no_runtime_errors(self)
@@ -1285,7 +1285,7 @@ class TestTier1Features(BaseE2ETestCase):
         self.assertEqual(resp.status, 200)
         root = ET.fromstring(resp.text)
         locs = [el.text.strip() for el in root.iter() if el.tag.endswith("loc") and el.text]
-        self.assertEqual(len(locs), 30, f"Expected 30 URLs in sitemap.xml, got {len(locs)}")
+        self.assertEqual(len(locs), len(CANONICAL_30_ROUTES), f"Expected {len(CANONICAL_30_ROUTES)} URLs in sitemap.xml, got {len(locs)}")
         expected = {f"{SITE_ORIGIN}{route}" for route in CANONICAL_30_ROUTES}
         self.assertEqual(set(locs), expected)
         self.assertFalse(any("#" in u for u in locs))

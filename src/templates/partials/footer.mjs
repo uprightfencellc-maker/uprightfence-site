@@ -54,9 +54,10 @@ export function renderFooter({ business, services = null, cities = [], basePath 
           <h2 class="footer-heading">Tools &amp; Company</h2>
           <ul>
             <li><a href="${escapeHtml(basePath)}tools/fence-estimator/">Instant Fence Cost Estimator</a></li>
-            <li><a href="${escapeHtml(basePath)}tools/permit-checker/">11-City Permit Checker</a></li>
+            <li><a href="${escapeHtml(basePath)}tools/permit-checker/">${escapeHtml((cities || []).length || 21)}-City Permit Checker</a></li>
             <li><a href="${escapeHtml(basePath)}tools/dayton-fence-cost-guide/">Dayton Fence Cost Guide</a></li>
             <li><a href="${escapeHtml(basePath)}tools/faq-material-comparison/">FAQ &amp; Material Comparison</a></li>
+            <li><a href="${escapeHtml(basePath)}financing/">Financing &amp; Payment Options</a></li>
             <li><a href="${escapeHtml(basePath)}gallery/">Completed Local Projects</a></li>
             <li><a href="${escapeHtml(basePath)}about/">About Upright Fence</a></li>
             <li><a href="${escapeHtml(basePath)}contact/">Request Free Estimate</a></li>

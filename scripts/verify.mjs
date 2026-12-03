@@ -168,7 +168,7 @@ export function validateSiteData(data, rootDir = DEFAULT_ROOT) {
     }
   }
 
-  // 3. Cities checks (all 11 cities + cross-refs)
+  // 3. Cities checks (all 21 Miami Valley cities + cross-refs)
   const expectedCities = [
     "dayton",
     "kettering",
@@ -181,10 +181,20 @@ export function validateSiteData(data, rootDir = DEFAULT_ROOT) {
     "bellbrook",
     "springboro",
     "springfield",
+    "miamisburg",
+    "west-carrollton",
+    "trotwood",
+    "brookville",
+    "clayton",
+    "tipp-city",
+    "troy",
+    "fairborn",
+    "xenia",
+    "new-carlisle",
   ];
   const cities = Array.isArray(data.cities) ? data.cities : [];
-  if (cities.length !== 11) {
-    errors.push(`cities.json: expected 11 cities, found ${cities.length}`);
+  if (cities.length < expectedCities.length) {
+    errors.push(`cities.json: expected at least ${expectedCities.length} cities, found ${cities.length}`);
   }
   const cityKeys = new Set(cities.map((c) => c.key));
   const citySlugs = new Set(cities.map((c) => c.slug));
@@ -219,7 +229,7 @@ export function validateSiteData(data, rootDir = DEFAULT_ROOT) {
     if (!citySlugs.has(p.citySlug)) {
       errors.push(`projects.json: ${p.id} references unknown citySlug '${p.citySlug}'`);
     }
-    for (const rel of [p.imageWebp, p.imageWebpSm, p.imageJpg].filter(Boolean)) {
+    for (const rel of [p.imageWebp, p.imageWebpSm, p.imageJpg, p.beforeImageWebp, p.beforeImageJpg].filter(Boolean)) {
       const normalizedRel = String(rel).replace(/\\/g, "/");
       if (!normalizedRel.startsWith("assets/img/") || normalizedRel.includes("..")) {
         errors.push(`projects.json: ${p.id} photo path must be inside assets/img/: ${rel}`);

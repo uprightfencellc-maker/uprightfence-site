@@ -90,11 +90,14 @@ test("1. All 7 src/data/*.json configs contain verified Upright Fence LLC facts 
     "vinyl",
   ]);
 
-  // 11 cities incl. huber-heights & springboro
-  assert.equal(data.cities.length, 11);
+  // 21 Miami Valley cities incl. huber-heights, springboro, miamisburg, troy & xenia
+  assert.equal(data.cities.length, 21);
   const cityKeys = data.cities.map((c) => c.key);
   assert.ok(cityKeys.includes("huber-heights"));
   assert.ok(cityKeys.includes("springboro"));
+  assert.ok(cityKeys.includes("miamisburg"));
+  assert.ok(cityKeys.includes("troy"));
+  assert.ok(cityKeys.includes("xenia"));
 
   // Projects cover all 5 categories incl. chainlink
   const cats = new Set(data.projects.map((p) => p.category));
@@ -336,7 +339,7 @@ test("6. All 10 partials uphold PROJECT.md DOM contracts, unique self-contained 
   ]) {
     assert.ok(permitHtml.includes(needle), `Permit checker missing contract needle: ${needle}`);
   }
-  assert.equal((permitHtml.match(/role="tab"/g) || []).length, 11);
+  assert.equal((permitHtml.match(/role="tab"/g) || []).length, 21);
 
   // Quote Section DOM contract
   const quoteHtml = renderQuoteSection({ business: data.business, crm: data.crm, basePath: "./" });
@@ -393,8 +396,9 @@ test("6. All 10 partials uphold PROJECT.md DOM contracts, unique self-contained 
   assert.doesNotMatch(revHtml, /Slot/i);
 
   const mapHtml = renderServiceAreaMap({ cities: data.cities, business: data.business, basePath: "../" });
-  assert.equal((mapHtml.match(/class="map-city-node/g) || []).length, 11);
+  assert.equal((mapHtml.match(/class="map-city-node/g) || []).length, data.cities.length);
   assert.ok(mapHtml.includes('href="../service-areas/springboro-oh/"'));
+  assert.ok(mapHtml.includes('href="../service-areas/miamisburg-oh/"'));
 
   // Unique self-contained SVG <defs> IDs (no cross-SVG url(#mesh) bug!)
   const cl1 = renderFenceElevation("chainlink", { uid: "test" });
@@ -455,7 +459,7 @@ test("7. build.mjs & verify.mjs validators catch broken SVGs, broken links, #has
   const sandbox = { window: {} };
   vm.runInNewContext(js, sandbox);
   assert.equal(sandbox.window.UPRIGHT_DATA.business.legalName, "Upright Fence LLC");
-  assert.equal(sandbox.window.UPRIGHT_DATA.cities.length, 11);
+  assert.equal(sandbox.window.UPRIGHT_DATA.cities.length, 21);
 
   // Isolated build() test in temp dir (keeps test suite 100% read-only on live workspace)
   const buildTmp = fs.mkdtempSync(path.join(os.tmpdir(), "uf-build-"));

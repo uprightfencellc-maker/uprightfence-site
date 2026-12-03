@@ -537,7 +537,7 @@ test("T5-07: In-process build() produces byte-for-byte deterministic HTML across
     visuals.renderFenceElevation("commercial-chainlink", { uid: "perturb2" });
     const res2 = await build({ rootDir: b2, silent: true });
 
-    assert.equal(res1.pagesWritten.length, 31);
+    assert.equal(res1.pagesWritten.length, 42);
     assert.deepEqual(res1.pagesWritten, res2.pagesWritten);
 
     for (const rel of res1.pagesWritten) {
@@ -744,10 +744,10 @@ print("EXIF_OK")
  * PART B — Heading Hierarchy, CSS, DOM, A11y & Chromium Browser Regressions
  * ========================================================================== */
 
-test("T5-13: All 31 built HTML routes have zero heading level skips (including footer & subpage widgets)", () => {
+test("T5-13: All 42 built HTML routes have zero heading level skips (including footer & subpage widgets)", () => {
   const data = loadSiteData(ROOT);
   const routes = getRoutes(data);
-  assert.equal(routes.length, 31);
+  assert.equal(routes.length, 42);
 
   for (const entry of routes) {
     const html = fs.readFileSync(path.join(ROOT, entry.outputFile), "utf8");

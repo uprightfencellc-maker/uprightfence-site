@@ -1,0 +1,65 @@
+name: Sync Google Reviews Weekly
+
+on:
+  schedule:
+    # Mondays at 13:00 UTC (8:00 AM EST / 9:00 AM EDT)
+    - cron: "0 13 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-google-reviews
+  cancel-in-progress: false
+
+jobs:
+  sync-reviews:
+    name: Fetch Verified Google Reviews & Open PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync verified Google reviews via Places API
+        env:
+          GOOGLE_PLACES_API_KEY: ${{ secrets.GOOGLE_PLACES_API_KEY }}
+        run: node scripts/sync-google-reviews.mjs
+
+      - name: Rebuild and verify static site if reviews changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No review updates to publish."
+            exit 0
+          fi
+
+          npm run build && npm run verify
+
+          BRANCH="chore/sync-google-reviews"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add src/data/reviews.json src/data/business.json assets/js/site-data.js \
+            index.html 404.html sitemap.xml robots.txt \
+            residential commercial fences tools service-areas gallery about contact financing privacy-policy
+          git commit -m "chore(reviews): sync verified Google Business Profile reviews [skip-cms-sync]"
+          git push -f origin "$BRANCH"
+
+          if ! gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -q '^[1-9]'; then
+            gh pr create \
+              --title "Sync Latest Verified Google Reviews" \
+              --body "Automated weekly sync from Google Business Profile via \`scripts/sync-google-reviews.mjs\`. Review the added quotes and merge to publish." \
+              --head "$BRANCH" \
+              --base main
+          fi
+        env:
+          GH_TOKEN: ${{ github.token }}

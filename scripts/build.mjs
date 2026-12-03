@@ -80,6 +80,7 @@ export function generateSiteDataJs(data) {
     services: data.services,
     cities: data.cities,
     projects: data.projects,
+    verifiedReviews: Array.isArray(data.reviews?.verifiedReviews) ? data.reviews.verifiedReviews : [],
     crm: publicCrm,
   };
 

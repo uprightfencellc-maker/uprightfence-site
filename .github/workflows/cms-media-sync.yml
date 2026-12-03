@@ -66,6 +66,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/img src/data assets/js/site-data.js index.html 404.html sitemap.xml robots.txt \
-            residential commercial fences tools service-areas gallery about contact privacy-policy
+            residential commercial fences tools service-areas gallery about contact financing privacy-policy
           git commit -m "chore(cms): optimize owner photos & rebuild site [skip-cms-sync]"
           git push

@@ -6,24 +6,35 @@ export function renderServiceAreaMap({
   basePath = "./",
   currentSlug = "",
   sectionId = "service-areas-map",
-  title = "Serving Dayton & All 11 Miami Valley Communities",
+  title = "",
   subtitle = "Based at 4231 Old Troy Pike in Dayton, OH — select any city on the map or directory below for local fence permit rules, soil guidance, and neighborhood service details.",
 }) {
+  const resolvedTitle = title || `Serving Dayton & All ${Array.isArray(cities) ? cities.length : 21} Miami Valley Communities`;
   const counties = business.serviceCounties || [];
   const secondary = business.secondaryCities || [];
 
   const labelOffsets = {
     dayton: { dx: -12, dy: -12, anchor: "end" },
-    englewood: { dx: 0, dy: -14, anchor: "middle" },
-    vandalia: { dx: 0, dy: -14, anchor: "middle" },
-    "huber-heights": { dx: 12, dy: -10, anchor: "start" },
-    springfield: { dx: -10, dy: 22, anchor: "end" },
+    englewood: { dx: 0, dy: -12, anchor: "middle" },
+    vandalia: { dx: 0, dy: -12, anchor: "middle" },
+    "huber-heights": { dx: 10, dy: -10, anchor: "start" },
+    springfield: { dx: -10, dy: 20, anchor: "end" },
     oakwood: { dx: -12, dy: 4, anchor: "end" },
     kettering: { dx: 12, dy: 4, anchor: "start" },
     beavercreek: { dx: 12, dy: 4, anchor: "start" },
     centerville: { dx: -12, dy: 6, anchor: "end" },
     bellbrook: { dx: 12, dy: 6, anchor: "start" },
     springboro: { dx: 12, dy: 5, anchor: "start" },
+    miamisburg: { dx: -10, dy: 5, anchor: "end" },
+    "west-carrollton": { dx: -10, dy: 4, anchor: "end" },
+    trotwood: { dx: -10, dy: 4, anchor: "end" },
+    brookville: { dx: 10, dy: 4, anchor: "start" },
+    clayton: { dx: -10, dy: -8, anchor: "end" },
+    "tipp-city": { dx: 10, dy: 4, anchor: "start" },
+    troy: { dx: 10, dy: 4, anchor: "start" },
+    fairborn: { dx: 10, dy: 4, anchor: "start" },
+    xenia: { dx: 10, dy: 4, anchor: "start" },
+    "new-carlisle": { dx: 10, dy: -8, anchor: "start" },
   };
 
   const mapNodes = cities.map((city) => {
@@ -46,7 +57,7 @@ export function renderServiceAreaMap({
     <div class="container">
       <div class="section-header">
         <span class="eyebrow">4-County Local Coverage</span>
-        <h2>${escapeHtml(title)}</h2>
+        <h2>${escapeHtml(resolvedTitle)}</h2>
         <p>${escapeHtml(subtitle)}</p>
       </div>
 

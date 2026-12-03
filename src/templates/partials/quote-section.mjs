@@ -206,9 +206,7 @@ export function renderQuoteSection({
           <div class="success-actions">
             <a
               id="quote-booking-cta"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
+              ${crm.bookingUrl && /^https:\/\//i.test(crm.bookingUrl) ? `href="${escapeHtml(crm.bookingUrl)}" target="_blank" rel="noopener noreferrer"` : 'rel="noopener noreferrer"'}
               class="btn btn-primary btn-sm"
               hidden
             >

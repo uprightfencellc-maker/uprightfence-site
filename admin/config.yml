@@ -230,6 +230,16 @@ collections:
                   - { label: Bellbrook, value: bellbrook-oh }
                   - { label: Springboro, value: springboro-oh }
                   - { label: Springfield, value: springfield-oh }
+                  - { label: Miamisburg, value: miamisburg-oh }
+                  - { label: West Carrollton, value: west-carrollton-oh }
+                  - { label: Trotwood, value: trotwood-oh }
+                  - { label: Brookville, value: brookville-oh }
+                  - { label: Clayton, value: clayton-oh }
+                  - { label: Tipp City, value: tipp-city-oh }
+                  - { label: Troy, value: troy-oh }
+                  - { label: Fairborn, value: fairborn-oh }
+                  - { label: Xenia, value: xenia-oh }
+                  - { label: New Carlisle, value: new-carlisle-oh }
               - label: Filter Category
                 name: category
                 widget: select
@@ -259,12 +269,17 @@ collections:
               - { label: Fence Height Label, name: height, widget: string, default: "6'" }
               - { label: Spec Highlights, name: specs, widget: string }
               - { label: Project Summary, name: summary, widget: text }
+              - { label: Site Challenge (Optional Case Study), name: challenge, widget: text, required: false }
+              - { label: Build Solution (Optional Case Study), name: solution, widget: text, required: false }
+              - { label: Linked Review ID (Optional), name: reviewId, widget: string, required: false, hint: "Matches an id in Customer Reviews (e.g. ryan-r-angi)" }
               - label: Upload Raw Job Photo (Auto-Optimized under 150 KB)
                 name: sourceImage
                 widget: image
                 required: false
                 hint: "Upload any JPEG/PNG/WebP from your phone. GitHub Actions automatically strips GPS/EXIF data, optimizes it under 150 KB, and updates the live gallery."
               - { label: Accessible Alt Text, name: alt, widget: string }
+              - { label: Optional Before Photo WebP (for Before/After Slider), name: beforeImageWebp, widget: string, required: false }
+              - { label: Optional Before Photo JPEG (for Before/After Slider), name: beforeImageJpg, widget: string, required: false }
               - label: Fallback Elevation Diagram
                 name: svgType
                 widget: select

@@ -95,14 +95,29 @@ CITY_11_SPECS: tuple[CitySpec, ...] = (
     CitySpec("springfield", "springfield-oh", "/service-areas/springfield-oh/", "Springfield", "Clark"),
 )
 
+CITY_EXTRA_10_SPECS: tuple[CitySpec, ...] = (
+    CitySpec("miamisburg", "miamisburg-oh", "/service-areas/miamisburg-oh/", "Miamisburg", "Montgomery"),
+    CitySpec("west-carrollton", "west-carrollton-oh", "/service-areas/west-carrollton-oh/", "West Carrollton", "Montgomery"),
+    CitySpec("trotwood", "trotwood-oh", "/service-areas/trotwood-oh/", "Trotwood", "Montgomery"),
+    CitySpec("brookville", "brookville-oh", "/service-areas/brookville-oh/", "Brookville", "Montgomery"),
+    CitySpec("clayton", "clayton-oh", "/service-areas/clayton-oh/", "Clayton", "Montgomery"),
+    CitySpec("tipp-city", "tipp-city-oh", "/service-areas/tipp-city-oh/", "Tipp City", "Miami"),
+    CitySpec("troy", "troy-oh", "/service-areas/troy-oh/", "Troy", "Miami"),
+    CitySpec("fairborn", "fairborn-oh", "/service-areas/fairborn-oh/", "Fairborn", "Greene"),
+    CitySpec("xenia", "xenia-oh", "/service-areas/xenia-oh/", "Xenia", "Greene"),
+    CitySpec("new-carlisle", "new-carlisle-oh", "/service-areas/new-carlisle-oh/", "New Carlisle", "Clark"),
+)
+
 CITY_11_ROUTES: tuple[str, ...] = tuple(c.route for c in CITY_11_SPECS)
+CITY_21_ROUTES: tuple[str, ...] = tuple(c.route for c in (CITY_11_SPECS + CITY_EXTRA_10_SPECS))
 
 CANONICAL_30_ROUTES: tuple[str, ...] = (
     GODADDY_7_PARITY_ROUTES
+    + ("/financing/",)
     + MATERIAL_7_ROUTES
     + TOOL_4_ROUTES
     + ("/service-areas/",)
-    + CITY_11_ROUTES
+    + CITY_21_ROUTES
 )
 
 ALL_31_ROUTES: tuple[str, ...] = CANONICAL_30_ROUTES + ("/404.html",)
