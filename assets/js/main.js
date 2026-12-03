@@ -1,3 +1,4 @@
+import { initAnalytics } from "./analytics.js";
 import { initNav } from "./nav.js";
 import { initEstimator } from "./estimator.js";
 import { initPermits } from "./permits.js";
@@ -42,6 +43,12 @@ function normalizeBasePath(raw) {
 function boot() {
   const data = typeof window !== "undefined" && window.UPRIGHT_DATA ? window.UPRIGHT_DATA : {};
   const ctx = { data, getBasePath };
+
+  try {
+    initAnalytics(ctx);
+  } catch (err) {
+    console.error("[UprightFence] Analytics init error:", err);
+  }
 
   try {
     initNav(ctx);

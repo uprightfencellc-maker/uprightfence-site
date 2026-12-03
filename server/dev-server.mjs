@@ -360,8 +360,12 @@ export function createServer(options = {}) {
         );
       }
 
-      const result = await handleQuoteRequest(payload, env, { timeoutMs, fetch: fetchImpl });
-      return sendJson(res, result.status, result.body, env);
+      const rawForwarded = String(req.headers['x-forwarded-for'] || '');
+      const clientIp =
+        String(req.headers['cf-connecting-ip'] || rawForwarded.split(',')[0] || req.socket?.remoteAddress || '').trim() ||
+        undefined;
+      const result = await handleQuoteRequest(payload, env, { timeoutMs, fetch: fetchImpl, clientIp });
+      return sendJson(res, result.status, result.body, env, result.headers || {});
     }
 
     if (decodedPath === '/api/cms-auth' || decodedPath === '/api/cms-callback') {

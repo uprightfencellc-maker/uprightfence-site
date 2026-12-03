@@ -292,6 +292,14 @@ collections:
         fields:
           - { label: Serverless Quote Endpoint, name: endpoint, widget: string, default: /api/quote, hint: "Keep as /api/quote for Cloudflare Pages / Vercel / Netlify" }
           - { label: Optional Direct Formspree ID (Static-Only Hosting), name: directFormspreeId, widget: string, required: false }
+          - { label: Cloudflare Turnstile Site Key (Public), name: turnstileSiteKey, widget: string, required: false, hint: "Public Turnstile Site Key from Cloudflare Dashboard (set server-side Turnstile verification variable in Cloudflare Pages)." }
+          - label: Privacy-First Analytics (Optional)
+            name: analytics
+            widget: object
+            fields:
+              - { label: Plausible Domain, name: plausibleDomain, widget: string, required: false, hint: "Example: uprightfence.com" }
+              - { label: Cloudflare Web Analytics Beacon ID, name: cfWebAnalyticsId, widget: string, required: false }
+              - { label: Google Analytics 4 Measurement ID, name: ga4MeasurementId, widget: string, required: false, hint: "Example: G-XXXXXXXXXX" }
           - { label: Fallback Email, name: fallbackEmail, widget: string }
           - { label: Fallback Phone Display, name: fallbackPhone, widget: string }
           - { label: Fallback Phone Link (tel:), name: fallbackPhoneHref, widget: string }

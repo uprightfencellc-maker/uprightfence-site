@@ -169,6 +169,13 @@ export function renderQuoteSection({
             <input id="quote-website" name="website" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
+          <div
+            id="quote-turnstile"
+            class="turnstile-slot field-full"
+            data-sitekey="${escapeHtml(crm.turnstileSiteKey || "")}"
+            ${crm.turnstileSiteKey ? "" : "hidden"}
+          ></div>
+
           <div id="quote-status" class="form-status field-full" role="status" aria-live="polite"></div>
 
           <div class="field field-full">

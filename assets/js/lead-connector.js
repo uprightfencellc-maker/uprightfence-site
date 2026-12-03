@@ -1,9 +1,12 @@
+import { getAttributionUtm, getStoredAttribution, trackEvent } from "./analytics.js";
+
 /**
  * Dual-Mode Lead Capture & CRM Connector (#quote-form)
  * - Exact JSON LeadPayload parity with lib/quote-handler.mjs
  * - WAI-ARIA mode tabs ([data-quote-mode]) + [data-open-quote-mode] triggers
  * - Estimator event ("upright:apply-estimate") & URL query param hydration
  * - Strict client-side validation + server 400 field error display
+ * - Optional Cloudflare Turnstile human verification & 429 rate-limit handling
  * - Live HTTP 200 delivery (#quote-success with leadId)
  * - Honest fallback (#quote-fallback with pre-filled mailto:, tel:, copy summary) on 503/502/network error
  *   (NEVER fakes live delivery!)
@@ -69,17 +72,7 @@ function isValidEmail(raw) {
 }
 
 function collectUtmParams() {
-  const params = new URLSearchParams(window.location.search);
-  const utm = {};
-  let count = 0;
-  for (const [key, val] of params.entries()) {
-    if (!key.toLowerCase().startsWith("utm_")) continue;
-    if (!/^[a-zA-Z0-9_-]{1,40}$/.test(key)) continue;
-    if (count >= 10) break;
-    utm[key] = String(val || "").trim().slice(0, 150);
-    count += 1;
-  }
-  return utm;
+  return getAttributionUtm();
 }
 
 function formatEstimateNotes(est) {
@@ -175,6 +168,10 @@ export function initLeadConnector({ data = {} } = {}) {
   const directFormspreeId = String(crmConfig.directFormspreeId || "").trim();
   const fallbackEmail = crmConfig.fallbackEmail || business.email || "estimates@uprightfence.com";
   const fallbackPhone = crmConfig.fallbackPhone || business.phoneDisplay || "(937) 802-4080";
+  const turnstileEl = form.querySelector("#quote-turnstile");
+  const turnstileSiteKey = String(
+    turnstileEl?.getAttribute("data-sitekey") || crmConfig.turnstileSiteKey || ""
+  ).trim();
 
   const card = form.closest(".quote-form-card") || form.parentElement;
   const modeTabs = card ? Array.from(card.querySelectorAll("[data-quote-mode]")) : [];
@@ -221,6 +218,80 @@ export function initLeadConnector({ data = {} } = {}) {
   let lastSubmittedSummary = "";
   let isSubmitting = false;
   let hasSucceeded = false;
+  let hasTrackedFormStart = false;
+  let turnstileToken = "";
+  let turnstileWidgetId = null;
+
+  function resetTurnstileWidget() {
+    turnstileToken = "";
+    if (
+      turnstileWidgetId !== null &&
+      typeof window !== "undefined" &&
+      window.turnstile &&
+      typeof window.turnstile.reset === "function"
+    ) {
+      try {
+        window.turnstile.reset(turnstileWidgetId);
+      } catch {
+        // Ignore reset error
+      }
+    }
+  }
+
+  function mountTurnstileWidget() {
+    if (!turnstileSiteKey || !turnstileEl) return;
+    turnstileEl.hidden = false;
+    const renderWidget = () => {
+      if (
+        turnstileWidgetId !== null ||
+        !window.turnstile ||
+        typeof window.turnstile.render !== "function"
+      ) {
+        return;
+      }
+      turnstileWidgetId = window.turnstile.render(turnstileEl, {
+        sitekey: turnstileSiteKey,
+        theme: "light",
+        callback: (token) => {
+          turnstileToken = typeof token === "string" ? token : "";
+        },
+        "expired-callback": () => {
+          turnstileToken = "";
+        },
+        "error-callback": () => {
+          turnstileToken = "";
+        },
+      });
+    };
+
+    if (typeof window !== "undefined" && window.turnstile) {
+      renderWidget();
+      return;
+    }
+
+    let script = document.getElementById("uf-cf-turnstile");
+    if (!script) {
+      script = document.createElement("script");
+      script.id = "uf-cf-turnstile";
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+    script.addEventListener("load", renderWidget, { once: true });
+  }
+
+  mountTurnstileWidget();
+
+  form.addEventListener(
+    "focusin",
+    () => {
+      if (hasTrackedFormStart) return;
+      hasTrackedFormStart = true;
+      trackEvent("quote_form_started", { mode: currentMode });
+    },
+    { once: true }
+  );
 
   function getSubmitButtonDefaultLabel() {
     return currentMode === "commercial"
@@ -392,9 +463,18 @@ export function initLeadConnector({ data = {} } = {}) {
       successPanel.classList.add("is-visible");
       successPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
+    trackEvent("quote_submitted_live", {
+      leadType: payload.leadType,
+      material: payload.material,
+      hasEstimator: Boolean(payload.estimator),
+    });
   }
 
   function showFallback(message, payload, leadId = "", keepFormVisible = true) {
+    trackEvent("quote_fallback_used", {
+      leadType: payload.leadType,
+      material: payload.material,
+    });
     if (successPanel) {
       successPanel.hidden = true;
       successPanel.classList.remove("is-visible");
@@ -629,6 +709,9 @@ export function initLeadConnector({ data = {} } = {}) {
     const selectedTimeline = timelineSelect ? String(timelineSelect.value || "asap").trim().toLowerCase() : "asap";
     const selectedMaterial = materialSelect ? String(materialSelect.value || "").trim().toLowerCase() : "";
 
+    const storedAttr = getStoredAttribution();
+    const resolvedReferrer = (document.referrer || storedAttr.referrer || "").slice(0, 500);
+
     const payload = {
       leadType: currentMode,
       name: String(nameInput?.value || "").trim(),
@@ -643,7 +726,7 @@ export function initLeadConnector({ data = {} } = {}) {
       source: {
         pageUrl: window.location.href.slice(0, 500),
         pageTitle: (document.title || "").slice(0, 200),
-        referrer: (document.referrer || "").slice(0, 500),
+        referrer: resolvedReferrer,
         utm: collectUtmParams(),
       },
     };
@@ -652,11 +735,23 @@ export function initLeadConnector({ data = {} } = {}) {
       payload.estimator = activeEstimatorData;
     }
 
+    if (turnstileSiteKey) {
+      const domTokenInput = form.querySelector('input[name="cf-turnstile-response"]');
+      const resolvedToken = turnstileToken || (domTokenInput ? String(domTokenInput.value || "").trim() : "");
+      if (resolvedToken) {
+        payload.turnstileToken = resolvedToken;
+      }
+    }
+
     // Run client-side validation for normal users (if honeypot filled, submit to server for silent handling)
     if (!rawWebsite.trim()) {
       const clientErrors = validateLeadClient(payload);
       if (Object.keys(clientErrors).length > 0) {
         applyFieldErrors(clientErrors, "Please correct the highlighted fields and try again.");
+        return;
+      }
+      if (turnstileSiteKey && !payload.turnstileToken) {
+        showStatus("Please complete the human verification check below and try again.", true);
         return;
       }
     }
@@ -692,7 +787,30 @@ export function initLeadConnector({ data = {} } = {}) {
         return;
       }
 
+      if (response.status === 400 && body && body.code === "CAPTCHA_FAILED") {
+        resetTurnstileWidget();
+        showStatus(body.message || "Please complete the human verification check and try again.", true);
+        return;
+      }
+
+      if (response.status === 429) {
+        resetTurnstileWidget();
+        showStatus(
+          body?.message || `Too many requests from this connection. Please wait a few minutes or call ${fallbackPhone}.`,
+          true
+        );
+        showFallback(
+          body?.message ||
+            `Rate limit reached for online submissions. Email your pre-filled details below or call ${fallbackPhone} right away.`,
+          payload,
+          "",
+          true
+        );
+        return;
+      }
+
       if (response.status === 400 || response.status === 413) {
+        resetTurnstileWidget();
         showStatus(body?.message || "Unable to submit your request. Please check your entries and try again.", true);
         return;
       }

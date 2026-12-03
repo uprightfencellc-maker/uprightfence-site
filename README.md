@@ -124,7 +124,7 @@ Set `CRM_PROVIDER` to a comma-separated list (for example `CRM_PROVIDER=resend,j
 
 ### Complete Environment Variables Reference
 
-All **20** variables defined in [`.env.example`](./.env.example):
+All **22** variables defined in [`.env.example`](./.env.example):
 
 | Variable | Provider / Scope | Required? | Default / Behavior |
 | :--- | :--- | :---: | :--- |
@@ -137,6 +137,7 @@ All **20** variables defined in [`.env.example`](./.env.example):
 | `RESEND_FROM_EMAIL` | Resend | Optional | Defaults to `Upright Fence Website <estimates@uprightfence.com>`. |
 | `RESEND_TO_EMAIL` | Resend | Optional | Defaults to `estimates@uprightfence.com` (supports comma-separated addresses). |
 | `RESEND_BASE_URL` | Resend | Optional | Defaults to `https://api.resend.com` (override for local mocks/testing). |
+| `RESEND_SEND_CUSTOMER_RECEIPT` | Resend (Auto-Reply) | Optional | Set to `true` to also send a branded confirmation receipt email (with `UF-YYYYMMDD-XXXX` ID & estimate summary) to the homeowner; receipt failure never fails the owner lead alert. |
 | `JOBBER_ACCESS_TOKEN` | Jobber (Direct) | Conditional | Jobber OAuth Bearer token (takes precedence over `JOBBER_WEBHOOK_URL`; rotates every 60 minutes). |
 | `JOBBER_GRAPHQL_URL` | Jobber (Direct) | Optional | Defaults to `https://api.getjobber.com/api/graphql`. |
 | `JOBBER_WEBHOOK_URL` | Jobber (Bridge) | Conditional | Zapier / Make webhook URL receiving `event: "jobber.request.created"` when `JOBBER_ACCESS_TOKEN` is unset. |
@@ -145,6 +146,7 @@ All **20** variables defined in [`.env.example`](./.env.example):
 | `HCP_WEBHOOK_URL` | Housecall Pro (Bridge) | Conditional | Zapier / Make webhook URL receiving `event: "housecallpro.lead.created"` when `HCP_API_KEY` is unset. |
 | `CRM_WEBHOOK_URL` | Generic Webhook | Conditional | Target URL receiving `event: "lead.created"` JSON payload. |
 | `CRM_WEBHOOK_SECRET` | Generic Webhook | Optional | Sent as `X-Webhook-Secret` header on generic webhook requests. |
+| `TURNSTILE_SECRET_KEY` | Cloudflare Turnstile | Optional | Server-side Cloudflare Turnstile secret key; when set, `/api/quote` requires a verified `turnstileToken` before CRM delivery (pair with public `turnstileSiteKey` in `src/data/crm.json`). |
 | `GITHUB_OAUTH_CLIENT_ID` | Owner CMS (`/admin/`) | Conditional | GitHub OAuth App Client ID used by Cloudflare Pages Functions (`/api/cms-auth` & `/api/cms-callback`). |
 | `GITHUB_OAUTH_CLIENT_SECRET` | Owner CMS (`/admin/`) | Conditional | GitHub OAuth App Client Secret (server-side only, never exposed to client). |
 | `CMS_ALLOWED_ORIGIN` | Owner CMS (`/admin/`) | Optional | Explicit origin (e.g., `https://uprightfence.com`) allowed to receive the CMS OAuth popup handshake; defaults to request origin. |

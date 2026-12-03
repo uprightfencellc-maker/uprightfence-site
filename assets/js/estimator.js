@@ -1,3 +1,5 @@
+import { trackEvent } from "./analytics.js";
+
 const SERVICE_SLUG_TO_ESTIMATOR_KEY = Object.freeze({
   cedar: "cedar",
   "wood-cedar": "cedar",
@@ -362,6 +364,13 @@ export function initEstimator({ data = {}, getBasePath } = {}) {
         range: calc.rangeText,
         leadType,
       };
+
+      trackEvent("estimator_applied_to_quote", {
+        material: calc.materialKey,
+        feet: calc.feet,
+        height: calc.height,
+        leadType,
+      });
 
       const inlineForm = document.getElementById("quote-form");
       if (inlineQuoteFlag && inlineForm) {

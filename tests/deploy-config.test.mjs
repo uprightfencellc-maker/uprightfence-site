@@ -751,10 +751,10 @@ describe('README.md & CUSTOMIZATION.md documentation accuracy and parity', () =>
     assert.match(readme, /Generic Webhook/i);
   });
 
-  it('maintains 100% parity with all 20 variables in .env.example plus 4 optional code-supported vars', () => {
+  it('maintains 100% parity with all 22 variables in .env.example plus 4 optional code-supported vars', () => {
     const readme = loadReadme();
     const envVars = extractEnvExampleVars();
-    assert.equal(envVars.length, 20, `Expected 20 variables in .env.example, found ${envVars.length}`);
+    assert.equal(envVars.length, 22, `Expected 22 variables in .env.example, found ${envVars.length}`);
     for (const v of envVars) {
       assert.ok(readme.includes(v), `README.md is missing .env.example variable: ${v}`);
     }

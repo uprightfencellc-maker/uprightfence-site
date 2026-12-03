@@ -1443,6 +1443,12 @@ window.UPRIGHT_DATA = {
   "crm": {
     "endpoint": "/api/quote",
     "directFormspreeId": "",
+    "turnstileSiteKey": "",
+    "analytics": {
+      "plausibleDomain": "",
+      "cfWebAnalyticsId": "",
+      "ga4MeasurementId": ""
+    },
     "fallbackEmail": "estimates@uprightfence.com",
     "fallbackPhone": "(937) 802-4080",
     "fallbackPhoneHref": "tel:9378024080",

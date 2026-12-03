@@ -195,8 +195,12 @@ export async function handler(req, res) {
     return sendJson(res, parsed.errorStatus, parsed.errorBody, env);
   }
 
-  const result = await handleQuoteRequest(parsed.payload, env);
-  return sendJson(res, result.status, result.body, env);
+  const rawForwarded = String(req?.headers?.['x-forwarded-for'] || '');
+  const clientIp =
+    String(req?.headers?.['x-real-ip'] || rawForwarded.split(',')[0] || req?.socket?.remoteAddress || '').trim() ||
+    undefined;
+  const result = await handleQuoteRequest(parsed.payload, env, { clientIp });
+  return sendJson(res, result.status, result.body, env, result.headers || {});
 }
 
 export default handler;

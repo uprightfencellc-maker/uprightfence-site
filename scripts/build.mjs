@@ -58,6 +58,12 @@ export function generateSiteDataJs(data) {
   const publicCrm = {
     endpoint: data.crm.endpoint || "/api/quote",
     directFormspreeId: data.crm.directFormspreeId || "",
+    turnstileSiteKey: data.crm.turnstileSiteKey || "",
+    analytics: {
+      plausibleDomain: data.crm.analytics?.plausibleDomain || "",
+      cfWebAnalyticsId: data.crm.analytics?.cfWebAnalyticsId || "",
+      ga4MeasurementId: data.crm.analytics?.ga4MeasurementId || "",
+    },
     fallbackEmail: data.crm.fallbackEmail || data.business.email,
     fallbackPhone: data.crm.fallbackPhone || data.business.phoneDisplay,
     fallbackPhoneHref: data.crm.fallbackPhoneHref || data.business.phoneHref,

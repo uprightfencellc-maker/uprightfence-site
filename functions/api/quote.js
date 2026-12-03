@@ -107,8 +107,11 @@ export async function onRequestPost(context) {
     );
   }
 
-  const result = await handleQuoteRequest(payload, env);
-  return jsonResponse(result.status, result.body, env);
+  const rawForwarded = request?.headers?.get?.('x-forwarded-for') || '';
+  const clientIp =
+    (request?.headers?.get?.('cf-connecting-ip') || rawForwarded.split(',')[0] || '').trim() || undefined;
+  const result = await handleQuoteRequest(payload, env, { clientIp });
+  return jsonResponse(result.status, result.body, env, result.headers || {});
 }
 
 export async function onRequest(context) {

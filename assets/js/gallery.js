@@ -1,3 +1,5 @@
+import { trackEvent } from "./analytics.js";
+
 /**
  * Filterable Project Portfolio Gallery & Accessible Lightbox Modal
  * - Toggles BOTH .is-active and aria-pressed on [data-filter] buttons
@@ -241,7 +243,9 @@ export function initGallery({ data = {}, getBasePath } = {}) {
 
     for (const btn of filterButtons) {
       btn.addEventListener("click", () => {
-        applyFilter(btn.getAttribute("data-filter") || "all");
+        const category = btn.getAttribute("data-filter") || "all";
+        applyFilter(category);
+        trackEvent("gallery_filtered", { category });
       });
     }
 

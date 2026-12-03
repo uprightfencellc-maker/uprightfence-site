@@ -1,3 +1,5 @@
+import { trackEvent } from "./analytics.js";
+
 /**
  * Interactive 11-City Miami Valley Permit & Zoning Quick-Checker
  * Full WAI-ARIA tablist with roving tabindex, ArrowLeft/ArrowRight/Home/End,
@@ -42,7 +44,7 @@ export function initPermits({ data = {}, getBasePath } = {}) {
   const cityLinkEl = root.querySelector("#permit-city-link");
   const askAddressLink = panel ? panel.querySelector('a[href*="contact/"]') : null;
 
-  function selectCity(cityKey, { focusTab = false } = {}) {
+  function selectCity(cityKey, { focusTab = false, track = false } = {}) {
     const city =
       findCity(cities, cityKey) ||
       findCity(cities, "dayton") ||
@@ -87,13 +89,16 @@ export function initPermits({ data = {}, getBasePath } = {}) {
     if (askAddressLink) {
       askAddressLink.setAttribute("href", `${basePath}contact/?city=${encodeURIComponent(city.name)}`);
     }
+    if (track) {
+      trackEvent("permit_city_checked", { city: city.key });
+    }
   }
 
   for (let i = 0; i < tabs.length; i += 1) {
     const tab = tabs[i];
     tab.addEventListener("click", () => {
       const key = tab.getAttribute("data-city");
-      selectCity(key, { focusTab: false });
+      selectCity(key, { focusTab: false, track: true });
     });
 
     tab.addEventListener("keydown", (event) => {

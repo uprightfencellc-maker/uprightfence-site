@@ -127,10 +127,13 @@ export default async function netlifyQuote(request, context = {}) {
     });
   }
 
-  const result = await handleQuoteRequest(parsed.payload, env);
+  const rawForwarded = request.headers?.get?.('x-forwarded-for') || '';
+  const clientIp =
+    (request.headers?.get?.('x-nf-client-connection-ip') || rawForwarded.split(',')[0] || '').trim() || undefined;
+  const result = await handleQuoteRequest(parsed.payload, env, { clientIp });
   return new Response(JSON.stringify(result.body), {
     status: result.status,
-    headers: buildHeaders(env, { 'Content-Type': 'application/json; charset=utf-8' }),
+    headers: buildHeaders(env, { 'Content-Type': 'application/json; charset=utf-8', ...(result.headers || {}) }),
   });
 }
 
@@ -196,10 +199,19 @@ export async function handler(event, context = {}) {
     };
   }
 
-  const result = await handleQuoteRequest(parsed.payload, env);
+  const eventHeaders = event?.headers || {};
+  const rawV1Fwd = String(eventHeaders['x-forwarded-for'] || eventHeaders['X-Forwarded-For'] || '');
+  const clientIp =
+    String(
+      eventHeaders['x-nf-client-connection-ip'] ||
+        eventHeaders['X-Nf-Client-Connection-Ip'] ||
+        rawV1Fwd.split(',')[0] ||
+        '',
+    ).trim() || undefined;
+  const result = await handleQuoteRequest(parsed.payload, env, { clientIp });
   return {
     statusCode: result.status,
-    headers: buildHeaders(env, { 'Content-Type': 'application/json; charset=utf-8' }),
+    headers: buildHeaders(env, { 'Content-Type': 'application/json; charset=utf-8', ...(result.headers || {}) }),
     body: JSON.stringify(result.body),
   };
 }
