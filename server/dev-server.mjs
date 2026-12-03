@@ -217,6 +217,9 @@ function isAllowedResolvedPath(realTarget, realRoot, realRootWithSep, allowRoot 
   if (relSegments.length > 0 && BLOCKED_TOP_LEVEL.has(relSegments[0].toLowerCase())) {
     return false;
   }
+  if (relSegments.length >= 2 && relSegments[0].toLowerCase() === 'assets' && relSegments[1].toLowerCase() === 'source') {
+    return false;
+  }
   return true;
 }
 
@@ -572,6 +575,8 @@ export function createServer(options = {}) {
       'Content-Type': contentType,
       'Content-Length': String(content.length),
       'X-Content-Type-Options': 'nosniff',
+      'X-Frame-Options': 'SAMEORIGIN',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
     });
     res.end(isHead ? undefined : content);
   }

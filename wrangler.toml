@@ -1,0 +1,19 @@
+# Upright Fence LLC — Cloudflare Pages Configuration
+# Used for local `npx wrangler pages dev .` previews and documenting bindings.
+# Production environment variables & bindings are configured in:
+# Cloudflare Dashboard -> Workers & Pages -> uprightfence-site -> Settings.
+
+name = "uprightfence-site"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "."
+
+# Optional Cloudflare R2 bucket binding for customer yard/survey photo uploads
+# (POST /api/quote-photo). Create bucket `uprightfence-quote-photos` in the
+# Cloudflare R2 dashboard, add a 90-day object expiration lifecycle rule, and
+# attach it under Pages -> Settings -> Functions -> R2 bucket bindings:
+#   Variable name: QUOTE_PHOTOS_BUCKET
+#   R2 bucket:     uprightfence-quote-photos
+#
+# [[r2_buckets]]
+# binding = "QUOTE_PHOTOS_BUCKET"
+# bucket_name = "uprightfence-quote-photos"

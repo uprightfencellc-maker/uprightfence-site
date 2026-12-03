@@ -39,16 +39,19 @@ Production-ready, zero-dependency, static-first **41-page Hub-and-Spoke website*
 - Automatically maps `/api/quote` and `/api/health` to `/.netlify/functions/quote` (`status = 200`, `force = true`), blocks direct HTTP reads of internal source directories and repo config files (`/src/*`, `/lib/*`, `/server/*`, `/scripts/*`, `/tests/*`, `/functions/*`, `/netlify/*`, `/.github/*`, `/api/quote.js`, `/package.json`, `/package-lock.json`, `/.env`, `/.env.example`, `/.env.local`, `/.env.production`, `/.gitignore`, `/vercel.json`, `/netlify.toml`), applies legacy 301 redirects, and serves `/404.html` for unmatched paths.
 - Configure your CRM environment variables under **Site Configuration → Environment Variables**.
 
-### Cloudflare Pages (Full Static + Pages Functions)
+### Cloudflare Pages (Primary Recommended Stack — Full Static + Pages Functions + R2 + Turnstile)
+
+> **Step-by-Step Go-Live Guide:** Follow **[`LAUNCH.md`](./LAUNCH.md)** for the complete click-by-click Cloudflare Pages, DNS, Email Routing (`estimates@uprightfence.com`), Resend SPF/DKIM/DMARC, R2 bucket, GitHub OAuth CMS, Turnstile, and post-launch QA checklist.
 
 1. In the Cloudflare Dashboard, go to **Workers & Pages → Create → Pages → Connect to Git** and select `uprightfencellc-maker/uprightfence-site`.
 2. Set:
    - **Framework preset:** `None`
    - **Build command:** `npm run build && npm run verify`
    - **Build output directory:** `.`
-   - **Environment variables:** `NODE_VERSION=22` plus your CRM provider variables (see table below).
-3. Cloudflare Pages automatically compiles [`functions/api/quote.js`](./functions/api/quote.js) and reads [`_redirects`](./_redirects).
-4. **Endpoint Note (Cloudflare Pages):** Because `functions/api/quote.js` is the single Cloudflare Pages Function (and Cloudflare `_redirects` cannot invoke Pages Functions), use **`POST /api/quote`** for quote submissions and **`GET /api/quote`** for the health check JSON (`{ "ok": true, "service": "uprightfence-quote-api", "configuredProviders": [...] }`). `/api/health` is mapped on Vercel, Netlify, and local dev; on Cloudflare Pages, `GET /api/quote` returns the exact same health payload.
+   - **Environment variables:** `NODE_VERSION=22` plus your CRM/CMS variables (see [`LAUNCH.md`](./LAUNCH.md) and table below).
+3. Cloudflare Pages automatically compiles [`functions/_middleware.js`](./functions/_middleware.js) (blocks public HTTP reads of internal source/config/EXIF-inbox files), [`functions/api/quote.js`](./functions/api/quote.js), [`functions/api/quote-photo.js`](./functions/api/quote-photo.js), [`functions/api/cms-auth.js`](./functions/api/cms-auth.js), and [`functions/api/cms-callback.js`](./functions/api/cms-callback.js), and reads [`_headers`](./_headers), [`_redirects`](./_redirects), and [`wrangler.toml`](./wrangler.toml).
+4. **Endpoint Note (Cloudflare Pages):** Because Cloudflare `_redirects` cannot invoke Pages Functions, use **`POST /api/quote`** for quote submissions and **`GET /api/quote`** for the health check JSON (`{ "ok": true, "service": "uprightfence-quote-api", "configuredProviders": [...] }`). `/api/health` is mapped on Vercel, Netlify, and local dev; on Cloudflare Pages, `GET /api/quote` returns the exact same health payload.
+5. **Post-Deploy Verification:** Run `node scripts/launch-check.mjs --url https://uprightfence.com --strict-launch` to audit live routes, security headers, source-file 404 blocks, legacy 301 redirects, `/api/quote` health, and owner content readiness.
 
 ### GitHub Pages (Static-Only Hosting + Custom Domain `uprightfence.com`)
 
