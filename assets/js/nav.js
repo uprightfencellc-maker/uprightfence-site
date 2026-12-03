@@ -76,6 +76,24 @@ export function initNav() {
         setDrawerOpen(false, false);
       }
     });
+
+    const desktopMedia =
+      typeof window.matchMedia === "function" ? window.matchMedia("(min-width: 961px)") : null;
+    const handleDesktopBreakpoint = () => {
+      const isDesktop = desktopMedia ? desktopMedia.matches : window.innerWidth >= 961;
+      if (isDesktop && (mobileDrawer.classList.contains("is-open") || !mobileDrawer.hidden)) {
+        setDrawerOpen(false, false);
+      }
+    };
+    if (desktopMedia) {
+      if (typeof desktopMedia.addEventListener === "function") {
+        desktopMedia.addEventListener("change", handleDesktopBreakpoint);
+      } else if (typeof desktopMedia.addListener === "function") {
+        desktopMedia.addListener(handleDesktopBreakpoint);
+      }
+    }
+    window.addEventListener("resize", handleDesktopBreakpoint, { passive: true });
+    handleDesktopBreakpoint();
   }
 
   // Wire desktop dropdowns
@@ -107,6 +125,16 @@ export function initNav() {
         setDropdownOpen(item, false, false);
       }
     });
+
+    if (item.wrapper) {
+      item.wrapper.addEventListener("focusout", (event) => {
+        if (item.btn.getAttribute("aria-expanded") !== "true" && item.menu.hidden) return;
+        const nextFocused = event.relatedTarget instanceof Node ? event.relatedTarget : null;
+        if (!nextFocused || !item.wrapper.contains(nextFocused)) {
+          setDropdownOpen(item, false, false);
+        }
+      });
+    }
   }
 
   // Close open dropdowns / mobile drawer on outside click
@@ -150,7 +178,7 @@ export function initNav() {
       const focusInside =
         document.activeElement &&
         (mobileDrawer.contains(document.activeElement) || mobileBtn === document.activeElement);
-      setDrawerOpen(false, Boolean(focusInside) || true);
+      setDrawerOpen(false, Boolean(focusInside) && mobileBtn.offsetParent !== null);
     }
   });
 }

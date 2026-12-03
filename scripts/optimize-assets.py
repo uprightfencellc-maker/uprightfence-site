@@ -192,6 +192,13 @@ def build_apple_touch_icon(dest: Path) -> int:
     return dest.stat().st_size
 
 
+def open_oriented_image(path: Path) -> Image.Image:
+    """Open an image and normalize EXIF Orientation tags into pixel coordinates."""
+    with Image.open(path) as img:
+        transposed = ImageOps.exif_transpose(img)
+        return transposed.copy()
+
+
 def main() -> int:
     hero_path = ASSETS_DIR / "hero-cedar-fence.jpg"
     gate_path = ASSETS_DIR / "commercial-auto-gate.jpg"
@@ -204,7 +211,8 @@ def main() -> int:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     report: list[tuple[str, str, int, str]] = []
 
-    with Image.open(hero_path) as hero_src:
+    hero_src = open_oriented_image(hero_path)
+    try:
         hero_960 = resize_exact(hero_src, 960, 536)
         hero_800 = resize_exact(hero_src, 800, 447)
 
@@ -219,8 +227,11 @@ def main() -> int:
 
         size, q = build_og_cover(hero_src, OUT_DIR / "og-cover.jpg")
         report.append(("og-cover.jpg", "1200x630", size, f"q={q}"))
+    finally:
+        hero_src.close()
 
-    with Image.open(gate_path) as gate_src:
+    gate_src = open_oriented_image(gate_path)
+    try:
         gate_960 = resize_exact(gate_src, 960, 717)
         gate_800 = resize_exact(gate_src, 800, 597)
 
@@ -232,6 +243,8 @@ def main() -> int:
 
         size, q = save_under_budget(gate_960, OUT_DIR / "commercial-auto-gate.jpg", "JPEG", start_q=78)
         report.append(("commercial-auto-gate.jpg", "960x717", size, f"q={q}"))
+    finally:
+        gate_src.close()
 
     fav_size = build_favicon_svg(OUT_DIR / "favicon.svg")
     report.append(("favicon.svg", "vector", fav_size, "svg"))

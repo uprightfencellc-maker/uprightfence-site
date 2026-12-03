@@ -32,7 +32,10 @@ export function renderServiceAreaMap({
     const rawY = coords.y !== undefined && coords.y !== null && coords.y !== "" ? Number(coords.y) : NaN;
     const cx = Number.isFinite(rawX) ? rawX : 230;
     const cy = Number.isFinite(rawY) ? rawY : 220;
-    const off = labelOffsets[city.key] || { dx: 12, dy: 4, anchor: "start" };
+    const off =
+      typeof city.key === "string" && Object.hasOwn(labelOffsets, city.key)
+        ? labelOffsets[city.key]
+        : { dx: 12, dy: 4, anchor: "start" };
     const active = currentSlug === city.slug;
     const radius = city.key === "dayton" ? 8 : 6.5;
     const href = `${basePath}${city.route}`;

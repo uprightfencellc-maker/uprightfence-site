@@ -28,7 +28,7 @@ export function renderFooter({ business, services = null, cities = [], basePath 
         </div>
 
         <div class="footer-col">
-          <h4>Fence Systems</h4>
+          <h2 class="footer-heading">Fence Systems</h2>
           <ul>
             <li><a href="${escapeHtml(basePath)}residential/">Residential Fencing Hub</a></li>
             ${serviceList
@@ -41,7 +41,7 @@ export function renderFooter({ business, services = null, cities = [], basePath 
         </div>
 
         <div class="footer-col">
-          <h4>Service Areas</h4>
+          <h2 class="footer-heading">Service Areas</h2>
           <ul>
             <li><a href="${escapeHtml(basePath)}service-areas/">All Miami Valley Areas</a></li>
             ${featuredCities
@@ -51,7 +51,7 @@ export function renderFooter({ business, services = null, cities = [], basePath 
         </div>
 
         <div class="footer-col">
-          <h4>Tools &amp; Company</h4>
+          <h2 class="footer-heading">Tools &amp; Company</h2>
           <ul>
             <li><a href="${escapeHtml(basePath)}tools/fence-estimator/">Instant Fence Cost Estimator</a></li>
             <li><a href="${escapeHtml(basePath)}tools/permit-checker/">11-City Permit Checker</a></li>

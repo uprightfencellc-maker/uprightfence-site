@@ -13,6 +13,50 @@
     {
       "source": "/api/health",
       "destination": "/api/quote"
+    },
+    {
+      "source": "/src/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/lib/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/server/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/scripts/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/tests/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/netlify/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/functions/:path*",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/package.json",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/package-lock.json",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/netlify.toml",
+      "destination": "/404.html"
+    },
+    {
+      "source": "/vercel.json",
+      "destination": "/404.html"
     }
   ],
   "redirects": [

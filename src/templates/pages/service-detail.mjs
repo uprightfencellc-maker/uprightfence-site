@@ -228,7 +228,17 @@ export function renderServiceDetailPage(service, { data, basePath, route, layout
             <div class="check-num">GATES &amp; TEAR-OUT</div>
             <h3>Common Add-On Allowances</h3>
             <p>
-              Walk gates typically add <strong>~$${esc(service.walkGateCost.toLocaleString("en-US"))}</strong>; drive/double or commercial cantilever gates start around <strong>~$${esc(service.driveGateCost.toLocaleString("en-US"))}+</strong>. Old fence tear-out &amp; haul-away averages <strong>~$${esc(service.tearOutPerFt)}/ft</strong>.
+              ${(() => {
+                const estSys =
+                  typeof service.estimatorKey === "string" &&
+                  Object.hasOwn(services.estimatorSystems || {}, service.estimatorKey)
+                    ? services.estimatorSystems[service.estimatorKey]
+                    : null;
+                if (estSys && Number.isFinite(estSys.driveGateCost) && estSys.driveGateCost !== service.driveGateCost) {
+                  return `Walk gates typically add <strong>~$${esc(service.walkGateCost.toLocaleString("en-US"))}</strong>; manual heavy-duty steel double swing dumpster gates start around <strong>~$${esc(service.driveGateCost.toLocaleString("en-US"))}+</strong> (while the commercial estimator below defaults to automated cantilever drive gates starting around <strong>~$${esc(estSys.driveGateCost.toLocaleString("en-US"))}+</strong>). Old fence tear-out &amp; haul-away averages <strong>~$${esc(service.tearOutPerFt)}/ft</strong>.`;
+                }
+                return `Walk gates typically add <strong>~$${esc(service.walkGateCost.toLocaleString("en-US"))}</strong>; drive/double or commercial cantilever gates start around <strong>~$${esc(service.driveGateCost.toLocaleString("en-US"))}+</strong>. Old fence tear-out &amp; haul-away averages <strong>~$${esc(service.tearOutPerFt)}/ft</strong>.`;
+              })()}
             </p>
           </div>
           <div class="check-item">

@@ -185,7 +185,9 @@ export async function build({ rootDir = DEFAULT_ROOT, silent = false } = {}) {
   const sitemapXml = buildSitemapXml(routes, data.business.siteUrl);
   const pagesWritten = [];
 
+  visuals.resetSvgCounter();
   for (const entry of routes) {
+    visuals.resetSvgCounter();
     const basePath = computeBasePath(entry.route);
     const html = entry.render({
       data,

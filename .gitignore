@@ -1,7 +1,10 @@
 # Local environment secrets
 .env
+.env.*
+!.env.example
 .env.local
 .env.*.local
+.env.production
 
 # Dependencies & tooling
 node_modules/

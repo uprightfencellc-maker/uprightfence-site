@@ -4,6 +4,10 @@ export function renderCommercialHubPage({ data, basePath, route, layout, schema,
 
   const commercialServices = services.services.filter((s) => s.category === "commercial");
   const commercialProjects = projects.filter((p) => p.category === "commercial");
+  const comLows = commercialServices.map((s) => s.lowPerFt).filter(Number.isFinite);
+  const comHighs = commercialServices.map((s) => s.highPerFt).filter(Number.isFinite);
+  const lowPerFt = comLows.length > 0 ? Math.min(...comLows) : 42;
+  const highPerFt = comHighs.length > 0 ? Math.max(...comHighs) : 68;
 
   const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -19,8 +23,8 @@ export function renderCommercialHubPage({ data, basePath, route, layout, schema,
         categoryLabel: "Commercial Fencing & Access Control",
         summary:
           "Turnkey cantilever automatic gates, industrial security perimeters, and municipal-code commercial dumpster enclosures for Dayton & Miami Valley properties.",
-        lowPerFt: 42,
-        highPerFt: 68,
+        lowPerFt,
+        highPerFt,
       },
       business
     ),

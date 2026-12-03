@@ -118,9 +118,14 @@ function buildFormattedLeadSummary(payload, leadId = "") {
   lines.push(`Target Timeframe: ${payload.timeline}`);
   if (payload.estimator) {
     const e = payload.estimator;
-    lines.push(
-      `Estimator Specs: ${e.feet} ft, ${e.height}' height, ${e.walkGates} walk gate(s), ${e.driveGates} drive gate(s), tear-out: ${e.tearOut ? "Yes" : "No"}${e.range ? `, ballpark ${e.range}` : ""}`
-    );
+    const estParts = [];
+    if (Number.isFinite(e.feet)) estParts.push(`${e.feet} ft`);
+    if (Number.isFinite(e.height)) estParts.push(`${e.height}' height`);
+    if (Number.isFinite(e.walkGates)) estParts.push(`${e.walkGates} walk gate(s)`);
+    if (Number.isFinite(e.driveGates)) estParts.push(`${e.driveGates} drive gate(s)`);
+    estParts.push(`tear-out: ${e.tearOut ? "Yes" : "No"}`);
+    if (e.range) estParts.push(`ballpark ${e.range}`);
+    lines.push(`Estimator Specs: ${estParts.join(", ")}`);
   }
   if (payload.notes) {
     lines.push(`Notes: ${payload.notes}`);
@@ -223,6 +228,13 @@ export function initLeadConnector({ data = {} } = {}) {
       : "Request My Free On-Site Estimate";
   }
 
+  function hideFallback() {
+    if (fallbackPanel) {
+      fallbackPanel.hidden = true;
+      fallbackPanel.classList.remove("is-visible");
+    }
+  }
+
   function setMode(mode, { focusTab = false } = {}) {
     const nextMode = ALLOWED_MODES.has(mode) ? mode : "residential";
     currentMode = nextMode;
@@ -241,18 +253,30 @@ export function initLeadConnector({ data = {} } = {}) {
       companyField.hidden = nextMode !== "commercial";
     }
 
+    if (nextMode === "residential" && timelineSelect && timelineSelect.value === "bid") {
+      timelineSelect.value = "asap";
+    }
+
     if (submitBtn && !submitBtn.disabled) {
       submitBtn.textContent = getSubmitButtonDefaultLabel();
     }
   }
 
+  function clearSingleFieldError(input) {
+    if (!input) return;
+    input.removeAttribute("aria-invalid");
+    const errId = input.id ? `${input.id}-error` : "";
+    if (errId && input.getAttribute("aria-describedby") === errId) {
+      input.removeAttribute("aria-describedby");
+    }
+    const wrap = input.closest(".field");
+    const existing = wrap?.querySelector(".field-error");
+    if (existing) existing.remove();
+  }
+
   function clearFieldErrors() {
     for (const input of Object.values(fieldInputMap)) {
-      if (!input) continue;
-      input.removeAttribute("aria-invalid");
-      const wrap = input.closest(".field");
-      const existing = wrap?.querySelector(".field-error");
-      if (existing) existing.remove();
+      clearSingleFieldError(input);
     }
   }
 
@@ -263,6 +287,7 @@ export function initLeadConnector({ data = {} } = {}) {
   }
 
   function applyFieldErrors(errors, summaryMessage) {
+    hideFallback();
     clearFieldErrors();
     let firstInvalid = null;
     for (const [field, message] of Object.entries(errors || {})) {
@@ -276,7 +301,10 @@ export function initLeadConnector({ data = {} } = {}) {
       if (wrap) {
         const errSpan = document.createElement("span");
         errSpan.className = "field-error";
-        errSpan.setAttribute("role", "alert");
+        if (input.id) {
+          errSpan.id = `${input.id}-error`;
+          input.setAttribute("aria-describedby", errSpan.id);
+        }
         errSpan.textContent = String(message);
         wrap.appendChild(errSpan);
       }
@@ -411,8 +439,10 @@ export function initLeadConnector({ data = {} } = {}) {
     });
     tab.addEventListener("keydown", (event) => {
       let nextIndex = -1;
-      if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+      if (event.key === "ArrowRight") {
         nextIndex = (i + 1) % modeTabs.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (i - 1 + modeTabs.length) % modeTabs.length;
       } else if (event.key === "Home") {
         nextIndex = 0;
       } else if (event.key === "End") {
@@ -464,6 +494,8 @@ export function initLeadConnector({ data = {} } = {}) {
     }
     if (rawLeadType === "commercial" && timelineSelect) {
       timelineSelect.value = "bid";
+    } else if (currentMode === "residential" && timelineSelect && timelineSelect.value === "bid") {
+      timelineSelect.value = "asap";
     }
 
     const clampedFeet = clampPositiveInt(detail.feet, 1, 100000);
@@ -490,10 +522,11 @@ export function initLeadConnector({ data = {} } = {}) {
     }
   });
 
-  // Hydrate from URL query params (?mode=, ?material=, ?city=, ?feet=, ?height=, ?walk=, ?drive=, ?tearout=, ?range=, ?project=)
+  // Hydrate from URL query params (?mode=, ?material=, ?timeline=, ?city=, ?feet=, ?height=, ?walk=, ?drive=, ?tearout=, ?range=, ?project=)
   const params = new URLSearchParams(window.location.search);
   const qMode = (params.get("mode") || "").trim().toLowerCase();
   const qMaterial = (params.get("material") || "").trim().toLowerCase();
+  const qTimeline = (params.get("timeline") || "").trim().toLowerCase();
   const qCity = (params.get("city") || "").trim();
   const qProject = (params.get("project") || "").trim();
   const qFeet = params.get("feet");
@@ -514,8 +547,12 @@ export function initLeadConnector({ data = {} } = {}) {
   if (materialSelect && ALLOWED_MATERIALS.has(qMaterial)) {
     materialSelect.value = qMaterial;
   }
-  if (currentMode === "commercial" && timelineSelect && !params.get("timeline")) {
-    timelineSelect.value = "bid";
+  if (timelineSelect) {
+    if (ALLOWED_TIMELINES.has(qTimeline)) {
+      timelineSelect.value = qTimeline;
+    } else if (currentMode === "commercial") {
+      timelineSelect.value = "bid";
+    }
   }
   if (cityInput && qCity) {
     cityInput.value = qCity.slice(0, 100);
@@ -557,10 +594,7 @@ export function initLeadConnector({ data = {} } = {}) {
     if (!input) continue;
     input.addEventListener("input", () => {
       if (input.getAttribute("aria-invalid") === "true") {
-        input.removeAttribute("aria-invalid");
-        const wrap = input.closest(".field");
-        const err = wrap?.querySelector(".field-error");
-        if (err) err.remove();
+        clearSingleFieldError(input);
       }
     });
   }
@@ -588,6 +622,7 @@ export function initLeadConnector({ data = {} } = {}) {
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     if (isSubmitting || hasSucceeded) return;
+    hideFallback();
     clearFieldErrors();
 
     const rawWebsite = websiteInput ? String(websiteInput.value || "") : "";
@@ -668,7 +703,10 @@ export function initLeadConnector({ data = {} } = {}) {
           showSuccess(directRes.leadId, payload);
           return;
         }
-        showStatus("", false);
+        showStatus(
+          `Online delivery is not yet configured on this host — use the pre-filled email option below or call ${fallbackPhone}.`,
+          false
+        );
         showFallback(
           body?.message ||
             `Online form delivery is not yet configured on this host. Click "Email Estimate Details" below with your project info pre-filled, copy your summary, or call ${fallbackPhone} directly.`,

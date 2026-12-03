@@ -6,6 +6,10 @@
 
 let svgCounter = 0;
 
+export function resetSvgCounter() {
+  svgCounter = 0;
+}
+
 export function escapeHtml(value) {
   if (value === null || value === undefined) return "";
   return String(value)

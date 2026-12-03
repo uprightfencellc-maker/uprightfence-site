@@ -16,7 +16,12 @@ export function calculateEstimate(servicesData, state = {}) {
   const safeState = state && typeof state === "object" ? state : {};
   const defaults = servicesData.estimatorDefaults || {};
   const systems = servicesData.estimatorSystems || {};
-  const materialKey = systems[safeState.material] ? safeState.material : defaults.defaultMaterial || "cedar";
+  const rawMaterial = typeof safeState.material === "string" ? safeState.material : "";
+  const defaultMat =
+    typeof defaults.defaultMaterial === "string" && Object.hasOwn(systems, defaults.defaultMaterial)
+      ? defaults.defaultMaterial
+      : "cedar";
+  const materialKey = Object.hasOwn(systems, rawMaterial) ? rawMaterial : defaultMat;
   const sys = systems[materialKey];
 
   const defaultFeet = Math.max(0, parseFiniteNumber(defaults.defaultFeet, 160));
@@ -29,7 +34,9 @@ export function calculateEstimate(servicesData, state = {}) {
   const tearOut = Boolean(safeState.tearOut ?? false);
 
   const multipliers = sys.heightMultipliers || defaults.heightMultipliers || { "4": 0.88, "6": 1.0, "8": 1.24 };
-  const hMult = Math.max(0, parseFiniteNumber(multipliers[String(height)], 1.0));
+  const heightKey = String(height);
+  const rawHeightMult = Object.hasOwn(multipliers, heightKey) ? multipliers[heightKey] : 1.0;
+  const hMult = Math.max(0, parseFiniteNumber(rawHeightMult, 1.0));
   const minJob = Math.max(0, parseFiniteNumber(sys.minJob, parseFiniteNumber(defaults.minJob, 1800)));
   const minSpread = Math.max(0, parseFiniteNumber(defaults.minSpread, 650));
   const tearOutRate = Math.max(0, parseFiniteNumber(sys.tearOutPerFt, parseFiniteNumber(defaults.tearOutPerFt, 6)));
@@ -77,7 +84,12 @@ export function renderEstimator({
 }) {
   const defaults = services.estimatorDefaults;
   const systems = services.estimatorSystems;
-  const activeKey = systems[defaultMaterial] ? defaultMaterial : defaults.defaultMaterial || "cedar";
+  const rawDefault = typeof defaultMaterial === "string" ? defaultMaterial : "";
+  const fallbackMat =
+    typeof defaults.defaultMaterial === "string" && Object.hasOwn(systems, defaults.defaultMaterial)
+      ? defaults.defaultMaterial
+      : "cedar";
+  const activeKey = Object.hasOwn(systems, rawDefault) ? rawDefault : fallbackMat;
   const calc = calculateEstimate(services, {
     material: activeKey,
     feet: defaults.defaultFeet,
@@ -88,7 +100,9 @@ export function renderEstimator({
   });
 
   const tag = headingTag === "h1" ? "h1" : "h2";
-  const systemOrder = ["cedar", "vinyl", "aluminum", "chainlink", "commercial"].filter((k) => systems[k]);
+  const systemOrder = ["cedar", "vinyl", "aluminum", "chainlink", "commercial"].filter((k) =>
+    Object.hasOwn(systems, k)
+  );
 
   let monthlyText = "Typical Miami Valley installed ballpark";
   if (business?.financing?.enabled) {

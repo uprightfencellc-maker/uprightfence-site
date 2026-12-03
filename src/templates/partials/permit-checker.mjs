@@ -14,6 +14,8 @@ export function renderPermitChecker({
   }
   const active = cities.find((c) => c.key === defaultCity) || cities[0];
   const tag = headingTag === "h1" ? "h1" : "h2";
+  const cityHeadingTag = tag === "h1" ? "h2" : "h3";
+  const calloutHeadingTag = tag === "h1" ? "h3" : "h4";
 
   return `<section id="${escapeHtml(sectionId)}" class="section section-white">
     <div class="container">
@@ -55,7 +57,7 @@ export function renderPermitChecker({
           aria-labelledby="tab-city-${escapeHtml(active.key)}"
         >
           <div>
-            <h3 id="permit-city" style="font-size:1.5rem;">${escapeHtml(active.fullName || `City of ${active.name}, ${active.state}`)}</h3>
+            <${cityHeadingTag} id="permit-city" style="font-size:1.5rem;">${escapeHtml(active.fullName || `City of ${active.name}, ${active.state}`)}</${cityHeadingTag}>
             <div class="permit-facts">
               <div class="permit-fact">
                 <span>Permit Requirement</span>
@@ -77,7 +79,7 @@ export function renderPermitChecker({
           </div>
 
           <div class="permit-callout">
-            <h4>How Upright Fence Helps Here</h4>
+            <${calloutHeadingTag}>How Upright Fence Helps Here</${calloutHeadingTag}>
             <p id="permit-tip">${escapeHtml(active.tip)}</p>
             <div style="display:flex; flex-wrap:wrap; gap:10px;">
               <a id="permit-city-link" href="${escapeHtml(basePath)}service-areas/${escapeHtml(active.slug)}/" class="btn btn-dark btn-sm">

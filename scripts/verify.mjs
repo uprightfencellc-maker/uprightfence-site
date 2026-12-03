@@ -108,9 +108,24 @@ export function validateSiteData(data, rootDir = DEFAULT_ROOT) {
 
   // 2. Services & estimator checks
   const expectedEstKeys = ["cedar", "vinyl", "aluminum", "chainlink", "commercial"];
+  const estSystems = data.services?.estimatorSystems || {};
+  const checkPricingBounds = (entry, label) => {
+    if (!Number.isFinite(entry.lowPerFt) || !Number.isFinite(entry.highPerFt) || entry.lowPerFt <= 0 || entry.lowPerFt > entry.highPerFt) {
+      errors.push(`services.json: ${label} has invalid per-LF bounds (${entry.lowPerFt}..${entry.highPerFt})`);
+    }
+    for (const numField of ["walkGateCost", "driveGateCost", "tearOutPerFt", "minJob"]) {
+      const val = entry[numField];
+      if (!Number.isFinite(val) || val < 0) {
+        errors.push(`services.json: ${label}.${numField} must be a finite non-negative number (got ${val})`);
+      }
+    }
+  };
+
   for (const k of expectedEstKeys) {
-    if (!data.services?.estimatorSystems?.[k]) {
+    if (!Object.hasOwn(estSystems, k) || !estSystems[k]) {
       errors.push(`services.json: missing estimatorSystems.${k}`);
+    } else {
+      checkPricingBounds(estSystems[k], `estimatorSystems.${k}`);
     }
   }
   const expectedServiceSlugs = [
@@ -122,10 +137,34 @@ export function validateSiteData(data, rootDir = DEFAULT_ROOT) {
     "security-perimeter",
     "dumpster-enclosures",
   ];
-  const serviceSlugs = new Set((data.services?.services || []).map((s) => s.slug));
+  const serviceList = Array.isArray(data.services?.services) ? data.services.services : [];
+  const serviceSlugs = new Set(serviceList.map((s) => s.slug));
   for (const slug of expectedServiceSlugs) {
     if (!serviceSlugs.has(slug)) {
       errors.push(`services.json: missing service slug '${slug}'`);
+    }
+  }
+  for (const svc of serviceList) {
+    checkPricingBounds(svc, `services[${svc.slug}]`);
+    const est = typeof svc.estimatorKey === "string" && Object.hasOwn(estSystems, svc.estimatorKey)
+      ? estSystems[svc.estimatorKey]
+      : null;
+    if (!est) {
+      errors.push(`services.json: services[${svc.slug}] references unknown estimatorKey '${svc.estimatorKey}'`);
+    } else {
+      for (const field of ["lowPerFt", "highPerFt", "walkGateCost", "tearOutPerFt", "minJob"]) {
+        if (svc[field] !== est[field]) {
+          errors.push(
+            `services.json: services[${svc.slug}].${field} (${svc[field]}) mismatches estimatorSystems.${svc.estimatorKey}.${field} (${est[field]})`
+          );
+        }
+      }
+      // Commercial dumpster enclosures use manual double swing gates while the shared commercial estimator defaults to automated cantilever gates.
+      if (svc.category !== "commercial" && svc.driveGateCost !== est.driveGateCost) {
+        errors.push(
+          `services.json: services[${svc.slug}].driveGateCost (${svc.driveGateCost}) mismatches estimatorSystems.${svc.estimatorKey}.driveGateCost (${est.driveGateCost})`
+        );
+      }
     }
   }
 
@@ -168,7 +207,7 @@ export function validateSiteData(data, rootDir = DEFAULT_ROOT) {
     }
   }
 
-  // 4. Projects checks (all 5 categories + starter photos exist on disk)
+  // 4. Projects checks (all 5 categories + all referenced photos exist inside assets/img/ under 150 KB)
   const projects = Array.isArray(data.projects) ? data.projects : [];
   const projectCats = new Set(projects.map((p) => p.category));
   for (const cat of ["wood", "vinyl", "aluminum", "chainlink", "commercial"]) {
@@ -180,12 +219,25 @@ export function validateSiteData(data, rootDir = DEFAULT_ROOT) {
     if (!citySlugs.has(p.citySlug)) {
       errors.push(`projects.json: ${p.id} references unknown citySlug '${p.citySlug}'`);
     }
-    if (p.isStarterPhoto) {
-      for (const rel of [p.imageWebp, p.imageWebpSm, p.imageJpg].filter(Boolean)) {
-        const full = path.join(rootDir, rel);
-        if (!fs.existsSync(full)) {
-          errors.push(`projects.json: starter photo missing on disk: ${rel}`);
-        }
+    for (const rel of [p.imageWebp, p.imageWebpSm, p.imageJpg].filter(Boolean)) {
+      const normalizedRel = String(rel).replace(/\\/g, "/");
+      if (!normalizedRel.startsWith("assets/img/") || normalizedRel.includes("..")) {
+        errors.push(`projects.json: ${p.id} photo path must be inside assets/img/: ${rel}`);
+        continue;
+      }
+      const full = path.join(rootDir, normalizedRel);
+      if (!fs.existsSync(full)) {
+        errors.push(`projects.json: ${p.id} photo missing on disk: ${rel}`);
+        continue;
+      }
+      const stat = fs.statSync(full);
+      if (!stat.isFile()) {
+        errors.push(`projects.json: ${p.id} photo path is not a file: ${rel}`);
+        continue;
+      }
+      const size = stat.size;
+      if (size > 150_000) {
+        errors.push(`projects.json: ${p.id} photo exceeds 150,000 byte budget (${size} B): ${rel}`);
       }
     }
   }
@@ -381,8 +433,8 @@ export function validateSitemapXml(xml, expectedCount = 30) {
 
 export function validateInternalLinks(rootDir, htmlFiles) {
   const errors = [];
-  const attrRe = /\b(?:href|src)\s*=\s*"([^"]+)"/gi;
-  const srcsetRe = /\bsrcset\s*=\s*"([^"]+)"/gi;
+  const attrRe = /\b(?:href|src)\s*=\s*(?:"([^"]+)"|'([^']+)')/gi;
+  const srcsetRe = /\bsrcset\s*=\s*(?:"([^"]+)"|'([^']+)')/gi;
 
   const checkRef = (rawRef, relHtml, pageDir) => {
     const raw = String(rawRef || "").trim();
@@ -402,9 +454,12 @@ export function validateInternalLinks(rootDir, htmlFiles) {
     const cleaned = raw.split("#")[0].split("?")[0];
     if (!cleaned) return;
 
-    const resolved = cleaned.startsWith("/")
-      ? path.join(rootDir, cleaned)
-      : path.resolve(pageDir, cleaned);
+    if (cleaned.startsWith("/")) {
+      errors.push(`${relHtml}: disallowed root-absolute reference "${raw}" (must use relative basePath)`);
+      return;
+    }
+
+    const resolved = path.resolve(pageDir, cleaned);
 
     let exists = fs.existsSync(resolved);
     if (exists && fs.statSync(resolved).isDirectory()) {
@@ -425,11 +480,12 @@ export function validateInternalLinks(rootDir, htmlFiles) {
     let m;
     attrRe.lastIndex = 0;
     while ((m = attrRe.exec(html)) !== null) {
-      checkRef(m[1], relHtml, pageDir);
+      checkRef(m[1] ?? m[2], relHtml, pageDir);
     }
     srcsetRe.lastIndex = 0;
     while ((m = srcsetRe.exec(html)) !== null) {
-      const candidates = m[1].split(",");
+      const val = m[1] ?? m[2] ?? "";
+      const candidates = val.split(",");
       for (const candidate of candidates) {
         const urlPart = candidate.trim().split(/\s+/)[0];
         if (urlPart) {

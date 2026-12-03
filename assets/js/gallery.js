@@ -77,16 +77,50 @@ export function initGallery({ data = {}, getBasePath } = {}) {
         const existingSvg = cardEl?.querySelector(".project-thumb svg");
         if (existingSvg) {
           const clone = existingSvg.cloneNode(true);
-          // Re-namespace any local pattern IDs inside the cloned SVG to avoid duplicate DOM IDs
-          const patterns = clone.querySelectorAll("[id]");
-          for (const el of patterns) {
+          // Re-namespace all local IDs and url(#...)/href="#..." references safely without selector interpolation
+          const idMap = new Map();
+          const elementsWithId = clone.querySelectorAll("[id]");
+          for (const el of elementsWithId) {
             const oldId = el.getAttribute("id");
             if (!oldId) continue;
             const newId = `${oldId}-lb`;
             el.setAttribute("id", newId);
-            const refs = clone.querySelectorAll(`[fill="url(#${oldId})"]`);
-            for (const refEl of refs) {
-              refEl.setAttribute("fill", `url(#${newId})`);
+            idMap.set(oldId, newId);
+          }
+          if (idMap.size > 0) {
+            const urlAttrs = [
+              "fill",
+              "stroke",
+              "clip-path",
+              "mask",
+              "filter",
+              "marker-start",
+              "marker-mid",
+              "marker-end",
+              "style",
+            ];
+            const hrefAttrs = ["href", "xlink:href"];
+            const allNodes = [clone, ...clone.querySelectorAll("*")];
+            for (const node of allNodes) {
+              for (const attr of urlAttrs) {
+                const val = node.getAttribute(attr);
+                if (!val || !val.includes("url(")) continue;
+                const updated = val.replace(/url\(\s*(['"]?)#([^)'"\s]+)\1\s*\)/g, (match, quote, refId) => {
+                  const mapped = idMap.get(refId);
+                  return mapped ? `url(${quote}#${mapped}${quote})` : match;
+                });
+                if (updated !== val) {
+                  node.setAttribute(attr, updated);
+                }
+              }
+              for (const attr of hrefAttrs) {
+                const val = node.getAttribute(attr);
+                if (!val || !val.startsWith("#")) continue;
+                const mapped = idMap.get(val.slice(1));
+                if (mapped) {
+                  node.setAttribute(attr, `#${mapped}`);
+                }
+              }
             }
           }
           lbMedia.appendChild(clone);
@@ -158,10 +192,12 @@ export function initGallery({ data = {}, getBasePath } = {}) {
         if (focusables.length === 0) return;
         const first = focusables[0];
         const last = focusables[focusables.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
+        const active = document.activeElement;
+        const inside = Boolean(active && lbDialog.contains(active));
+        if (event.shiftKey && (!inside || active === first || active === lbDialog)) {
           event.preventDefault();
           last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
+        } else if (!event.shiftKey && (!inside || active === last)) {
           event.preventDefault();
           first.focus();
         }
@@ -178,7 +214,7 @@ export function initGallery({ data = {}, getBasePath } = {}) {
     const total = cards.length;
 
     function applyFilter(category) {
-      const selected = String(category || "all").toLowerCase();
+      const selected = String(category || "all").trim().toLowerCase();
       let visibleCount = 0;
 
       for (const btn of filterButtons) {
@@ -225,9 +261,10 @@ export function initGallery({ data = {}, getBasePath } = {}) {
 
     // Check URL ?category= filter if provided on gallery page
     const params = new URLSearchParams(window.location.search);
-    const queryCat = params.get("category");
+    const queryCat = (params.get("category") || "").trim().toLowerCase();
     const hasFilterBtn =
-      queryCat && filterButtons.some((b) => b.getAttribute("data-filter") === queryCat.toLowerCase());
-    applyFilter(hasFilterBtn ? queryCat.toLowerCase() : "all");
+      Boolean(queryCat) &&
+      filterButtons.some((b) => String(b.getAttribute("data-filter") || "").toLowerCase() === queryCat);
+    applyFilter(hasFilterBtn ? queryCat : "all");
   }
 }

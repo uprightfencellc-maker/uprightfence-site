@@ -3,6 +3,10 @@ export function renderResidentialHubPage({ data, basePath, route, layout, schema
   const esc = layout.escapeHtml;
 
   const residentialServices = services.services.filter((s) => s.category === "residential");
+  const resLows = residentialServices.map((s) => s.lowPerFt).filter(Number.isFinite);
+  const resHighs = residentialServices.map((s) => s.highPerFt).filter(Number.isFinite);
+  const lowPerFt = resLows.length > 0 ? Math.min(...resLows) : 20;
+  const highPerFt = resHighs.length > 0 ? Math.max(...resHighs) : 54;
 
   const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -18,8 +22,8 @@ export function renderResidentialHubPage({ data, basePath, route, layout, schema
         categoryLabel: "Residential Fencing",
         summary:
           "Custom Western Red Cedar, vinyl privacy, ornamental pool-code aluminum, and residential chain-link fencing installed across Dayton and the Miami Valley.",
-        lowPerFt: 20,
-        highPerFt: 54,
+        lowPerFt,
+        highPerFt,
       },
       business
     ),

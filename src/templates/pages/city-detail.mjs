@@ -19,6 +19,13 @@ export function renderCityDetailPage(city, { data, basePath, route, layout, sche
     { name: `${city.name}, ${city.state}`, path: `/${city.route}` },
   ];
 
+  const residentialServices = services.services.filter((s) => s.category === "residential");
+  const priceSource = residentialServices.length > 0 ? residentialServices : services.services;
+  const cityLows = priceSource.map((s) => s.lowPerFt).filter(Number.isFinite);
+  const cityHighs = priceSource.map((s) => s.highPerFt).filter(Number.isFinite);
+  const lowPerFt = cityLows.length > 0 ? Math.min(...cityLows) : 20;
+  const highPerFt = cityHighs.length > 0 ? Math.max(...cityHighs) : 54;
+
   const jsonLd = schema.wrapSchemaGraph([
     schema.buildLocalBusinessSchema(business, cities),
     schema.buildServiceSchema(
@@ -27,8 +34,8 @@ export function renderCityDetailPage(city, { data, basePath, route, layout, sche
         route: city.route,
         categoryLabel: "Residential & Commercial Fencing",
         summary: `Custom wood cedar, vinyl privacy, pool-code aluminum, chain-link, and commercial automatic gate installation in ${city.name}, OH (${city.county}).`,
-        lowPerFt: 20,
-        highPerFt: 54,
+        lowPerFt,
+        highPerFt,
       },
       business,
       { city }

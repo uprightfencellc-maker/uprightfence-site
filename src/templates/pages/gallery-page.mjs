@@ -1,3 +1,5 @@
+import { escapeHtml } from "../partials/visuals.mjs";
+
 const GALLERY_FILTERS = [
   { key: "all", label: "All Projects" },
   { key: "wood", label: "Wood & Cedar" },
@@ -8,6 +10,7 @@ const GALLERY_FILTERS = [
 ];
 
 export function renderLightboxModal({ basePath = "./" }) {
+  const safeBasePath = escapeHtml(basePath);
   return `<div id="project-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
     <div class="lightbox-dialog" tabindex="-1">
       <button type="button" class="lightbox-close" aria-label="Close project details">&times;</button>
@@ -18,8 +21,8 @@ export function renderLightboxModal({ basePath = "./" }) {
         <p class="project-specs" data-lb-specs style="margin-bottom:10px;"></p>
         <p data-lb-summary></p>
         <div class="lightbox-actions">
-          <a data-lb-request href="${basePath}contact/" class="btn btn-primary btn-sm">Request Similar Fence &rarr;</a>
-          <a data-lb-service href="${basePath}residential/" class="btn btn-secondary btn-sm">View Material Details</a>
+          <a data-lb-request href="${safeBasePath}contact/" class="btn btn-primary btn-sm">Request Similar Fence &rarr;</a>
+          <a data-lb-service href="${safeBasePath}residential/" class="btn btn-secondary btn-sm">View Material Details</a>
         </div>
       </div>
     </div>

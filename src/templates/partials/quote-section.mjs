@@ -36,7 +36,7 @@ export function renderQuoteSection({
     <div class="container quote-grid">
       <aside class="direct-contact-card">
         <span class="eyebrow">${escapeHtml(eyebrow)}</span>
-        <h3>${escapeHtml(heading)}</h3>
+        <h2>${escapeHtml(heading)}</h2>
         <p>${escapeHtml(subheading)}</p>
 
         <div class="contact-detail-list">
