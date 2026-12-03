@@ -1,0 +1,71 @@
+name: CMS Media Optimization & Site Rebuild
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "assets/source/projects/**"
+      - "assets/hero-cedar-fence.jpg"
+      - "assets/commercial-auto-gate.jpg"
+      - "src/data/*.json"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cms-media-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  optimize-and-rebuild:
+    name: Optimize Owner Photos, Sync Data & Rebuild Site
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.actor != 'github-actions[bot]' && !contains(github.event.head_commit.message, '[skip-cms-sync]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Pillow for image optimization
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pillow
+
+      - name: Normalize & sync owner data files
+        run: npm run sync-data
+
+      - name: Optimize hero, gate & gallery job photos under 150 KB
+        run: npm run optimize-media
+
+      - name: Rebuild static site & verify integrity
+        run: npm run build && npm run verify
+
+      - name: Commit optimized assets & rebuilt pages if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "No optimized assets or site build changes to commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/img src/data assets/js/site-data.js index.html 404.html sitemap.xml robots.txt \
+            residential commercial fences tools service-areas gallery about contact privacy-policy
+          git commit -m "chore(cms): optimize owner photos & rebuild site [skip-cms-sync]"
+          git push

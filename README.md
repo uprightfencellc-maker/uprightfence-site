@@ -73,11 +73,13 @@ Requires **Node.js 22+** (zero npm packages to install). Python 3.12 with `Pillo
 
 | Command | Underlying Script | Purpose |
 | :--- | :--- | :--- |
-| `npm run dev` | `node server/dev-server.mjs` | Starts the local full-stack static + `/api/quote` + `/api/health` server on **`http://127.0.0.1:4173`** by default. |
-| `npm run optimize-assets` | `python3 scripts/optimize-assets.py` | Compresses starter JPEGs into `<150 KB` WebP/JPEG responsive variants, branded `og-cover.jpg` (`1200x630`), and icons in `assets/img/`. |
+| `npm run dev` | `node server/dev-server.mjs` | Starts the local full-stack static + `/api/quote` + `/api/health` + `/api/cms-auth` server on **`http://127.0.0.1:4173`** by default. |
+| `npm run optimize-assets` | `python3 scripts/optimize-assets.py` | Compresses starter JPEGs and any raw owner photos in `assets/source/projects/` into `<150 KB` WebP/JPEG variants, branded `og-cover.jpg` (`1200x630`), and icons in `assets/img/`. |
+| `npm run optimize-media` | `python3 scripts/optimize-assets.py --sync-projects` | Runs the full photo optimization pipeline (EXIF/GPS stripped) and syncs matched paths & exact dimensions into `src/data/projects.json`. |
+| `npm run sync-data` | `node scripts/sync-data.mjs` | Synchronizes `estimatorSystems` pricing into `services[]`, review counts into `business.json`, and normalizes CMS media paths. |
 | `npm run build` | `node scripts/build.mjs` | Compiles `src/data/*.json` and `src/templates/**` into all 31 HTML routes, `assets/js/site-data.js`, `sitemap.xml`, and `robots.txt`. |
-| `npm run verify` | `node scripts/verify.mjs` | Validates all 7 JSON data files, asset byte budgets & dimensions, JSON-LD schema, internal links, `sitemap.xml` (30 URLs, zero `#hashes`), and `robots.txt`. |
-| `npm test` | `node --test tests/*.test.mjs` | Runs all Node.js unit, backend CRM, page/client, and deployment config test suites. |
+| `npm run verify` | `node scripts/verify.mjs` | Validates all 7 JSON data files, `/admin/` CMS config, asset byte budgets & dimensions, JSON-LD schema, internal links, `sitemap.xml` (30 URLs, zero `#hashes`), and `robots.txt`. |
+| `npm test` | `node --test tests/*.test.mjs` | Runs all Node.js unit, backend CRM, Owner CMS/media, page/client, and deployment config test suites. |
 | `npm run test:e2e` | `python3 tests/e2e/run_e2e.py` | Runs the Playwright headless Chromium + local mock CRM end-to-end suite (Tiers 1–4). |
 
 ### Loading `.env` Locally
@@ -105,6 +107,8 @@ node --env-file=.env server/dev-server.mjs
 | `GET /api/health` | Yes | Yes | Yes | Use `GET /api/quote` | Returns `200 { "ok": true, "service": "uprightfence-quote-api", "configuredProviders": [...] }`. |
 | `GET /api/quote` | `405` | `200` health | `200` health | `200` health | Health check JSON on all 3 serverless platforms. |
 | `OPTIONS /api/quote` | `204` | `204` | `204` | `204` | CORS preflight (controlled by optional `CORS_ALLOWED_ORIGIN`). |
+| `GET /api/cms-auth` | Yes | — | — | Yes | Starts GitHub OAuth sign-in for the Owner CMS (`/admin/`) with an `HttpOnly` CSRF state cookie. |
+| `GET /api/cms-callback` | Yes | — | — | Yes | Verifies CSRF state cookie, exchanges GitHub OAuth code for token, and completes the strict-origin popup handshake with `/admin/`. |
 
 ### Supported CRM Providers (5)
 
@@ -120,7 +124,7 @@ Set `CRM_PROVIDER` to a comma-separated list (for example `CRM_PROVIDER=resend,j
 
 ### Complete Environment Variables Reference
 
-All **17** variables defined in [`.env.example`](./.env.example):
+All **20** variables defined in [`.env.example`](./.env.example):
 
 | Variable | Provider / Scope | Required? | Default / Behavior |
 | :--- | :--- | :---: | :--- |
@@ -141,6 +145,9 @@ All **17** variables defined in [`.env.example`](./.env.example):
 | `HCP_WEBHOOK_URL` | Housecall Pro (Bridge) | Conditional | Zapier / Make webhook URL receiving `event: "housecallpro.lead.created"` when `HCP_API_KEY` is unset. |
 | `CRM_WEBHOOK_URL` | Generic Webhook | Conditional | Target URL receiving `event: "lead.created"` JSON payload. |
 | `CRM_WEBHOOK_SECRET` | Generic Webhook | Optional | Sent as `X-Webhook-Secret` header on generic webhook requests. |
+| `GITHUB_OAUTH_CLIENT_ID` | Owner CMS (`/admin/`) | Conditional | GitHub OAuth App Client ID used by Cloudflare Pages Functions (`/api/cms-auth` & `/api/cms-callback`). |
+| `GITHUB_OAUTH_CLIENT_SECRET` | Owner CMS (`/admin/`) | Conditional | GitHub OAuth App Client Secret (server-side only, never exposed to client). |
+| `CMS_ALLOWED_ORIGIN` | Owner CMS (`/admin/`) | Optional | Explicit origin (e.g., `https://uprightfence.com`) allowed to receive the CMS OAuth popup handshake; defaults to request origin. |
 
 Additional **4 optional code-supported variables** (supported directly by the backend and serverless entrypoints; not required in `.env.example`):
 
@@ -153,6 +160,7 @@ Additional **4 optional code-supported variables** (supported directly by the ba
 
 ---
 
-## Owner Customization
+## Owner CMS & Customization
 
-Ready to tailor pricing, warranty coverage, job photos, Google reviews, business hours, or CRM delivery for Upright Fence LLC? Follow **[`CUSTOMIZATION.md`](./CUSTOMIZATION.md)** for a plain-English, file-by-file walkthrough.
+- **Web Owner CMS (`/admin/`):** Sign in at `https://uprightfence.com/admin/` (powered by Sveltia CMS + Cloudflare Pages GitHub OAuth) to update business hours, warranty terms, per-LF pricing, customer reviews, and drag-and-drop real job photos without editing raw JSON. Uploads to `assets/source/projects/` automatically trigger `.github/workflows/cms-media-sync.yml` to strip GPS/EXIF metadata, optimize images under `150 KB`, sync `src/data/*.json`, rebuild, and verify.
+- **Step-by-Step Guide:** Follow **[`CUSTOMIZATION.md`](./CUSTOMIZATION.md)** for a plain-English walkthrough covering both the `/admin/` CMS and manual JSON edits.

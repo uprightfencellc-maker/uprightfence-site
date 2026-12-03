@@ -8,6 +8,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { getConfiguredProviders, handleQuoteRequest } from '../lib/quote-handler.mjs';
+import { handleCmsAuthStart, handleCmsAuthCallback } from '../lib/cms-oauth.mjs';
 
 const DEFAULT_MAX_BODY_BYTES = 65_536;
 const DEFAULT_TIMEOUT_MS = 10_000;
@@ -20,6 +21,8 @@ const MIME_TYPES = Object.freeze({
   '.js': 'application/javascript; charset=utf-8',
   '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.yml': 'text/yaml; charset=utf-8',
+  '.yaml': 'text/yaml; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -359,6 +362,36 @@ export function createServer(options = {}) {
 
       const result = await handleQuoteRequest(payload, env, { timeoutMs, fetch: fetchImpl });
       return sendJson(res, result.status, result.body, env);
+    }
+
+    if (decodedPath === '/api/cms-auth' || decodedPath === '/api/cms-callback') {
+      if (method !== 'GET') {
+        return sendJson(
+          res,
+          405,
+          { ok: false, code: 'METHOD_NOT_ALLOWED', message: 'Method not allowed.' },
+          env,
+          { Allow: 'GET' },
+        );
+      }
+      const host = req.headers.host || `${DEFAULT_HOST}:${DEFAULT_PORT}`;
+      const webReq = new Request(`http://${host}${req.url || decodedPath}`, {
+        method: 'GET',
+        headers: req.headers,
+      });
+      const webRes =
+        decodedPath === '/api/cms-auth'
+          ? await handleCmsAuthStart(webReq, env)
+          : await handleCmsAuthCallback(webReq, env, { timeoutMs, fetchImpl });
+
+      const outHeaders = {};
+      for (const [k, v] of webRes.headers.entries()) {
+        outHeaders[k] = v;
+      }
+      const bodyBuf = Buffer.from(await webRes.arrayBuffer());
+      res.writeHead(webRes.status, outHeaders);
+      res.end(bodyBuf);
+      return;
     }
 
     return sendJson(

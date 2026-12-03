@@ -120,7 +120,7 @@ ${urlBlocks.join("\n")}
 
 export function buildRobotsTxt(siteUrl = "https://uprightfence.com") {
   const base = String(siteUrl).replace(/\/+$/, "");
-  return `User-agent: *\nAllow: /\n\nSitemap: ${base}/sitemap.xml\n`;
+  return `User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${base}/sitemap.xml\n`;
 }
 
 export async function build({ rootDir = DEFAULT_ROOT, silent = false } = {}) {

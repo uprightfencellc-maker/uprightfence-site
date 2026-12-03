@@ -751,10 +751,10 @@ describe('README.md & CUSTOMIZATION.md documentation accuracy and parity', () =>
     assert.match(readme, /Generic Webhook/i);
   });
 
-  it('maintains 100% parity with all 17 variables in .env.example plus 4 optional code-supported vars', () => {
+  it('maintains 100% parity with all 20 variables in .env.example plus 4 optional code-supported vars', () => {
     const readme = loadReadme();
     const envVars = extractEnvExampleVars();
-    assert.equal(envVars.length, 17, `Expected 17 variables in .env.example, found ${envVars.length}`);
+    assert.equal(envVars.length, 20, `Expected 20 variables in .env.example, found ${envVars.length}`);
     for (const v of envVars) {
       assert.ok(readme.includes(v), `README.md is missing .env.example variable: ${v}`);
     }
@@ -763,11 +763,11 @@ describe('README.md & CUSTOMIZATION.md documentation accuracy and parity', () =>
     }
   });
 
-  it('maintains 100% parity with all 6 package.json scripts', () => {
+  it('maintains 100% parity with all 8 package.json scripts', () => {
     const readme = loadReadme();
     const pkg = loadPackageJson();
     const scriptNames = Object.keys(pkg.scripts);
-    assert.equal(scriptNames.length, 6);
+    assert.equal(scriptNames.length, 8);
     for (const name of scriptNames) {
       const cmd = name === 'test' ? 'npm test' : `npm run ${name}`;
       assert.ok(readme.includes(cmd), `README.md is missing package.json command: ${cmd}`);

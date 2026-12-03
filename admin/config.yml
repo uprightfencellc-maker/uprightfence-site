@@ -1,0 +1,298 @@
+# Upright Fence LLC — Sveltia Owner CMS Configuration
+# Backed by GitHub + Cloudflare Pages OAuth (/api/cms-auth & /api/cms-callback).
+# Local editing also works directly on http://127.0.0.1:4173/admin/ via Sveltia's local repository mode.
+
+backend:
+  name: github
+  repo: uprightfencellc-maker/uprightfence-site
+  branch: main
+  base_url: https://uprightfence.com
+  auth_endpoint: api/cms-auth
+
+site_url: https://uprightfence.com
+display_url: https://uprightfence.com
+logo_url: /assets/img/favicon.svg
+
+# Raw job photos uploaded through the CMS land in assets/source/projects/.
+# The automated CMS Media Sync GitHub Action strips EXIF/GPS metadata, compresses
+# them under 150 KB into assets/img/projects/, updates src/data/projects.json,
+# and rebuilds & verifies the full site automatically.
+media_folder: assets/source/projects
+public_folder: assets/source/projects
+
+collections:
+  - name: site_settings
+    label: Business, Pricing & Reviews
+    description: Manage Upright Fence LLC business details, warranty, estimator rates, customer reviews, and public lead-form settings.
+    editor:
+      preview: false
+    files:
+      - name: business
+        label: Business Info, Hours, Warranty & Financing
+        file: src/data/business.json
+        format: json
+        fields:
+          - { label: Brand Name, name: name, widget: string }
+          - { label: Legal Name, name: legalName, widget: string, hint: "Keep as Upright Fence LLC" }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Owner Name, name: owner, widget: string }
+          - { label: Phone Display, name: phoneDisplay, widget: string }
+          - { label: Phone Link (tel:), name: phoneHref, widget: string }
+          - { label: Primary Email, name: email, widget: string }
+          - { label: Legacy Email, name: legacyEmail, widget: string, required: false }
+          - label: Business Hours
+            name: hours
+            widget: object
+            fields:
+              - { label: Short Utility Bar Display, name: display, widget: string }
+              - { label: Full Weekly Schedule, name: fullDisplay, widget: string }
+          - label: Social Profiles
+            name: social
+            widget: object
+            fields:
+              - { label: Facebook URL, name: facebook, widget: string, required: false }
+              - { label: Instagram URL, name: instagram, widget: string, required: false }
+              - { label: Houzz URL, name: houzz, widget: string, required: false }
+          - label: Warranty & Craftsmanship
+            name: warranty
+            widget: object
+            fields:
+              - { label: Section Headline, name: headline, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - label: Workmanship Warranty
+                name: workmanship
+                widget: object
+                fields:
+                  - { label: Title, name: title, widget: string }
+                  - { label: Duration Label, name: durationLabel, widget: string, hint: "Example: 2-Year Written Workmanship Warranty" }
+                  - { label: Summary, name: summary, widget: text }
+                  - label: Key Highlights
+                    name: highlights
+                    widget: list
+                    field: { label: Highlight, name: item, widget: string }
+              - label: Material Warranties
+                name: materials
+                widget: list
+                fields:
+                  - { label: Fence System, name: system, widget: string }
+                  - { label: Coverage Summary, name: coverage, widget: text }
+              - { label: Warranty Claim Phone, name: claimPhone, widget: string }
+              - { label: Warranty Claim Email, name: claimEmail, widget: string }
+              - { label: Written Contract Disclaimer (Required), name: disclaimer, widget: text }
+          - label: Optional Financing Display
+            name: financing
+            widget: object
+            fields:
+              - { label: Enable Monthly Payment Estimates, name: enabled, widget: boolean, default: false }
+              - { label: Default Term (Months), name: defaultTermMonths, widget: number, value_type: int, min: 6, max: 180 }
+              - { label: Illustrative APR (%), name: estimatedApr, widget: number, value_type: float, min: 0, max: 40 }
+              - { label: Financing Partner Name, name: providerName, widget: string, required: false }
+              - { label: Financing Partner URL, name: providerUrl, widget: string, required: false }
+              - { label: Lender Compliance Disclaimer, name: disclaimer, widget: text }
+
+      - name: pricing
+        label: Fence Pricing & Estimator Rates
+        file: src/data/services.json
+        format: json
+        fields:
+          - label: Estimator Systems (Single Source of Truth — synced to service pages on build)
+            name: estimatorSystems
+            widget: object
+            fields:
+              - label: Western Red Cedar Privacy
+                name: cedar
+                widget: object
+                fields:
+                  - { label: Low $/Linear Ft, name: lowPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: High $/Linear Ft, name: highPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: Walk Gate ($), name: walkGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Double Drive Gate ($), name: driveGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Old Fence Tear-Out ($/ft), name: tearOutPerFt, widget: number, value_type: int, min: 0 }
+                  - { label: Minimum Job ($), name: minJob, widget: number, value_type: int, min: 0 }
+                  - { label: Typical Install Timeline, name: timeline, widget: string }
+                  - { label: Material Note, name: note, widget: text }
+              - label: Low-Maintenance Vinyl Privacy
+                name: vinyl
+                widget: object
+                fields:
+                  - { label: Low $/Linear Ft, name: lowPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: High $/Linear Ft, name: highPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: Walk Gate ($), name: walkGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Double Drive Gate ($), name: driveGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Old Fence Tear-Out ($/ft), name: tearOutPerFt, widget: number, value_type: int, min: 0 }
+                  - { label: Minimum Job ($), name: minJob, widget: number, value_type: int, min: 0 }
+                  - { label: Typical Install Timeline, name: timeline, widget: string }
+                  - { label: Material Note, name: note, widget: text }
+              - label: Ornamental Aluminum / Pool
+                name: aluminum
+                widget: object
+                fields:
+                  - { label: Low $/Linear Ft, name: lowPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: High $/Linear Ft, name: highPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: Walk Gate ($), name: walkGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Double Drive Gate ($), name: driveGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Old Fence Tear-Out ($/ft), name: tearOutPerFt, widget: number, value_type: int, min: 0 }
+                  - { label: Minimum Job ($), name: minJob, widget: number, value_type: int, min: 0 }
+                  - { label: Typical Install Timeline, name: timeline, widget: string }
+                  - { label: Material Note, name: note, widget: text }
+              - label: Residential Chain-Link
+                name: chainlink
+                widget: object
+                fields:
+                  - { label: Low $/Linear Ft, name: lowPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: High $/Linear Ft, name: highPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: Walk Gate ($), name: walkGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Double Drive Gate ($), name: driveGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Old Fence Tear-Out ($/ft), name: tearOutPerFt, widget: number, value_type: int, min: 0 }
+                  - { label: Minimum Job ($), name: minJob, widget: number, value_type: int, min: 0 }
+                  - { label: Typical Install Timeline, name: timeline, widget: string }
+                  - { label: Material Note, name: note, widget: text }
+                  - { label: Local Zoning Warning, name: zoningWarning, widget: text, required: false }
+              - label: Commercial Security & Automatic Gates
+                name: commercial
+                widget: object
+                fields:
+                  - { label: Low $/Linear Ft, name: lowPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: High $/Linear Ft, name: highPerFt, widget: number, value_type: int, min: 1 }
+                  - { label: Commercial Walk Gate ($), name: walkGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Automated Commercial Gate ($), name: driveGateCost, widget: number, value_type: int, min: 0 }
+                  - { label: Commercial Tear-Out ($/ft), name: tearOutPerFt, widget: number, value_type: int, min: 0 }
+                  - { label: Minimum Job ($), name: minJob, widget: number, value_type: int, min: 0 }
+                  - { label: Typical Install Timeline, name: timeline, widget: string }
+                  - { label: Material Note, name: note, widget: text }
+
+      - name: reviews
+        label: Customer Reviews & Google Links
+        file: src/data/reviews.json
+        format: json
+        fields:
+          - label: Rating Summary
+            name: summary
+            widget: object
+            fields:
+              - { label: Google Star Score, name: googleScore, widget: string }
+              - { label: Google Review Count (Number), name: googleCount, widget: number, value_type: int, min: 1 }
+              - { label: Google Count Display Label, name: googleCountDisplay, widget: string, hint: "Example: 60+" }
+              - { label: Section Headline, name: headline, widget: string }
+              - { label: Section Subheadline, name: subheadline, widget: text }
+          - { label: Google Business Profile Place ID, name: googlePlaceId, widget: string, required: false }
+          - { label: Optional Live Review Widget Provider, name: widgetEmbedProvider, widget: select, required: false, options: ["", "google-places", "elfsight", "trustindex"] }
+          - label: Direct Review Links
+            name: links
+            widget: object
+            fields:
+              - { label: View Google Reviews URL, name: googleReviews, widget: string }
+              - { label: Leave a Google Review URL (g.page), name: leaveGoogleReview, widget: string }
+              - { label: BBB Profile URL, name: bbbProfile, widget: string }
+              - { label: Angi Profile URL, name: angiProfile, widget: string }
+              - { label: HomeAdvisor Profile URL, name: homeAdvisorProfile, widget: string }
+          - label: Verified Customer Reviews
+            name: verifiedReviews
+            widget: list
+            summary: "{{fields.author}} ({{fields.location}}) — {{fields.rating}}★ {{fields.source}}"
+            fields:
+              - { label: Review ID, name: id, widget: string, hint: "Short lowercase slug, e.g. google-jane-d-kettering" }
+              - { label: Customer Name, name: author, widget: string }
+              - { label: City / Location, name: location, widget: string }
+              - { label: Date or Verified Label, name: date, widget: string }
+              - { label: Source, name: source, widget: select, options: ["Google", "Angi / HomeAdvisor", "BBB", "Facebook"] }
+              - { label: Star Rating, name: rating, widget: number, value_type: int, min: 1, max: 5, default: 5 }
+              - { label: Service Installed, name: service, widget: string }
+              - { label: Verbatim Review Text, name: text, widget: text }
+              - { label: Verified Customer, name: verified, widget: boolean, default: true }
+
+      - name: projects
+        label: Portfolio Projects & Job Photos
+        file: src/data/projects.json
+        format: json
+        fields:
+          - label: Portfolio Projects
+            name: items
+            widget: list
+            root: true
+            summary: "{{fields.title}} — {{fields.city}} ({{fields.categoryLabel}})"
+            fields:
+              - { label: Project ID (lowercase-slug), name: id, widget: string, hint: "Example: beavercreek-vinyl-privacy" }
+              - { label: Project Title, name: title, widget: string }
+              - { label: City Display, name: city, widget: string, hint: "Example: Beavercreek, OH" }
+              - label: Service Area City
+                name: citySlug
+                widget: select
+                options:
+                  - { label: Dayton, value: dayton-oh }
+                  - { label: Kettering, value: kettering-oh }
+                  - { label: Beavercreek, value: beavercreek-oh }
+                  - { label: Centerville, value: centerville-oh }
+                  - { label: Oakwood, value: oakwood-oh }
+                  - { label: Huber Heights, value: huber-heights-oh }
+                  - { label: Vandalia, value: vandalia-oh }
+                  - { label: Englewood, value: englewood-oh }
+                  - { label: Bellbrook, value: bellbrook-oh }
+                  - { label: Springboro, value: springboro-oh }
+                  - { label: Springfield, value: springfield-oh }
+              - label: Filter Category
+                name: category
+                widget: select
+                options:
+                  - { label: Wood & Cedar, value: wood }
+                  - { label: Vinyl Privacy, value: vinyl }
+                  - { label: Aluminum & Pool, value: aluminum }
+                  - { label: Chain-Link, value: chainlink }
+                  - { label: Commercial & Gates, value: commercial }
+              - { label: Category Badge Label, name: categoryLabel, widget: string }
+              - label: Estimator Material Key
+                name: materialKey
+                widget: select
+                options: ["cedar", "vinyl", "aluminum", "chainlink", "commercial"]
+              - label: Linked Service Page
+                name: serviceSlug
+                widget: select
+                options:
+                  - wood-cedar
+                  - vinyl
+                  - aluminum-pool
+                  - chain-link
+                  - automatic-gates
+                  - security-perimeter
+                  - dumpster-enclosures
+              - { label: Linear Footage, name: footage, widget: number, value_type: int, min: 1 }
+              - { label: Fence Height Label, name: height, widget: string, default: "6'" }
+              - { label: Spec Highlights, name: specs, widget: string }
+              - { label: Project Summary, name: summary, widget: text }
+              - label: Upload Raw Job Photo (Auto-Optimized under 150 KB)
+                name: sourceImage
+                widget: image
+                required: false
+                hint: "Upload any JPEG/PNG/WebP from your phone. GitHub Actions automatically strips GPS/EXIF data, optimizes it under 150 KB, and updates the live gallery."
+              - { label: Accessible Alt Text, name: alt, widget: string }
+              - label: Fallback Elevation Diagram
+                name: svgType
+                widget: select
+                default: wood-bob
+                options:
+                  - wood-bob
+                  - vinyl-pool
+                  - aluminum-pool
+                  - chainlink-black
+                  - automatic-gate
+                  - commercial-chainlink
+                  - dumpster-enclosure
+              - { label: Elevation Label, name: svgLabel, widget: string }
+              - { label: Starter Stock Photo Flag, name: isStarterPhoto, widget: boolean, default: false }
+              - { label: Optimized WebP (Auto-filled), name: imageWebp, widget: string, required: false }
+              - { label: Optimized 800w WebP (Auto-filled), name: imageWebpSm, widget: string, required: false }
+              - { label: Optimized JPEG (Auto-filled), name: imageJpg, widget: string, required: false }
+              - { label: Pixel Width (Auto-filled), name: width, widget: number, value_type: int, required: false }
+              - { label: Pixel Height (Auto-filled), name: heightPx, widget: number, value_type: int, required: false }
+
+      - name: crm_public
+        label: Public Lead Form Settings (Client-Safe)
+        file: src/data/crm.json
+        format: json
+        fields:
+          - { label: Serverless Quote Endpoint, name: endpoint, widget: string, default: /api/quote, hint: "Keep as /api/quote for Cloudflare Pages / Vercel / Netlify" }
+          - { label: Optional Direct Formspree ID (Static-Only Hosting), name: directFormspreeId, widget: string, required: false }
+          - { label: Fallback Email, name: fallbackEmail, widget: string }
+          - { label: Fallback Phone Display, name: fallbackPhone, widget: string }
+          - { label: Fallback Phone Link (tel:), name: fallbackPhoneHref, widget: string }
+          - { label: Default Form Mode, name: defaultMode, widget: select, options: ["residential", "commercial"] }

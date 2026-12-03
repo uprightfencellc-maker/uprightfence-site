@@ -9,6 +9,8 @@
   },
   "scripts": {
     "optimize-assets": "python3 scripts/optimize-assets.py",
+    "optimize-media": "python3 scripts/optimize-assets.py --sync-projects",
+    "sync-data": "node scripts/sync-data.mjs",
     "build": "node scripts/build.mjs",
     "verify": "node scripts/verify.mjs",
     "dev": "node server/dev-server.mjs",

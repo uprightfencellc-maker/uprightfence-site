@@ -110,18 +110,18 @@ The optimization script **`scripts/optimize-assets.py`** specifically converts t
 npm run optimize-assets
 ```
 
-### Path B: Adding Real Dayton Photos to the Portfolio Gallery (`assets/img/projects/`)
+### Path B: Adding Real Dayton Photos to the Portfolio Gallery (`assets/source/projects/` → `assets/img/projects/`)
 
-> **Note:** `scripts/optimize-assets.py` only processes the two starter JPEGs (`assets/hero-cedar-fence.jpg` and `assets/commercial-auto-gate.jpg`). It takes **no CLI flags** and does **not** automatically scan `assets/img/projects/`.
+> **Tip (Zero-JSON Option):** You can upload raw phone photos directly through the visual **Owner CMS at `https://uprightfence.com/admin/`** (or drop raw `.jpg`/`.png`/`.webp` files into `assets/source/projects/`). Note that `scripts/optimize-assets.py` scans **`assets/source/projects/`** (it does **not** automatically scan `assets/img/projects/`, which is the compressed output folder).
 
 To replace the architectural SVG elevation cards with your real Dayton job photos (or add new projects):
 
-1. Resize and compress each job photo to **`<=150 KB`** (recommended: `960px` wide `.webp` plus a `.jpg` fallback, and an optional `800px` wide `-800.webp` variant) using a tool such as [Squoosh](https://squoosh.app/), `cwebp`, or Python Pillow.
-2. Save the compressed files into **`assets/img/projects/`** (create the directory if it does not exist yet), e.g.:
-   - `assets/img/projects/beavercreek-vinyl-privacy.webp`
-   - `assets/img/projects/beavercreek-vinyl-privacy-800.webp` (optional)
-   - `assets/img/projects/beavercreek-vinyl-privacy.jpg`
-3. Open **`src/data/projects.json`** and update an existing project (or add a new object to the array) using these exact field names:
+1. **Automated Workflow (Recommended):**
+   - Drop raw phone/camera photos into **`assets/source/projects/`** named after the project `id` (for example `assets/source/projects/beavercreek-vinyl-privacy.jpg`), **or** upload them via `/admin/` under **Portfolio Projects & Job Photos**.
+   - Run `npm run optimize-media` (or let the `CMS Media Optimization & Site Rebuild` GitHub Action run automatically on push).
+   - The pipeline strips EXIF/GPS privacy metadata, normalizes rotation, generates `<150 KB` responsive variants in **`assets/img/projects/`** (`<slug>.webp`, `<slug>-800.webp`, `<slug>.jpg`), and updates `imageWebp`, `imageWebpSm`, `imageJpg`, exact pixel `width`, `heightPx`, and `isStarterPhoto: false` inside **`src/data/projects.json`**.
+2. **Manual JSON Reference (`src/data/projects.json`):**
+   Each synced project entry looks like this:
 
 ```json
 {

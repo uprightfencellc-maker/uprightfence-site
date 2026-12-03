@@ -581,6 +581,48 @@ export function validateTemplateSmokeRender(data) {
   return errors;
 }
 
+export function validateAdminCms(rootDir = DEFAULT_ROOT) {
+  const errors = [];
+  const adminDir = path.join(rootDir, "admin");
+  if (!fs.existsSync(adminDir)) {
+    return errors;
+  }
+
+  const indexPath = path.join(adminDir, "index.html");
+  if (!fs.existsSync(indexPath)) {
+    errors.push("admin/index.html is missing");
+  } else {
+    const html = fs.readFileSync(indexPath, "utf8");
+    if (!/<meta\s+name="robots"\s+content="noindex,\s*nofollow"\s*\/?>/i.test(html)) {
+      errors.push("admin/index.html must include <meta name=\"robots\" content=\"noindex, nofollow\" />");
+    }
+    if (SECRET_KEY_RE.test(html)) {
+      errors.push("admin/index.html contains secret-like key or credential pattern");
+    }
+  }
+
+  const configPath = path.join(adminDir, "config.yml");
+  if (!fs.existsSync(configPath)) {
+    errors.push("admin/config.yml is missing");
+  } else {
+    const yml = fs.readFileSync(configPath, "utf8");
+    if (!yml.includes("uprightfencellc-maker/uprightfence-site")) {
+      errors.push("admin/config.yml must target uprightfencellc-maker/uprightfence-site");
+    }
+    if (!yml.includes("auth_endpoint: api/cms-auth")) {
+      errors.push("admin/config.yml must set auth_endpoint: api/cms-auth");
+    }
+    if (!yml.includes("media_folder: assets/source/projects")) {
+      errors.push("admin/config.yml must set media_folder: assets/source/projects");
+    }
+    if (SECRET_KEY_RE.test(yml)) {
+      errors.push("admin/config.yml contains secret-like key or credential pattern");
+    }
+  }
+
+  return errors;
+}
+
 export async function runVerify({ rootDir = DEFAULT_ROOT, silent = false } = {}) {
   const log = silent ? () => {} : (msg) => console.log(msg);
   const errors = [];
@@ -589,6 +631,7 @@ export async function runVerify({ rootDir = DEFAULT_ROOT, silent = false } = {})
   errors.push(...validateSiteData(data, rootDir));
   errors.push(...validateSiteDataJs(rootDir));
   errors.push(...validateAssets(rootDir));
+  errors.push(...validateAdminCms(rootDir));
   errors.push(...validateTemplateSmokeRender(data));
 
   const registryPath = path.join(rootDir, "src", "templates", "pages", "registry.mjs");
