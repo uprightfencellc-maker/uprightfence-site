@@ -13,7 +13,7 @@
     "gateHighMultiplier": 1,
     "heightMultipliers": {
       "4": 0.88,
-      "6": 1.0,
+      "6": 1,
       "8": 1.24
     },
     "walkGateMax": 4,
@@ -32,7 +32,11 @@
       "driveGateCost": 1050,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1–2 Days (after permit & 811)",
       "note": "Set on deep 30–36\"+ frost-line concrete posts with rust-resistant fasteners.",
       "zoningWarning": ""
@@ -49,7 +53,11 @@
       "driveGateCost": 1350,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1–2 Days (after permit & 811)",
       "note": "Heavy-wall virgin vinyl with aluminum-reinforced gate posts engineered for Ohio wind & freeze-thaw.",
       "zoningWarning": ""
@@ -66,7 +74,11 @@
       "driveGateCost": 1250,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1–2 Days (after permit & 811)",
       "note": "Pool-code compliant spacing with self-closing, self-latching hardware & rackable slope panels.",
       "zoningWarning": ""
@@ -83,7 +95,11 @@
       "driveGateCost": 850,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1 Day (typical residential yard)",
       "note": "Black vinyl-coated or galvanized steel with bottom tension wire for reliable pet containment.",
       "zoningWarning": "Local Zoning Notice: Residential chain-link is prohibited citywide in Beavercreek and Huber Heights, and restricted to rear-yard factory vinyl-coated fencing in Kettering."
@@ -100,7 +116,11 @@
       "driveGateCost": 4800,
       "tearOutPerFt": 8,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "Custom schedule coordinated with site / GC",
       "note": "Heavy-gauge commercial perimeter or automated cantilever/swing gate operator integration with safety loops.",
       "zoningWarning": ""
@@ -125,7 +145,11 @@
       "driveGateCost": 1050,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1–2 Days (after permit & 811)",
       "note": "Set on deep 30–36\"+ frost-line concrete posts with rust-resistant fasteners. Pressure-treated pine options are also available (~$26–$36/ft).",
       "zoningWarning": "",
@@ -182,7 +206,11 @@
       "driveGateCost": 1350,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1–2 Days (after permit & 811)",
       "note": "Heavy-wall virgin vinyl with reinforced gate posts engineered for Ohio wind & freeze-thaw.",
       "zoningWarning": "",
@@ -201,14 +229,14 @@
       ],
       "warrantySummary": "Paired with Manufacturer Limited Lifetime Vinyl Warranty (peeling, flaking, blistering, abnormal discoloration) plus Upright Fence written workmanship coverage.",
       "image": {
-        "webp": "",
-        "webpSm": "",
-        "jpg": "",
-        "width": 400,
-        "height": 220,
-        "alt": "Architectural elevation of 6-foot tongue-and-groove heavy-wall vinyl privacy fence",
+        "webp": "assets/img/projects/centerville-vinyl-pool.webp",
+        "webpSm": "assets/img/projects/centerville-vinyl-pool-800.webp",
+        "jpg": "assets/img/projects/centerville-vinyl-pool.jpg",
+        "width": 960,
+        "height": 540,
+        "alt": "6-foot heavy-wall bright white tongue-and-groove vinyl privacy fence installed in a Dayton OH backyard",
         "svgType": "vinyl-privacy",
-        "isStarterPhoto": false
+        "isStarterPhoto": true
       },
       "faqs": [
         {
@@ -239,7 +267,11 @@
       "driveGateCost": 1250,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1–2 Days (after permit & 811)",
       "note": "Pool-code compliant spacing with self-closing, self-latching hardware & rackable slope panels.",
       "zoningWarning": "",
@@ -258,14 +290,14 @@
       ],
       "warrantySummary": "Backed by Manufacturer Limited Lifetime Finish & Structural Aluminum Warranty alongside written Upright Fence installation workmanship coverage.",
       "image": {
-        "webp": "",
-        "webpSm": "",
-        "jpg": "",
-        "width": 400,
-        "height": 220,
-        "alt": "Architectural elevation of 4-to-5-foot pool-code ornamental aluminum fence",
+        "webp": "assets/img/projects/beavercreek-aluminum-pool.webp",
+        "webpSm": "assets/img/projects/beavercreek-aluminum-pool-800.webp",
+        "jpg": "assets/img/projects/beavercreek-aluminum-pool.jpg",
+        "width": 960,
+        "height": 540,
+        "alt": "4.5-foot pool-code matte-black ornamental aluminum fence framing a suburban Dayton OH swimming pool",
         "svgType": "aluminum-pool",
-        "isStarterPhoto": false
+        "isStarterPhoto": true
       },
       "faqs": [
         {
@@ -296,7 +328,11 @@
       "driveGateCost": 850,
       "tearOutPerFt": 6,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1 Day (typical residential yard)",
       "note": "Black vinyl-coated or galvanized steel with bottom tension wire for reliable pet containment.",
       "zoningWarning": "Local Zoning Notice: Residential chain-link is prohibited citywide in Beavercreek and Huber Heights, and restricted to rear-yard factory vinyl-coated fencing in Kettering.",
@@ -315,14 +351,14 @@
       ],
       "warrantySummary": "Written Upright Fence LLC installation workmanship coverage plus manufacturer galvanized/vinyl-coat fabric protection against premature corrosion.",
       "image": {
-        "webp": "",
-        "webpSm": "",
-        "jpg": "",
-        "width": 400,
-        "height": 220,
-        "alt": "Architectural elevation of black vinyl-coated and galvanized chain-link fence",
+        "webp": "assets/img/projects/dayton-black-chainlink.webp",
+        "webpSm": "assets/img/projects/dayton-black-chainlink-800.webp",
+        "jpg": "assets/img/projects/dayton-black-chainlink.jpg",
+        "width": 960,
+        "height": 540,
+        "alt": "4-foot black vinyl-coated residential chain-link fence bordering a sunlit Dayton OH backyard lawn",
         "svgType": "chainlink-black",
-        "isStarterPhoto": false
+        "isStarterPhoto": true
       },
       "faqs": [
         {
@@ -353,7 +389,11 @@
       "driveGateCost": 4800,
       "tearOutPerFt": 8,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "Custom schedule coordinated with site / GC",
       "note": "Turnkey welded steel or aluminum gate fabrication paired with commercial-duty slide/swing operators and safety loops.",
       "zoningWarning": "",
@@ -410,7 +450,11 @@
       "driveGateCost": 4800,
       "tearOutPerFt": 8,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "Custom schedule coordinated with site / GC",
       "note": "Heavy-gauge commercial Schedule 40 steel posts, 9-gauge fabric, or industrial steel pickets built to architectural plan spec.",
       "zoningWarning": "",
@@ -429,14 +473,14 @@
       ],
       "warrantySummary": "Written commercial workmanship warranty and manufacturer steel/coating specifications supplied in project closeout submittals.",
       "image": {
-        "webp": "",
-        "webpSm": "",
-        "jpg": "",
-        "width": 400,
-        "height": 220,
-        "alt": "Architectural elevation of 6-to-8-foot commercial industrial steel security perimeter fence",
+        "webp": "assets/img/projects/vandalia-industrial-yard.webp",
+        "webpSm": "assets/img/projects/vandalia-industrial-yard-800.webp",
+        "jpg": "assets/img/projects/vandalia-industrial-yard.jpg",
+        "width": 960,
+        "height": 540,
+        "alt": "8-foot heavy-gauge black ornamental steel commercial security perimeter fence at a Dayton OH logistics facility",
         "svgType": "commercial-perimeter",
-        "isStarterPhoto": false
+        "isStarterPhoto": true
       },
       "faqs": [
         {
@@ -467,7 +511,11 @@
       "driveGateCost": 2800,
       "tearOutPerFt": 8,
       "minJob": 1800,
-      "heightMultipliers": { "4": 0.88, "6": 1.0, "8": 1.24 },
+      "heightMultipliers": {
+        "4": 0.88,
+        "6": 1,
+        "8": 1.24
+      },
       "timeline": "1–3 Days (coordinated around waste-hauler schedule)",
       "note": "Heavy welded steel gate frames, cane bolts in concrete sleeves, and protective steel bollards.",
       "zoningWarning": "",
@@ -486,14 +534,14 @@
       ],
       "warrantySummary": "Written Upright Fence structural fabrication & installation warranty; material specs provided for property-management records.",
       "image": {
-        "webp": "",
-        "webpSm": "",
-        "jpg": "",
-        "width": 400,
-        "height": 220,
-        "alt": "Architectural elevation of commercial steel-framed privacy dumpster enclosure with double swing gates",
+        "webp": "assets/img/projects/springboro-dumpster-enclosure.webp",
+        "webpSm": "assets/img/projects/springboro-dumpster-enclosure-800.webp",
+        "jpg": "assets/img/projects/springboro-dumpster-enclosure.jpg",
+        "width": 960,
+        "height": 540,
+        "alt": "6-foot commercial welded black steel-framed cedar privacy dumpster enclosure with double swing gates and steel bollards",
         "svgType": "dumpster-enclosure",
-        "isStarterPhoto": false
+        "isStarterPhoto": true
       },
       "faqs": [
         {

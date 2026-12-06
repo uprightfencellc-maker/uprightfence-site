@@ -379,14 +379,14 @@ window.UPRIGHT_DATA = {
         ],
         "warrantySummary": "Paired with Manufacturer Limited Lifetime Vinyl Warranty (peeling, flaking, blistering, abnormal discoloration) plus Upright Fence written workmanship coverage.",
         "image": {
-          "webp": "",
-          "webpSm": "",
-          "jpg": "",
-          "width": 400,
-          "height": 220,
-          "alt": "Architectural elevation of 6-foot tongue-and-groove heavy-wall vinyl privacy fence",
+          "webp": "assets/img/projects/centerville-vinyl-pool.webp",
+          "webpSm": "assets/img/projects/centerville-vinyl-pool-800.webp",
+          "jpg": "assets/img/projects/centerville-vinyl-pool.jpg",
+          "width": 960,
+          "height": 540,
+          "alt": "6-foot heavy-wall bright white tongue-and-groove vinyl privacy fence installed in a Dayton OH backyard",
           "svgType": "vinyl-privacy",
-          "isStarterPhoto": false
+          "isStarterPhoto": true
         },
         "faqs": [
           {
@@ -440,14 +440,14 @@ window.UPRIGHT_DATA = {
         ],
         "warrantySummary": "Backed by Manufacturer Limited Lifetime Finish & Structural Aluminum Warranty alongside written Upright Fence installation workmanship coverage.",
         "image": {
-          "webp": "",
-          "webpSm": "",
-          "jpg": "",
-          "width": 400,
-          "height": 220,
-          "alt": "Architectural elevation of 4-to-5-foot pool-code ornamental aluminum fence",
+          "webp": "assets/img/projects/beavercreek-aluminum-pool.webp",
+          "webpSm": "assets/img/projects/beavercreek-aluminum-pool-800.webp",
+          "jpg": "assets/img/projects/beavercreek-aluminum-pool.jpg",
+          "width": 960,
+          "height": 540,
+          "alt": "4.5-foot pool-code matte-black ornamental aluminum fence framing a suburban Dayton OH swimming pool",
           "svgType": "aluminum-pool",
-          "isStarterPhoto": false
+          "isStarterPhoto": true
         },
         "faqs": [
           {
@@ -501,14 +501,14 @@ window.UPRIGHT_DATA = {
         ],
         "warrantySummary": "Written Upright Fence LLC installation workmanship coverage plus manufacturer galvanized/vinyl-coat fabric protection against premature corrosion.",
         "image": {
-          "webp": "",
-          "webpSm": "",
-          "jpg": "",
-          "width": 400,
-          "height": 220,
-          "alt": "Architectural elevation of black vinyl-coated and galvanized chain-link fence",
+          "webp": "assets/img/projects/dayton-black-chainlink.webp",
+          "webpSm": "assets/img/projects/dayton-black-chainlink-800.webp",
+          "jpg": "assets/img/projects/dayton-black-chainlink.jpg",
+          "width": 960,
+          "height": 540,
+          "alt": "4-foot black vinyl-coated residential chain-link fence bordering a sunlit Dayton OH backyard lawn",
           "svgType": "chainlink-black",
-          "isStarterPhoto": false
+          "isStarterPhoto": true
         },
         "faqs": [
           {
@@ -623,14 +623,14 @@ window.UPRIGHT_DATA = {
         ],
         "warrantySummary": "Written commercial workmanship warranty and manufacturer steel/coating specifications supplied in project closeout submittals.",
         "image": {
-          "webp": "",
-          "webpSm": "",
-          "jpg": "",
-          "width": 400,
-          "height": 220,
-          "alt": "Architectural elevation of 6-to-8-foot commercial industrial steel security perimeter fence",
+          "webp": "assets/img/projects/vandalia-industrial-yard.webp",
+          "webpSm": "assets/img/projects/vandalia-industrial-yard-800.webp",
+          "jpg": "assets/img/projects/vandalia-industrial-yard.jpg",
+          "width": 960,
+          "height": 540,
+          "alt": "8-foot heavy-gauge black ornamental steel commercial security perimeter fence at a Dayton OH logistics facility",
           "svgType": "commercial-perimeter",
-          "isStarterPhoto": false
+          "isStarterPhoto": true
         },
         "faqs": [
           {
@@ -684,14 +684,14 @@ window.UPRIGHT_DATA = {
         ],
         "warrantySummary": "Written Upright Fence structural fabrication & installation warranty; material specs provided for property-management records.",
         "image": {
-          "webp": "",
-          "webpSm": "",
-          "jpg": "",
-          "width": 400,
-          "height": 220,
-          "alt": "Architectural elevation of commercial steel-framed privacy dumpster enclosure with double swing gates",
+          "webp": "assets/img/projects/springboro-dumpster-enclosure.webp",
+          "webpSm": "assets/img/projects/springboro-dumpster-enclosure-800.webp",
+          "jpg": "assets/img/projects/springboro-dumpster-enclosure.jpg",
+          "width": 960,
+          "height": 540,
+          "alt": "6-foot commercial welded black steel-framed cedar privacy dumpster enclosure with double swing gates and steel bollards",
           "svgType": "dumpster-enclosure",
-          "isStarterPhoto": false
+          "isStarterPhoto": true
         },
         "faqs": [
           {
@@ -1814,15 +1814,15 @@ window.UPRIGHT_DATA = {
       "height": "6'",
       "specs": "185 linear ft · Aluminum-reinforced gate posts · Self-closing pool latches",
       "summary": "Heavy-wall virgin white tongue-and-groove vinyl privacy enclosure around a Centerville backyard pool, built with internal aluminum gate stiffeners and 36\" frost-line concrete footings.",
-      "imageWebp": "",
-      "imageWebpSm": "",
-      "imageJpg": "",
-      "width": 400,
-      "heightPx": 240,
+      "imageWebp": "assets/img/projects/centerville-vinyl-pool.webp",
+      "imageWebpSm": "assets/img/projects/centerville-vinyl-pool-800.webp",
+      "imageJpg": "assets/img/projects/centerville-vinyl-pool.jpg",
+      "width": 960,
+      "heightPx": 540,
       "svgType": "vinyl-pool",
       "svgLabel": "6' TONGUE & GROOVE VINYL POOL PRIVACY",
-      "alt": "Architectural elevation of white vinyl pool and yard privacy fence in Centerville OH",
-      "isStarterPhoto": false
+      "alt": "6-foot white tongue-and-groove vinyl privacy fence enclosing a sunny Centerville Ohio backyard",
+      "isStarterPhoto": true
     },
     {
       "id": "beavercreek-aluminum-pool",
@@ -1837,15 +1837,15 @@ window.UPRIGHT_DATA = {
       "height": "4'",
       "specs": "160 linear ft · Rackable slope panels · MagnaLatch self-closing safety gate",
       "summary": "Powder-coated black ornamental aluminum pool barrier racked smoothly along a sloped Beavercreek backyard with HOA-approved elevation specs and MagnaLatch safety hardware.",
-      "imageWebp": "",
-      "imageWebpSm": "",
-      "imageJpg": "",
-      "width": 400,
-      "heightPx": 240,
+      "imageWebp": "assets/img/projects/beavercreek-aluminum-pool.webp",
+      "imageWebpSm": "assets/img/projects/beavercreek-aluminum-pool-800.webp",
+      "imageJpg": "assets/img/projects/beavercreek-aluminum-pool.jpg",
+      "width": 960,
+      "heightPx": 540,
       "svgType": "aluminum-pool",
       "svgLabel": "4' POOL-CODE ORNAMENTAL ALUMINUM",
-      "alt": "Architectural elevation of pool-code black ornamental aluminum fence in Beavercreek OH",
-      "isStarterPhoto": false
+      "alt": "Pool-code matte-black ornamental aluminum fence framing an inground pool and stone deck in Beavercreek OH",
+      "isStarterPhoto": true
     },
     {
       "id": "oakwood-board-on-board",
@@ -1860,15 +1860,15 @@ window.UPRIGHT_DATA = {
       "height": "6'",
       "specs": "145 linear ft · Top cap rail · Double drive gate",
       "summary": "Zero-gap overlapping Western Red Cedar privacy fence topped with a crisp architectural cap rail, carefully laid out around mature Oakwood tree roots.",
-      "imageWebp": "",
-      "imageWebpSm": "",
-      "imageJpg": "",
-      "width": 400,
-      "heightPx": 240,
+      "imageWebp": "assets/img/projects/oakwood-board-on-board.webp",
+      "imageWebpSm": "assets/img/projects/oakwood-board-on-board-800.webp",
+      "imageJpg": "assets/img/projects/oakwood-board-on-board.jpg",
+      "width": 960,
+      "heightPx": 540,
       "svgType": "wood-bob",
       "svgLabel": "6' BOARD-ON-BOARD CEDAR + CAP RAIL",
-      "alt": "Architectural elevation of 6-foot board-on-board Western Red Cedar fence with cap rail in Oakwood OH",
-      "isStarterPhoto": false
+      "alt": "6-foot vertical board-on-board Western Red Cedar privacy fence with architectural cap rail in Oakwood OH",
+      "isStarterPhoto": true
     },
     {
       "id": "dayton-black-chainlink",
@@ -1883,15 +1883,15 @@ window.UPRIGHT_DATA = {
       "height": "4'",
       "specs": "240 linear ft · Black PVC-coated fabric · Bottom 7-gauge tension wire",
       "summary": "Clean, low-visibility black vinyl-coated residential chain-link yard enclosure stretched tight with bottom tension wire and two lockable walk gates for active dogs.",
-      "imageWebp": "",
-      "imageWebpSm": "",
-      "imageJpg": "",
-      "width": 400,
-      "heightPx": 240,
+      "imageWebp": "assets/img/projects/dayton-black-chainlink.webp",
+      "imageWebpSm": "assets/img/projects/dayton-black-chainlink-800.webp",
+      "imageJpg": "assets/img/projects/dayton-black-chainlink.jpg",
+      "width": 960,
+      "heightPx": 540,
       "svgType": "chainlink-black",
       "svgLabel": "4' BLACK VINYL-COATED CHAIN-LINK",
-      "alt": "Architectural elevation of black vinyl-coated residential chain-link fence in Dayton OH",
-      "isStarterPhoto": false
+      "alt": "4-foot black vinyl-coated residential chain-link fence bordering a sunlit Dayton OH backyard",
+      "isStarterPhoto": true
     },
     {
       "id": "vandalia-industrial-yard",
@@ -1906,15 +1906,15 @@ window.UPRIGHT_DATA = {
       "height": "8'",
       "specs": "480 linear ft · 9-gauge commercial chain-link · Double swing truck gate",
       "summary": "Heavy-gauge 8-foot commercial security perimeter protecting a Vandalia logistics and fleet yard, built on Schedule 40 steel pipe set in deep concrete footings.",
-      "imageWebp": "",
-      "imageWebpSm": "",
-      "imageJpg": "",
-      "width": 400,
-      "heightPx": 240,
+      "imageWebp": "assets/img/projects/vandalia-industrial-yard.webp",
+      "imageWebpSm": "assets/img/projects/vandalia-industrial-yard-800.webp",
+      "imageJpg": "assets/img/projects/vandalia-industrial-yard.jpg",
+      "width": 960,
+      "heightPx": 540,
       "svgType": "commercial-chainlink",
       "svgLabel": "8' COMMERCIAL WAREHOUSE PERIMETER",
-      "alt": "Architectural elevation of 8-foot commercial warehouse chain-link security perimeter in Vandalia OH",
-      "isStarterPhoto": false
+      "alt": "Heavy-gauge matte-black commercial steel security perimeter fence at a Vandalia OH logistics facility",
+      "isStarterPhoto": true
     },
     {
       "id": "springboro-dumpster-enclosure",
@@ -1929,15 +1929,15 @@ window.UPRIGHT_DATA = {
       "height": "6'",
       "specs": "Steel-framed privacy screening · Double cane-bolt gates · Protective bollards",
       "summary": "Heavy welded steel-framed privacy dumpster enclosure designed for a Springboro commercial plaza with heavy barrel hinges, open-hold drop rods, and concrete-filled steel bollards.",
-      "imageWebp": "",
-      "imageWebpSm": "",
-      "imageJpg": "",
-      "width": 400,
-      "heightPx": 240,
+      "imageWebp": "assets/img/projects/springboro-dumpster-enclosure.webp",
+      "imageWebpSm": "assets/img/projects/springboro-dumpster-enclosure-800.webp",
+      "imageJpg": "assets/img/projects/springboro-dumpster-enclosure.jpg",
+      "width": 960,
+      "heightPx": 540,
       "svgType": "dumpster-enclosure",
       "svgLabel": "COMMERCIAL STEEL-FRAME DUMPSTER ENCLOSURE",
-      "alt": "Architectural elevation of commercial steel-framed privacy dumpster enclosure in Springboro OH",
-      "isStarterPhoto": false
+      "alt": "Commercial welded steel-framed cedar privacy dumpster enclosure with double swing gates and safety bollards in Springboro OH",
+      "isStarterPhoto": true
     }
   ],
   "verifiedReviews": [

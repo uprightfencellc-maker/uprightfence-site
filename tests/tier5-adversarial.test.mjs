@@ -941,10 +941,22 @@ with sync_playwright() as p:
     page.locator('[data-filter="all"]').click()
 
     # Inject SVG defs + stroke/clip-path/mask/filter/marker-end/use href into an SVG-only project card
+    # (or synthesize an SVG fallback on the last card in-memory when all gallery projects have photos)
     svg_card_id = page.evaluate("""() => {
-        const card = Array.from(document.querySelectorAll('.project-card')).find(c => c.querySelector('.project-thumb svg'));
-        const svg = card.querySelector('.project-thumb svg');
         const ns = 'http://www.w3.org/2000/svg';
+        let card = Array.from(document.querySelectorAll('.project-card')).find(c => c.querySelector('.project-thumb svg'));
+        if (!card) {
+            card = document.querySelector('.project-card');
+            const pid = card.getAttribute('data-project-id');
+            const proj = (window.UPRIGHT_DATA && window.UPRIGHT_DATA.projects || []).find(p => p.id === pid);
+            if (proj) { proj.imageWebp = ''; proj.imageWebpSm = ''; proj.imageJpg = ''; }
+            const thumb = card.querySelector('.project-thumb');
+            const freshSvg = document.createElementNS(ns, 'svg');
+            freshSvg.setAttribute('viewBox', '0 0 400 240');
+            thumb.innerHTML = '';
+            thumb.appendChild(freshSvg);
+        }
+        const svg = card.querySelector('.project-thumb svg');
         const defs = document.createElementNS(ns, 'defs');
         const clip = document.createElementNS(ns, 'clipPath'); clip.setAttribute('id', 't5-clip');
         const grad = document.createElementNS(ns, 'linearGradient'); grad.setAttribute('id', 't5-grad');

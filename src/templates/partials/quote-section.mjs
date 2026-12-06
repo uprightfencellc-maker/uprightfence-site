@@ -118,7 +118,7 @@ export function renderQuoteSection({
               required
               autocomplete="address-level2"
               value="${escapeHtml(defaultCity)}"
-              placeholder="e.g., Kettering, Beavercreek, Dayton"
+              placeholder="Kettering, Beavercreek, Dayton"
             />
           </div>
 

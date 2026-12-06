@@ -114,15 +114,15 @@ export function renderHomePage({ data, basePath, route, layout, schema, partials
           <div class="trust-metrics">
             <div class="trust-metric">
               <strong>${esc(business.ratings.googleScore)}&#9733; Google</strong>
-              <span>${esc(business.ratings.googleCountDisplay)} verified Miami Valley reviews</span>
+              <span>${esc(business.ratings.googleCountDisplay)} Dayton reviews</span>
             </div>
             <div class="trust-metric">
               <strong>BBB ${esc(business.ratings.bbbRating)} Rated</strong>
-              <span>Accredited &middot; Licensed &amp; Insured</span>
+              <span>Licensed &amp; Insured</span>
             </div>
             <div class="trust-metric">
               <strong>Since ${esc(business.foundedYear)}</strong>
-              <span>Locally owned in Dayton, OH</span>
+              <span>Locally owned in Dayton</span>
             </div>
           </div>
         </div>
@@ -211,14 +211,14 @@ export function renderHomePage({ data, basePath, route, layout, schema, partials
             <li>Code-compliant commercial dumpster enclosures, equipment yards, and utility cages</li>
             <li>Certificates of Insurance (COI), itemized plan-spec bids, and reliable scheduling for GCs &amp; property managers</li>
           </ul>
-          <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <a href="${esc(basePath)}contact/?mode=commercial" data-open-quote-mode="commercial" class="btn btn-primary">
+          <div class="commercial-cta-row">
+            <a href="${esc(basePath)}contact/?mode=commercial" data-open-quote-mode="commercial" class="btn btn-primary btn-sm">
               Request Commercial Bid &rarr;
             </a>
-            <a href="${esc(basePath)}commercial/automatic-gates/" class="btn btn-outline-light">
-              Automatic Gate Details
+            <a href="${esc(basePath)}commercial/automatic-gates/" class="btn btn-outline-light btn-sm">
+              Automatic Gates
             </a>
-            <a href="${esc(business.phoneHref)}" class="btn btn-outline-light">
+            <a href="${esc(business.phoneHref)}" class="btn btn-outline-light btn-sm">
               Call ${esc(business.phoneDisplay)}
             </a>
           </div>

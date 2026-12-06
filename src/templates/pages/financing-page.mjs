@@ -73,7 +73,7 @@ export function renderFinancingPage({ data, basePath, route, layout, schema, par
           <span class="subpage-badge">Final Balance Upon Walkthrough</span>
           <span class="subpage-badge">Residential &amp; Commercial Projects</span>
         </div>
-        <div class="hero-actions" style="margin-bottom:0;">
+        <div class="hero-actions" style="margin-top:24px; margin-bottom:0;">
           ${
             enabled && safeProviderUrl
               ? `<a href="${esc(safeProviderUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Explore ${esc(providerName || "Financing")} Options &rarr;</a>`
@@ -129,6 +129,21 @@ export function renderFinancingPage({ data, basePath, route, layout, schema, par
                     return `<button type="button" class="pill-opt${active ? " is-active" : ""}" data-fin-term="${term}" aria-pressed="${active ? "true" : "false"}">${term} mos</button>`;
                   })
                   .join("\n                ")}
+              </div>
+            </div>
+
+            <div class="financing-highlights">
+              <div class="financing-highlight-item">
+                <span>Written Proposal</span>
+                <strong>Itemized Line-by-Line</strong>
+              </div>
+              <div class="financing-highlight-item">
+                <span>Typical Dayton Yard</span>
+                <strong>$5,500 &ndash; $8,500</strong>
+              </div>
+              <div class="financing-highlight-item">
+                <span>Final Balance</span>
+                <strong>After Walkthrough</strong>
               </div>
             </div>
           </div>

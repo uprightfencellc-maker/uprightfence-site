@@ -43,7 +43,7 @@ export function renderHeader({ business, basePath = "./", currentRoute = "/" }) 
 
   const toolsLinks = [
     { label: "Instant Fence Estimator", route: "/tools/fence-estimator/" },
-    { label: "11-City Permit Checker", route: "/tools/permit-checker/" },
+    { label: "21-City Permit Checker", route: "/tools/permit-checker/" },
     { label: "Dayton Fence Cost Guide", route: "/tools/dayton-fence-cost-guide/" },
     { label: "FAQ & Material Comparison", route: "/tools/faq-material-comparison/" },
   ];
